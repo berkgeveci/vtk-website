@@ -30,7 +30,7 @@ tomato = (1.0, 0.388, 0.278)
 cow = vtkBYUReader(geometry_file_name=os.path.join(data_dir, "cow.g"))
 
 cow_normals = vtkPolyDataNormals()
-cow >> cow_normals
+model = cow >> cow_normals
 
 # Clip with a plane.
 plane = vtkPlane(origin=(0.25, 0, 0), normal=(-1, -1, 0))
@@ -51,13 +51,8 @@ clip_actor = vtkActor(
 
 # Cut edges to close the clipped boundary.
 cut_edges = vtkCutter(cut_function=plane, generate_cut_scalars=True, contour_values=[0.5])
-cow_normals >> cut_edges
-
-cut_strips = vtkStripper()
-cut_edges >> cut_strips
-cut_strips.update()
-
-cut_poly = vtkPolyData(points=cut_strips.output.points, polys=cut_strips.output.lines)
+strips = (model >> cut_edges >> vtkStripper())()
+cut_poly = vtkPolyData(points=strips.points, polys=strips.lines)
 
 cut_triangles = vtkTriangleFilter()
 cut_poly >> cut_triangles

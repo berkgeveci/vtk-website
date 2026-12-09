@@ -22,15 +22,15 @@ sphere = vtkSphereSource(radius=2, theta_resolution=64, phi_resolution=65)
 plane = vtkPlane(normal=(0, 0, 1))
 cut = sphere >> vtkCutter(cut_function=plane)
 
-section = cut.update().output
+section = cut()
 print(section.number_of_lines, section.bounds)
 
 plane.origin = (0, 0, 1)
-section = cut.update().output
+section = cut()
 print(section.bounds)
 ```
 
-Read `sphere >> vtkCutter(...)` from left to right. The sphere supplies the surface, the cutter intersects it with the plane, and `update().output` gives you the resulting lines. At the equator, the bounds run from −2 to 2 in both *x* and *y*. Moving the plane to *z* = 1 shrinks that span to about −1.73 to 1.73. Changing the plane updates the same pipeline.
+Read `sphere >> vtkCutter(...)` from left to right. The sphere supplies the surface, the cutter intersects it with the plane, and `cut()` returns the resulting lines. At the equator, the bounds run from −2 to 2 in both *x* and *y*. After moving the plane to *z* = 1, call `cut()` again. The span shrinks to about −1.73 to 1.73.
 
 To see where the section lies, display the sphere as a translucent surface and the cutter output as a line. Both representations share a camera.
 

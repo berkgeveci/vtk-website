@@ -1,6 +1,6 @@
 ---
 pageClass: book-chapter
-outline: [2, 3]
+outline: [2, 4]
 ---
 
 <script setup>
@@ -100,9 +100,7 @@ obj->Print(cout);
 
 ### The Rendering Engine
 
-A `vtkScivisView` holds the window, camera, lighting and interaction for a scene. Add a dataset or connect an algorithm using `view.show(...)`. The returned representation controls how that input appears. For example, a surface can draw solid faces, edges or an outline, and a volume can map voxel values to color and opacity. Multiple representations in a view share the same camera. [Build a Python scene](#python)
-
-The VTK rendering engine consists of the classes in VTK that are responsible for taking the results of the visualization pipeline and displaying them into a window. This involves the following components. Note that this is not an exhaustive list, but rather a sense of the most commonly used objects in the rendering engine. The subheadings used here are the highest level superclass in VTK that represents this type of object, and in many cases where there are multiple choices these are abstract classes defining the basic API across the various concrete subclasses that implement the functionality.
+The rendering engine turns a dataset into an image. For a polygonal surface, a mapper takes the input geometry and an actor places it in the scene. The renderer draws the scene from the camera’s point of view.
 
 **vtkProp**. Visible depictions of data that exist in the scene are represented by a subclass of vtkProp.
 
@@ -156,7 +154,102 @@ renderWindow->Render();
 interactor->Start();
 ```
 
-In this example we have directly created a vtkActor, vtkPolyDataMapper, vtkRenderer, vtkRenderWindow and vtkRenderWindowInteractor using `vtkNew<>` for automatic memory management. Note that a vtkProperty was automatically created by the actor, and a vtkLight and a vtkCamera were automatically created by the vtkRenderer.
+The cylinder supplies polygonal data to the mapper. The actor uses the mapper to draw the cylinder and its property to set the material. The renderer supplies the camera and a light, the window displays the scene, and the interactor handles input.
+
+#### Views and representations
+
+In the cylinder example, the mapper, actor and property work together to draw one object. A **surface representation** combines those three and connects them to the input geometry. A **view** brings together the renderer, camera, lights, render window and interactor. Adding the representation to the view puts its actor in the renderer. Each additional representation can have its own color and opacity while sharing the same camera and lighting.
+
+Here is the cylinder again. The source still produces the same geometry. The representation and the view now handle the connections you made by hand above.
+
+::: code-group
+
+```cpp [C++]
+vtkNew<vtkCylinderSource> cylinder;
+
+vtkNew<vtkSurfaceRepresentation> surface;
+surface->SetInputConnection(cylinder->GetOutputPort());
+
+vtkNew<vtkScivisView> view;
+view->AddRepresentation(surface);
+view->Start();
+```
+
+```python [Python]
+from vtkmodules.vtkFiltersSources import vtkCylinderSource
+from vtkmodules.vtkViewsScivis import vtkScivisView
+
+cylinder = vtkCylinderSource()
+view = vtkScivisView()
+surface = view.show(cylinder)
+view.Start()
+```
+
+:::
+
+In Python, `show()` creates the representation, connects it and adds it to the view. Keep the returned object to change how the cylinder looks, for example with `surface.opacity = 0.5`. To change the projection for the whole scene, set `view.camera.parallel_projection = True`. In C++, both classes are in the `ViewsScivis` module. You can also access the view’s renderer and render window when embedding it in an application. [Embed a VTK view in a window](./windowing)
+
+##### Put two representations in one view
+
+To locate an isosurface within the image it came from, display the contour and the image bounds together. Giving each its own representation lets you rotate them together or hide either one.
+
+![Two renderings of the same field from the same camera. On the left a solid isosurface sits inside the image bounds. On the right the outline frames a translucent volume.](./figures/wavelet-surface-volume.webp)
+
+The surface on the left answers “Where does the field equal 200?” The volume on the right shows how values are distributed throughout the image. The box marks the same spatial extent in both.
+
+Run this Python example with `vtkScivisView` available. The source generates a 41 × 41 × 41 image with a point array named `RTData`. Drag to rotate the scene. <a :href="withBase('/guide/examples/chapter-03/examples/wavelet_view.py')" download>Download wavelet_view.py</a>
+
+<<< @/public/guide/examples/chapter-03/examples/wavelet_view.py{python}
+
+`view.show(isosurface)` connects the contour pipeline to a `vtkSurfaceRepresentation`, adds it to the view and returns it. The second `show()` takes the original image and draws its bounds. Each call creates a separate representation. `ResetCamera()` frames the visible objects and `Start()` opens the interactive scene.
+
+Pass the pipeline itself when you want a display to follow changes upstream. If you already have a dataset, you can pass it directly. For example, `mesh = isosurface()` produces a mesh that you can inspect, save or pass to `view.show(mesh)`. A representation of that mesh has no connection back to the contour filter.
+
+##### Change the data, its appearance or the camera
+
+Try these edits before `view.Start()`. Each changes a different part of the scene.
+
+| What you want to change | Where the setting belongs | Try it |
+| --- | --- | --- |
+| Which field value defines the isosurface | The contour filter | `contour.contour_values = [225]` |
+| How opaque the shell looks | The shell representation | `shell.opacity = 0.4` |
+| Whether the image bounds appear | The outline representation | `outline.visibility = False` |
+| How both objects project onto the screen | The view’s camera | `view.camera.parallel_projection = True` |
+
+The next render requests the geometry for the new contour value. Changing opacity uses the existing geometry. To draw a frame from a script, call `view.Render()`. To save it, use `view.exporter.SaveScreenshot("wavelet.png")`.
+
+##### Show the field as a volume
+
+To reproduce the right-hand image, start with the original script and insert these lines just before `view.Start()`. The camera and outline are already in place.
+
+```python
+shell.visibility = False
+volume = view.show(field, "volume", scalar_opacity_unit_distance=1.5)
+```
+
+The second argument, `"volume"`, selects a `vtkVolumeRepresentation`. It brings together a volume mapper, a `vtkVolume` prop and a `vtkVolumeProperty`. The mapper samples the image along each viewing ray. The property’s color and opacity transfer functions determine what each value contributes. `scalar_opacity_unit_distance` sets the distance over which the configured opacity applies. At a fixed transfer function, increasing that distance makes the material more transparent. [Set transfer functions for a scan](./volume-rendering)
+
+In the original script, `representation="outline"` selects a **drawing mode** on a surface representation. The same kind of representation can also draw points, wireframe or filled faces. You can switch a surface to wireframe with `shell.representation = "wireframe"`. To remove a representation from the scene, use `view -= shell`. Setting its visibility lets you show it again with its settings intact.
+
+##### Color a slice by a point array
+
+The contour surface has the same scalar value everywhere. To examine how `RTData` varies, cut through the original image. Insert this block before `view.Start()` in the original script.
+
+```python
+from vtkmodules.vtkCommonDataModel import vtkPlane
+from vtkmodules.vtkFiltersCore import vtkCutter
+
+plane = vtkPlane(origin=(0, 0, 0), normal=(0, 0, 1))
+section = field >> vtkCutter(cut_function=plane)
+shell.visibility = False
+slice_rep = view.show(section, color_array_name="RTData", color_array_association="points")
+```
+
+![A colored plane crossing the image bounds at z = 0, with a scalar bar for the RTData point array.](./figures/wavelet-colored-slice.webp)
+
+The cutter determines where the slice lies. The representation selects the point array to color it, and the view supplies the scalar bar. Read `section().point_data["RTData"].range` to check the values behind the colors. They span about 75.73 to 286.34 on this plane. Move it with `plane.origin = (0, 0, 5)` and render again to see a different cross-section.
+
+For graphs and trees, VTK supplies specialized views with layout and selection support. Chapter 8 shows how a graph view and a table view can share a selection through an annotation link. [Information visualization views](./info-vis#_8-3-views-and-representations) · [Map C++ rendering calls to Python](./pythonic-vtk#translate-a-rendering-example)
 
 ### The Visualization Pipeline
 
@@ -209,15 +302,15 @@ sphere = vtkSphereSource()
 sphere.output.number_of_points  # returns 0
 ```
 
-The source returns 0 because the pipeline has not yet executed and the output contains no data, despite the fact that the source is fully configured. Request the output with `update()` to generate the geometry.
+The point count is zero because the source has yet to execute. Call the source to generate its geometry and read the count from the returned mesh.
 
 ```python
-sphere.update().output.number_of_points  # returns 50
+sphere().number_of_points  # returns 50
 ```
 
 The default sphere has 50 points. Subsequent reads of `sphere.output` see the generated geometry.
 
-Normally, you do not need to manually invoke Update() because the filters are connected into a visualization pipeline. In this case, when the actor receives a request to render itself, it forwards the method to its mapper, and the Update() method is automatically sent through the visualization pipeline. A high-level view of pipeline execution appears in Figure 3–6.
+When a scene renders, the actor’s mapper requests data from its input. That request travels upstream and runs the algorithms needed to draw the current geometry (Figure 3–6).
 
 <img src="./figures/Figure_3-6.png" alt="Figure 3-6 Pipeline execution" width="1735" height="367" loading="lazy" decoding="async">
 
@@ -355,6 +448,8 @@ ren1.AddObserver("StartEvent",me,"myCallback");
 
 ### Python
 
+For a side-by-side translation of a complete C++ pipeline, see the [Pythonic VTK migration guide](./pythonic-vtk).
+
 VTK classes accept keyword arguments for their properties. Supply the settings you know at construction, then use attribute assignment when a setting changes. The grouping in this example follows the scene itself. The view owns the camera, and the representation owns the surface appearance.
 
 ```python
@@ -401,7 +496,7 @@ cone.AddObserver("StartEvent", report_execution)
 mesh = cone()
 ```
 
-The call `cone()` executes the source and returns a shallow copy of its output. For a connection you want to revisit after changing a parameter, keep the pipeline and use `pipeline.update().output`. [Follow an update through a pipeline](./pipeline-execution)
+The call `cone()` executes the source and returns a shallow copy of its output. To revisit a calculation, keep the connected pipeline, change a parameter and call `pipeline()` again. [Follow an update through a pipeline](./pipeline-execution)
 
 ## 3.3 Building Desktop Applications with Qt
 

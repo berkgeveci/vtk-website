@@ -30,16 +30,12 @@ thresh = vtkThreshold(
     threshold_function=vtkThreshold.THRESHOLD_BETWEEN, lower_threshold=0.8,
     upper_threshold=1.5,
 )
-sample >> thresh
 
 # Extract all connected regions and color by region ID.
 conn = vtkConnectivityFilter(extraction_mode="AllRegions", color_regions=True)
-thresh >> conn
+surface = sample >> thresh >> conn >> vtkGeometryFilter()
 
-surface = vtkGeometryFilter()
-conn >> surface
-
-regions = surface.update().output.point_data["RegionId"]
+regions = surface().point_data["RegionId"]
 mapper = vtkPolyDataMapper(scalar_mode="UsePointFieldData", scalar_range=regions.range)
 surface >> mapper
 mapper.SelectColorArray("RegionId")

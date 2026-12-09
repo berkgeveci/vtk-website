@@ -35,7 +35,7 @@ Drag to rotate the sphere. Try setting `sphere.theta_resolution = 12` before sta
 
 ## Next Steps
 
-- Explore the [User's Guide](/guide/) for in-depth tutorials
-- Browse [examples](https://examples.vtk.org) for more Python code
-- Consider [PyVista](/ecosystem/pyvista) for a more Pythonic API
+- [Write your first pipeline](/learn/first-pipeline) to turn a knee scan into a triangle mesh, then [try the Pythonic examples](/learn/#pythonic-examples).
+- Port an existing script or C++ example with the [Pythonic VTK migration guide](/guide/pythonic-vtk).
+- Explore [PyVista](/ecosystem/pyvista) for higher-level mesh analysis and plotting.
 - Try [Trame](/ecosystem/trame) for building web applications

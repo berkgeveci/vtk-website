@@ -30,13 +30,13 @@ source = vtkRandomGraphSource(
 
 # Compute betweenness centrality
 centrality = vtkBoostBrandesCentrality()
-source >> centrality
+weighted_graph = source >> centrality
 
 # Find the maximal spanning tree (negate weights to get maximum)
 mst_selection = vtkBoostKruskalMinimumSpanningTree(
     edge_weight_array_name="centrality", negate_edge_weights=True
 )
-selection = (centrality >> mst_selection).update().output
+selection = (weighted_graph >> mst_selection)()
 
 # Create a graph layout view
 view = vtkGraphLayoutView(

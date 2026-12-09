@@ -23,7 +23,6 @@ data_dir = os.path.join(os.path.dirname(__file__), "..", "data")
 
 # Read structured grid CFD data.
 reader = vtkStructuredGridReader(file_name=os.path.join(data_dir, "office.binary.vtk"))
-reader.update()
 
 # Seed points for multiple streamlines.
 seeds = vtkPointSource(radius=0.15, center=(0.1, 2.1, 0.5), number_of_points=6)
@@ -40,7 +39,7 @@ reader >> streamer
 stream_tube = vtkTubeFilter(radius=0.02, number_of_sides=12, vary_radius="VaryRadiusByVector")
 streamer >> stream_tube
 
-map_stream_tube = vtkPolyDataMapper(scalar_range=reader.output.point_data.scalars.range)
+map_stream_tube = vtkPolyDataMapper(scalar_range=reader().point_data.scalars.range)
 stream_tube >> map_stream_tube
 
 stream_tube_actor = vtkActor(

@@ -24,7 +24,9 @@ Build a visualization from its data to its final image. The guide follows real p
 
 1. [Welcome](./welcome) — Make a cut through a sphere and inspect the result.
 2. [Installation](./installation) — Install Python packages or configure a C++ build.
-3. [System Overview](./system-overview) — Connect sources, filters and views in desktop and browser applications.
+3. [System Overview](./system-overview) — Follow a dataset through the rendering engine, then [assemble a scene with views and representations](./system-overview#views-and-representations).
+
+[From C++ and classic Python to Pythonic VTK](./pythonic-vtk) — Translate an existing example and look up the Python equivalents of C++ properties, pipeline connections, array selections and rendering calls.
 
 ## Part II · Learn VTK by Example
 

@@ -10,7 +10,6 @@ from vtkmodules.vtkIOXML import vtkXMLPolyDataWriter
 
 # Generate a simple sphere dataset.
 sphere = vtkSphereSource(theta_resolution=20, phi_resolution=20)
-sphere.update()
 
 output_dir = tempfile.mkdtemp(prefix="vtk_write_")
 

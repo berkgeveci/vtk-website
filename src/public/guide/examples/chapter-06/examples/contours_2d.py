@@ -28,7 +28,6 @@ sample = vtkSampleFunction(
     implicit_function=quadric,
     compute_normals=False,
 )
-sample.update()
 
 # Extract a single slice from the volume
 extract = vtkExtractVOI(voi=(0, 29, 0, 29, 15, 15), sample_rate=(1, 2, 3))

@@ -254,7 +254,6 @@ from vtkmodules.vtkRenderingCore import (
 
 # Create a random graph
 source = vtkRandomGraphSource(number_of_vertices=100, number_of_edges=110, start_with_tree=True)
-source.update()
 
 # Setup a strategy for laying out the graph
 # NOTE: You can set additional options for each strategy, as desired
@@ -372,7 +371,7 @@ These classes utilize the 4-tuple array created in the layout classes and conver
 
 ## 8.3 Views and Representations
 
-Views in VTK combine rendering logic, interaction, visualization parameters, and selection into one place. Datasets are displayed in views by adding what are called “representations” to the view. A representation prepares an input dataset to be displayed in a view, and contains options for how that data should be rendered in the view, including colors, icons, layout algorithms, and labels. The information visualization views in this chapter derive from `vtkView` and use `vtkDataRepresentation`. Scientific scenes use `vtkScivisView` with surface and volume representations. [Build a scientific view](./system-overview#python) The previous sections have already introduced views such as vtkGraphLayoutView and vtkTreeRingView.
+Views in VTK combine rendering logic, interaction, visualization parameters, and selection into one place. A representation prepares an input dataset for display and controls its colors, icons, layout and labels. The graph and tree views introduced above derive from `vtkView` and use `vtkDataRepresentation`. Scientific scenes use `vtkScivisView` with surface and volume representations. [Build a scientific view](./system-overview#views-and-representations)
 
 You can add data objects to a view in two ways. One way is to create the appropriate representation, set the inputs on the representation by calling SetInputConnection() or SetInput(), then call AddRepresentation() on the view. The other way that is normally more convenient is to have the view automatically create the default representation for you through calling AddRepresentationFromInput() or AddRepresentationFromInputConnection(). These methods accept a data object or algorithm output port, create a representation appropriate for the view, add the representation to the view, and return a pointer to the new representation.
 

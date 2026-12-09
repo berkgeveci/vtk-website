@@ -15,7 +15,7 @@ In this chapter we briefly describe various ways to read, write, import, and exp
 
 ## 12.1 Readers
 
-We saw in Section 4.1 how to use a reader to bring data into the visualization pipeline. Using a similar approach, we can read many other types of data. Using a reader involves instantiating the reader, supplying a filename, and calling `Update()` somewhere down the pipeline.
+Section 4.1 uses a reader to bring data into a visualization pipeline. In Python, construct the reader with a filename and call `reader()` to load the dataset. If you connect the reader to a filter, calling the connected pipeline also loads the file.
 
 There are many different readers in the VTK library, all of which exist to read files and produce data structures that can be processed and visualized by the rest of the visualization pipeline. A reader then, is any vtkAlgorithm which does not require input connections and which knows how to read files to produce vtkDataObjects.
 
@@ -56,7 +56,7 @@ Changing the selection invalidates the reader’s previous result. The second up
 
 ### Dataset Readers
 
-These readers produce generic vtkDataSet as output. Typically, the reader requires an `Update()` invocation to determine what kind of concrete vtkDataSet subclass is created.
+These readers produce a `vtkDataSet`. Calling `reader()` returns the concrete dataset type found in the file.
 - vtkDataSetReader — like vtkDataObjectReader, but this class is limited to the more common vtkDataSet subclasses.
 - vtkPDataSetReader — like vtkDataSetReader, but reads parallel vtk (.pvtk) format files, which are meta files that reference several legacy .vtk files which are meant to be processed by different processors simultaneously.
 - vtkGenericEnSightReader (and subclasses) — read EnSight files.
@@ -437,17 +437,15 @@ from vtkmodules.vtkFiltersCore import vtkDataObjectToDataSetFilter, vtkRearrange
 from vtkmodules.vtkImagingHybrid import vtkGaussianSplatter
 
 do2ds = vtkDataObjectToDataSetFilter(data_set_type="PolyData", default_normalize=True)
-dos >> do2ds
 do2ds.SetPointComponent(0, x_axis, 0)
 do2ds.SetPointComponent(1, y_axis, 0)
 do2ds.SetPointComponent(2, z_axis, 0)
 
 rf = vtkRearrangeFields()
-do2ds >> rf
 rf.AddOperation("MOVE", scalar, "DATA_OBJECT", "POINT_DATA")
 
 splatter = vtkGaussianSplatter(scalar_warping=True, input_arrays={0: (scalar, "points")})
-volume = (rf >> splatter).update().output
+volume = (dos >> do2ds >> rf >> splatter)()
 ```
 
 There are several important techniques in use here.

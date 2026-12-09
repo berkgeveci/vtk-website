@@ -41,8 +41,7 @@ with TemporaryDirectory() as directory:
     assert writer.Write() == 1
 
     reader = vtkXMLPolyDataReader(file_name=filename)
-    reader.update()
-    copy = reader.output
+    copy = reader()
     assert copy.number_of_cells == cone.output.number_of_cells
     assert copy.bounds == cone.output.bounds
 ```

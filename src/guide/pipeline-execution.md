@@ -7,11 +7,11 @@ outline: [2, 3]
 
 [Print edition, p. 317](/guide/VTKUsersGuide.pdf#page=331)
 
-Connecting a source to a filter describes a calculation. Calling `pipeline.update()` asks the executive to produce the last algorithm’s output. A mapper can trigger an update in the same way when a render window draws a scene. This demand-driven behavior lets a long pipeline reuse intermediate results until one of their inputs changes.
+Connecting a source to a filter describes a calculation. Calling `pipeline()` asks the executive to produce the last algorithm’s output and returns the resulting data. A mapper can trigger an update in the same way when a render window draws a scene. This demand-driven behavior lets a long pipeline reuse intermediate results until one of their inputs changes.
 
 ## Watch a source execute
 
-Attach an observer to the source below. Two consecutive updates of the filter produce a single message from the source. Changing the sphere's radius before a third update produces a second message.
+Attach an observer to the source below. The first call to `pipeline()` prints a message. The second reuses the sphere’s geometry. Changing the radius makes the source run again on the third call.
 
 ```python
 from vtkmodules.vtkCommonCore import vtkCommand
@@ -23,10 +23,10 @@ sphere.AddObserver(vtkCommand.StartEvent, lambda *_: print("Generating sphere"))
 elevation = vtkElevationFilter()
 pipeline = sphere >> elevation
 
-pipeline.update()
-pipeline.update()
+pipeline()
+pipeline()
 sphere.radius = 2
-pipeline.update()
+pipeline()
 ```
 
 Try changing only `elevation.high_point = (0, 0, 2)` before another update. The elevation values need to be recomputed, but the sphere's geometry is still current. If you connect a data object with `dataset >> filter`, the consumer sees that object without a connection back to the algorithm that created it.

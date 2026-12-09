@@ -26,7 +26,6 @@ reader = vtkDataSetReader(
     scalars_name="thickness9",
     vectors_name="displacement9",
 )
-reader.update()
 
 # Warp by displacement.
 warp = vtkWarpVector()

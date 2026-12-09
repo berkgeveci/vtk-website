@@ -1,6 +1,6 @@
 # Examples
 
-VTK has an extensive collection of examples demonstrating its capabilities across C++, Python, and other languages.
+Start with a worked Python pipeline. Each Learn VTK example includes a runnable script, sample data or a built-in source, and an expected result. [Write your first pipeline](/learn/first-pipeline) · [Browse the Pythonic examples](/learn/#pythonic-examples)
 
 ## VTK Examples Website
 

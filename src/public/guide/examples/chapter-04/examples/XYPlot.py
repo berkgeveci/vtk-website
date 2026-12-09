@@ -37,11 +37,9 @@ pl3d = vtkMultiBlockPLOT3DReader(
     scalar_function_number=100,
     vector_function_number=202,
 )
-pl3d.update()
-
 # vtkMultiBlockPLOT3DReader returns a vtkMultiBlockDataSet.
 # Get the first block.
-output = pl3d.output.GetBlock(0)
+output = pl3d().GetBlock(0)
 
 # Create a line source to use for the probe lines.
 line = vtkLineSource(resolution=30)

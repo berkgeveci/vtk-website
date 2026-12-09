@@ -54,7 +54,7 @@ class HeightAbovePlane(VTKPythonAlgorithmBase):
 sphere = vtkSphereSource(radius=1)
 height = HeightAbovePlane(reference_z=2)
 pipeline = sphere >> height
-output = pipeline.update().output
+output = pipeline()
 assert output.point_data["HeightAbovePlane"].range == (-3.0, -1.0)
 assert "HeightAbovePlane" not in sphere.output.point_data
 ```

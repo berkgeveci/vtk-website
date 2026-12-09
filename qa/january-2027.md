@@ -4,16 +4,16 @@ Last checked December 9, 2026 on macOS arm64 with CPython 3.13.11. The Python qu
 
 | Build tested | Downloadable scripts passing | Failing |
 | --- | ---: | ---: |
-| Public nightly wheel `9.7.20261206.dev0` | 77 | 23 |
-| Local `pythonic-integration` build `9.7.20261208`, commit `2ec0c76087`, with Boost Graph | 100 | 0 |
+| Public nightly wheel `9.7.20261206.dev0` | 81 | 25 |
+| Local `pythonic-integration` build `9.7.20261208`, commit `2ec0c76087`, with Boost Graph | 106 | 0 |
 
-Each of the 87 Python scripts in the chapter ZIPs matched its source file. Those scripts and 13 other website downloads were run with their sample inputs. The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
+Each of the 88 Python scripts in the chapter ZIPs matched its source file. Those scripts, 5 Learn VTK scripts and 13 other website downloads were run with their sample inputs. The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
 
 ### Open issues in downloadable examples
 
 | First failure | Nightly | Local | What to verify before publication |
 | --- | ---: | ---: | --- |
-| Filter constructors reject `input_arrays` | 13 | 0 | Run the affected scripts with their named point, cell and vector inputs. Examples include evenly spaced streamlines, the Gulf of Aden streamlines and the Mount St. Helens warp. |
+| Filter constructors reject `input_arrays` | 15 | 0 | Run the affected scripts with their named point, cell and vector inputs. In the Learn collection, the reversed-flow selection returned 308 cells covering 11.97 mm² and the stream tracer produced three circular arcs on the local build. |
 | Filter constructors reject `contour_values` | 3 | 0 | Run the two Chapter 5 cutter examples. Run `parallel-knee.py` on four MPI ranks with the supplied knee scan and check for 315,106 triangles in total. The nightly failed in `vtkFlyingEdges3D` with MPI and `mpi4py` installed. |
 | Surface representations reject `color_array_name` | 3 | 0 | Render Chapter 5’s `python_source.py`, `python_filter.py` and `vis_quad.py` with their named color arrays. |
 | Plane widget ignores property assignments | 1 | 0 | The nightly opens the knee example with the native plane at the origin and plane drawing enabled. Check that it starts at the scan center (74.469, 89.2905, 100) with plane drawing disabled and that moving the widget updates the image slice. The same API appears in Chapter 13. [Repeatable widget test](../scripts/check-plane-widget.py) |
@@ -31,14 +31,17 @@ The [knee volume example](../src/public/examples/knee-volume.py) uses the repres
 
 ### Open issues in the book text
 
-These findings come from running Python code blocks in fresh processes. The 100-script totals above cover downloads only. Blocks that depend on preceding code, an external service or user input need to be checked in context.
+These findings come from running Python code blocks in fresh processes. The totals above cover downloads only. Blocks that depend on preceding code, an external service or user input need to be checked in context.
 
 | Where | Finding | January check |
 | --- | --- | --- |
+| [Views and representations](../src/guide/system-overview.md#color-a-slice-by-a-point-array) | The isosurface and volume rendered on both builds. The December 6 wheel rejected `color_array_name` for the colored slice. | Render the slice with the point array `RTData` and its scalar bar. At `z = 0` the point values span 75.73 to 286.34. |
+| [Pythonic VTK migration guide](../src/guide/pythonic-vtk.md#work-with-named-arrays-and-filter-roles) | The compiled C++ tube and both Python versions produced 84 points and 14 strips. The nightly requires the classic per-filter array selection for the contour example. The Pythonic build also accepts the named `scalars` role. | Verify that both array-selection forms cut 24 line segments at `z = 0.75` in the release wheel. |
 | [Chapter 3 property inspection](../src/guide/system-overview.md#python) and [Chapter 4 camera state](../src/guide/basics.md#savingrestoring-camera-state) | The public nightly lacks `vtkmodules.util.properties`. The local build ran the `describe`, `state` and `apply` examples. | Inspect a property, apply a nested state update and restore a camera using the published wheel. |
 | [Chapter 4 text](../src/guide/basics.md#2d-text-annotation) and [Chapter 7 volume rendering](../src/guide/volume-rendering.md) | In fresh processes both builds report a missing text renderer, a missing ray-cast display helper or a GPU volume mapper with no concrete implementation. Registering the rendering implementations resolved those errors. Two volume fragments also require a reader or renderer from the surrounding example. | Make the required imports and surrounding setup available, then render the text and volume and construct the cropping mapper in fresh processes. |
 | [Chapter 8 graph views](../src/guide/info-vis.md) | The random-graph layout, rendered-sphere view and vertex-degree snippets exited with SIGSEGV on both builds as printed. With macOS graphics access and explicit rendering imports, all three ran. The medal examples also ran on the local build with a sample table and those imports. The nightly first rejected `input_arrays`. | Include the rendering imports and rerun the examples in fresh processes. The successful control registered `vtkRenderingOpenGL2`, `vtkRenderingFreeType`, `vtkInteractionStyle` and `vtkRenderingVolumeOpenGL2` together. Make `medals.txt`, `vtkclasses.xml` and `vtklibrary.xml` available for the data-driven examples. |
 | [Chapter 12 importers](../src/guide/reading-writing.md#123-importers) | The example logs a VTK error opening `iflamigm.3ds`. The site does not supply that input. | Provide a data link or a bundled input and confirm that the importer creates actors. |
+| [Chapter 12 field data](../src/guide/reading-writing.md#127-working-with-field-data) | The local build produced a 50 × 50 × 50 volume from the financial data. The December 6 wheel rejected `input_arrays` on `vtkGaussianSplatter`. | Run the published calculation with the Chapter 10 `financial.txt` file and check that the maximum is about 122.81. |
 
 ### Wheel availability
 

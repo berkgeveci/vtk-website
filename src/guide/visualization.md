@@ -326,9 +326,7 @@ sample = vtkSampleFunction(
     implicit_function=quadric,
     compute_normals=False,
 )
-sample.update()
-
-plane = vtkPlane(origin=sample.output.center, normal=(1, 0, 0))
+plane = vtkPlane(origin=sample().center, normal=(1, 0, 0))
 
 clipper = vtkTableBasedClipDataSet(clip_function=plane, value=0.0)
 sample >> clipper

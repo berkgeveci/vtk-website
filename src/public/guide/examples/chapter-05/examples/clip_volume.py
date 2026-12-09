@@ -25,11 +25,11 @@ sample = vtkSampleFunction(
     implicit_function=quadric,
     compute_normals=False,
 )
-sample.update()
+volume = sample()
 
 # Clip the volume with a plane.  vtkTableBasedClipDataSet works on any
 # vtkDataSet (including vtkImageData, vtkUnstructuredGrid, etc.).
-plane = vtkPlane(origin=sample.output.center, normal=(1, 0, 0))
+plane = vtkPlane(origin=volume.center, normal=(1, 0, 0))
 
 clipper = vtkTableBasedClipDataSet(clip_function=plane, value=0.0)
 sample >> clipper
@@ -38,7 +38,7 @@ sample >> clipper
 surface = vtkGeometryFilter()
 clipper >> surface
 
-mapper = vtkPolyDataMapper(scalar_range=sample.output.scalar_range)
+mapper = vtkPolyDataMapper(scalar_range=volume.scalar_range)
 surface >> mapper
 
 actor = vtkActor(mapper=mapper)

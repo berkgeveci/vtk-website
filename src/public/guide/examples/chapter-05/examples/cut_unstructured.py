@@ -24,21 +24,19 @@ sample = vtkSampleFunction(
     implicit_function=quadric,
     compute_normals=False,
 )
-sample.update()
-
-center = sample.output.center
+volume = sample()
 
 # Cut with three orthogonal planes passing through the center.
 append = vtkAppendPolyData()
 
 for normal in [(1, 0, 0), (0, 1, 0), (0, 0, 1)]:
-    plane = vtkPlane(origin=center, normal=normal)
+    plane = vtkPlane(origin=volume.center, normal=normal)
 
     cutter = vtkCutter(cut_function=plane)
     sample >> cutter
     cutter >> append
 
-mapper = vtkPolyDataMapper(scalar_range=sample.output.scalar_range)
+mapper = vtkPolyDataMapper(scalar_range=volume.scalar_range)
 append >> mapper
 
 actor = vtkActor(mapper=mapper)

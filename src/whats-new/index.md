@@ -53,7 +53,7 @@ VTK’s Python API lets you use NumPy alongside the toolkit’s mesh types and v
 - **Calculate with the mesh geometry.** `functions.gradient(mesh.point_data["pressure"])` uses the mesh’s geometry and connectivity to compute spatial gradients, including on unstructured grids.
 - **Work across partitions.** A named field on a partitioned dataset can span multiple pieces. A reduction such as `parts.point_data["speed"].mean()` works across those pieces while the dataset keeps its partitions.
 
-[Python views and properties in the User’s Guide](/guide/system-overview#python) · [Math on meshes](https://www.kitware.com/math-on-meshes/)
+[Pythonic VTK in the User’s Guide](/guide/pythonic-vtk) · [Inspect and restore Python properties](/guide/system-overview#python) · [Math on meshes](https://www.kitware.com/math-on-meshes/)
 
 <div class="news-example">
 <div>

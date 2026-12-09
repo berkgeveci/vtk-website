@@ -52,12 +52,25 @@ export default defineConfig({
       { text: 'Showcases', link: '/showcases/' },
       { text: 'Capabilities', link: '/features/', activeMatch: '^/features(/|$)' },
       { text: 'What’s new', link: '/whats-new/' },
-      { text: 'Learn', link: '/learn/' },
+      { text: 'Learn', link: '/learn/', activeMatch: '^/learn(/|$)' },
       { text: 'User’s Guide', link: '/guide/', activeMatch: '^/guide(/|$)' },
       { text: 'Project', link: '/about/', activeMatch: '^/(about|community|ecosystem)(/|$)' },
       { text: 'Get VTK', link: '/download/' }
     ],
     sidebar: {
+      '/learn/': [
+        { text: 'Learn VTK', link: '/learn/' },
+        { text: 'Write your first pipeline', link: '/learn/first-pipeline' },
+        {
+          text: 'Pythonic examples',
+          items: [
+            { text: 'Slice a surface and save the curves', link: '/learn/torus-section' },
+            { text: 'Measure reversed flow', link: '/learn/reverse-flow-cells' },
+            { text: 'Sample a terrain transect', link: '/learn/terrain-transect' },
+            { text: 'Trace seeded streamlines', link: '/learn/seeded-streamlines' }
+          ]
+        }
+      ],
       '/showcases/': [
         {
           text: 'Showcases',
@@ -117,7 +130,8 @@ export default defineConfig({
           items: [
             { text: '1. Welcome', link: '/guide/welcome' },
             { text: '2. Installation', link: '/guide/installation' },
-            { text: '3. System Overview', link: '/guide/system-overview' }
+            { text: '3. System Overview', link: '/guide/system-overview' },
+            { text: 'Pythonic VTK migration guide', link: '/guide/pythonic-vtk' }
           ]
         },
         {
