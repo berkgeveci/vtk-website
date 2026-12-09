@@ -1,88 +1,85 @@
 import { defineConfig } from 'vitepress'
+import { showcases } from './theme/showcases'
+
+const projectSidebar = [
+  {
+    text: 'About VTK',
+    items: [
+      { text: 'Project overview', link: '/about/' },
+      { text: 'History', link: '/about/history' },
+      { text: 'Contributors', link: '/about/contributors' },
+      { text: 'License', link: '/about/license' },
+      { text: 'Citing VTK', link: '/about/citing' },
+      { text: 'Logo downloads', link: '/about/logo' }
+    ]
+  },
+  {
+    text: 'Participate',
+    items: [
+      { text: 'Community and help', link: '/community/' },
+      { text: 'Contributing', link: '/community/contributing' },
+      { text: 'Events', link: '/community/events' },
+      { text: 'Professional support', link: '/community/services' }
+    ]
+  },
+  {
+    text: 'Ecosystem',
+    link: '/ecosystem/',
+    collapsed: true,
+    items: [
+      { text: 'ParaView', link: '/ecosystem/paraview' },
+      { text: '3D Slicer', link: '/ecosystem/slicer' },
+      { text: 'Point Cloud Library', link: '/ecosystem/point-cloud-library' },
+      { text: 'GeoVista', link: '/ecosystem/geovista' },
+      { text: 'PyVista', link: '/ecosystem/pyvista' },
+      { text: 'vedo', link: '/ecosystem/vedo' },
+      { text: 'vtk.js', link: '/ecosystem/vtk-js' },
+      { text: 'trame', link: '/ecosystem/trame' }
+    ]
+  }
+]
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  base: '/',
+  base: process.env.VTK_SITE_BASE || '/',
   title: "VTK",
   description: "The Visualization Toolkit (VTK) is open source software for manipulating and displaying scientific data. It comes with state-of-the-art tools for 3D rendering.",
   themeConfig: {
-    // https://vitepress.dev/reference/default-theme-config
+    logo: { src: '/vtk-logo.png', alt: 'VTK home' },
+    siteTitle: false,
+    search: { provider: 'local' },
     nav: [
-      {
-        text: 'About',
-        items: [
-          { text: 'Overview', link: '/about/' },
-          { text: 'Features', link: '/features/' },
-          { text: 'Solutions', link: '/solutions/' },
-          { text: 'History', link: '/about/history' },
-          { text: 'License', link: '/about/license' },
-          { text: 'Citing VTK', link: '/about/citing' },
-          { text: 'Contributors', link: '/about/contributors' }
-        ]
-      },
-      {
-        text: 'Ecosystem',
-        items: [
-          { text: 'Overview', link: '/ecosystem/' },
-          { text: 'ParaView', link: '/ecosystem/paraview' },
-          { text: 'Trame', link: '/ecosystem/trame' },
-          { text: 'PyVista', link: '/ecosystem/pyvista' },
-          { text: 'vtk.js', link: '/ecosystem/vtk-js' },
-          { text: '3D Slicer', link: '/ecosystem/slicer' }
-        ]
-      },
-      {
-        text: 'Learn',
-        items: [
-          { text: 'Getting Started', link: '/getting-started/' },
-          { text: "User's Guide", link: '/guide/' },
-          { text: 'Examples', link: '/examples/' },
-          { text: 'API Reference', link: '/docs/api' },
-          { text: 'Data Formats', link: '/docs/formats' },
-          { text: 'Modules', link: '/docs/modules' },
-          { text: 'Building from Source', link: '/docs/building' },
-          { text: 'VTK Textbook', link: '/docs/textbook' }
-        ]
-      },
-      {
-        text: 'Community',
-        items: [
-          { text: 'Overview', link: '/community/' },
-          { text: 'Contributing', link: '/community/contributing' },
-          { text: 'Professional Services', link: '/community/services' },
-          { text: 'Events', link: '/community/events' },
-          { text: 'Gallery', link: '/gallery/' }
-        ]
-      },
-      { text: 'Download', link: '/download/' }
+      { text: 'Showcases', link: '/showcases/' },
+      { text: 'Capabilities', link: '/features/', activeMatch: '^/features(/|$)' },
+      { text: 'What’s new', link: '/whats-new/' },
+      { text: 'Learn', link: '/learn/' },
+      { text: 'User’s Guide', link: '/guide/', activeMatch: '^/guide(/|$)' },
+      { text: 'Project', link: '/about/', activeMatch: '^/(about|community|ecosystem)(/|$)' },
+      { text: 'Get VTK', link: '/download/' }
     ],
-
     sidebar: {
-      '/about/': [
+      '/showcases/': [
         {
-          text: 'About VTK',
+          text: 'Showcases',
           items: [
-            { text: 'Overview', link: '/about/' },
-            { text: 'History', link: '/about/history' },
-            { text: 'License', link: '/about/license' },
-            { text: 'Citing VTK', link: '/about/citing' },
-            { text: 'Logo', link: '/about/logo' },
-            { text: 'Contributors', link: '/about/contributors' }
+            { text: 'All showcases', link: '/showcases/' },
+            ...showcases.map(({ title, link }) => ({ text: title, link }))
           ]
         }
       ],
+      '/about/': projectSidebar,
       '/features/': [
         {
-          text: 'Features',
+          text: 'Capabilities',
           items: [
             { text: 'Overview', link: '/features/' },
             { text: 'Data Model', link: '/features/data-model' },
+            { text: 'I/O', link: '/features/io' },
             { text: 'Filters', link: '/features/filters' },
             { text: 'Rendering', link: '/features/rendering' },
             { text: 'Interaction', link: '/features/interaction' },
             { text: 'Charts', link: '/features/charts' },
-            { text: 'Parallel Processing', link: '/features/parallel' },
-            { text: 'I/O Formats', link: '/features/io' }
+            { text: 'Parallel Processing', link: '/features/parallel' }
           ]
         }
       ],
@@ -99,19 +96,7 @@ export default defineConfig({
           ]
         }
       ],
-      '/ecosystem/': [
-        {
-          text: 'Ecosystem',
-          items: [
-            { text: 'Overview', link: '/ecosystem/' },
-            { text: 'ParaView', link: '/ecosystem/paraview' },
-            { text: 'Trame', link: '/ecosystem/trame' },
-            { text: 'PyVista', link: '/ecosystem/pyvista' },
-            { text: 'vtk.js', link: '/ecosystem/vtk-js' },
-            { text: '3D Slicer', link: '/ecosystem/slicer' }
-          ]
-        }
-      ],
+      '/ecosystem/': projectSidebar,
       '/getting-started/': [
         {
           text: 'Getting Started',
@@ -125,22 +110,42 @@ export default defineConfig({
         }
       ],
       '/guide/': [
+        { text: 'VTK User’s Guide', link: '/guide/' },
         {
-          text: "User's Guide",
+          text: 'I. An Introduction to VTK',
+          collapsed: true,
           items: [
-            { text: 'Overview', link: '/guide/' },
-            { text: 'Installation', link: '/guide/installation' },
-            { text: 'System Overview', link: '/guide/system-overview' },
-            { text: 'The Basics', link: '/guide/basics' },
-            { text: 'Visualization Techniques', link: '/guide/visualization' },
-            { text: 'Image Processing', link: '/guide/image-processing' },
-            { text: 'Volume Rendering', link: '/guide/volume-rendering' },
-            { text: 'Information Visualization', link: '/guide/info-vis' },
-            { text: 'Geospatial Visualization', link: '/guide/geospatial' },
-            { text: 'Building Models', link: '/guide/building-models' },
-            { text: 'Time-Varying Data', link: '/guide/time-varying' },
-            { text: 'Reading & Writing Data', link: '/guide/reading-writing' },
-            { text: 'Interaction & Widgets', link: '/guide/interaction' }
+            { text: '1. Welcome', link: '/guide/welcome' },
+            { text: '2. Installation', link: '/guide/installation' },
+            { text: '3. System Overview', link: '/guide/system-overview' }
+          ]
+        },
+        {
+          text: 'II. Learn VTK by Example',
+          collapsed: true,
+          items: [
+            { text: '4. The Basics', link: '/guide/basics' },
+            { text: '5. Visualization Techniques', link: '/guide/visualization' },
+            { text: '6. Image Processing', link: '/guide/image-processing' },
+            { text: '7. Volume Rendering', link: '/guide/volume-rendering' },
+            { text: '8. Information Visualization', link: '/guide/info-vis' },
+            { text: '9. Geospatial Visualization', link: '/guide/geospatial' },
+            { text: '10. Building Models', link: '/guide/building-models' },
+            { text: '11. Time Varying Data', link: '/guide/time-varying' },
+            { text: '12. Reading and Writing Data', link: '/guide/reading-writing' },
+            { text: '13. Interaction, Widgets and Selections', link: '/guide/interaction' }
+          ]
+        },
+        {
+          text: 'III. VTK Developer’s Guide',
+          collapsed: true,
+          items: [
+            { text: '14. Contributing Code', link: '/guide/contributing-code' },
+            { text: '15. Managing Pipeline Execution', link: '/guide/pipeline-execution' },
+            { text: '16. Interfacing to VTK Data Objects', link: '/guide/data-objects' },
+            { text: '17. How to Write an Algorithm for VTK', link: '/guide/writing-algorithms' },
+            { text: '18. Integrating with the Windowing System', link: '/guide/windowing' },
+            { text: '19. Coding Resources', link: '/guide/coding-resources' }
           ]
         }
       ],
@@ -157,22 +162,12 @@ export default defineConfig({
           ]
         }
       ],
-      '/community/': [
-        {
-          text: 'Community',
-          items: [
-            { text: 'Overview', link: '/community/' },
-            { text: 'Contributing', link: '/community/contributing' },
-            { text: 'Professional Services', link: '/community/services' },
-            { text: 'Events', link: '/community/events' }
-          ]
-        }
-      ]
+      '/community/': projectSidebar
     },
 
     socialLinks: [
       { icon: 'discourse', link: 'https://discourse.vtk.org' },
-      { icon: 'gitlab', link: 'https://gitlab.kitware.com/Kitware/vtk' },
+      { icon: 'gitlab', link: 'https://gitlab.kitware.com/vtk/vtk' },
       { icon: 'github', link: 'https://github.com/Kitware/vtk' }
     ]
   }

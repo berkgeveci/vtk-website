@@ -1,31 +1,17 @@
-# Professional Services
+# Professional support
 
-[Kitware](https://www.kitware.com) provides professional services for organizations using VTK.
+Kitware offers professional support, consulting, and training for teams that use VTK. Its engineers can help with a specific technical question or work with you on a larger application or integration.
 
-## Services Offered
+## Support and consulting
 
-### Custom Development
-- Custom VTK-based application development
-- Integration of VTK into existing software
-- Performance optimization
-- Porting and platform support
+Bring a pipeline you want to speed up, a format you need to read, or an application you want to move to the web. Kitware can review the approach or help design and implement the work.
 
-### Training
-- VTK fundamentals and advanced topics
-- ParaView training
-- Custom training programs tailored to your team
+[Explore Kitware support](https://www.kitware.com/support/) · [Contact Kitware about a project](https://www.kitware.com/contact/)
 
-### Consulting
-- Architecture review and recommendations
-- Visualization strategy consulting
-- Data pipeline design
-- Technology evaluation
+## Training
 
-### Support
-- Priority bug fixes and feature requests
-- Dedicated engineering support
-- Long-term maintenance agreements
+Kitware offers courses and tailored training. The training catalog also includes recorded webinars on current VTK features and workflows.
 
-## Contact
+[Browse courses and webinars](https://www.kitware.com/training/) · [See VTK events and recordings](/community/events)
 
-Visit [kitware.com](https://www.kitware.com/contact/) to discuss your visualization needs.
+For public questions and shared examples, visit [VTK Discourse](/community/).

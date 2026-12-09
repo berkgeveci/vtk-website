@@ -1,34 +1,19 @@
 # PyVista
 
-[PyVista](https://docs.pyvista.org/) is a Pythonic interface to VTK that streamlines 3D plotting and mesh analysis.
+PyVista gives Python users access to VTK datasets, filters, and rendering through a NumPy-friendly interface.
 
-## Overview
+[PyVista documentation](https://docs.pyvista.org/) · [Browse runnable examples](https://docs.pyvista.org/examples/)
 
-PyVista wraps VTK with a NumPy-friendly API, making it easy to create visualizations with just a few lines of Python. It is particularly popular in the scientific Python community for its intuitive interface.
+## See how a mesh deforms
 
-## Key Features
+In the DOLFINx example, a finite-element function becomes a VTK mesh with values attached to its points. PyVista can show the undeformed geometry alongside a displacement view and color the result by the field on the mesh. The example includes a Python script and a notebook.
 
-- **Pythonic API** — NumPy-style access to VTK data structures
-- **Easy plotting** — Create 3D visualizations in a few lines of code
-- **Mesh analysis** — Boolean operations, smoothing, decimation, and more
-- **Jupyter support** — Interactive 3D widgets in notebooks
-- **File I/O** — Read and write many mesh formats
-- **Integration** — Works with NumPy, SciPy, and other scientific Python libraries
+[Run the finite-element visualization example](https://docs.fenicsproject.org/dolfinx/main/python/demos/demo_pyvista.html)
 
-## Getting Started
+## See what other projects build with it
 
-```bash
-pip install pyvista
-```
+- [GeoVista](/ecosystem/geovista) adds cartographic coordinates, coastlines, and Earth-science datasets.
+- [MNE-Python](https://mne.tools/stable/generated/mne.viz.set_3d_backend.html) uses the PyVistaQt backend for interactive 3D views of brains and sensor positions.
+- [PyAnsys DPF](https://dpf.docs.pyansys.com/version/stable/introduction.html) uses VTK and PyVista to visualize simulation results.
 
-```python
-import pyvista as pv
-mesh = pv.Sphere()
-mesh.plot()
-```
-
-## Links
-
-- [PyVista documentation](https://docs.pyvista.org/)
-- [PyVista on GitHub](https://github.com/pyvista/pyvista)
-- [PyVista examples](https://docs.pyvista.org/examples/)
+[Use VTK in Jupyter](https://docs.vtk.org/en/latest/getting_started/#using-jupyter) · [Explore VTK’s Python API](/whats-new/#pythonic-vtk)

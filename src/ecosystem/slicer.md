@@ -1,32 +1,26 @@
 # 3D Slicer
 
-[3D Slicer](https://www.slicer.org/) is a free, open-source platform for medical image informatics, image processing, and 3D visualization built on VTK.
+3D Slicer uses VTK to display slices, volumes, and surface models in the same scene. Its Segment Editor lets you label regions in a scan and view them in 3D.
 
-## Overview
+[Get 3D Slicer](https://download.slicer.org/) · [See how Slicer uses VTK](https://slicer.readthedocs.io/en/latest/developer_guide/displayable_managers_overview.html)
 
-3D Slicer provides a comprehensive environment for medical image computing. It is widely used in clinical research, pre-surgical planning, and medical education. Slicer uses VTK for all its 3D rendering and data processing.
+## Inspect a knee in slices and in 3D
 
-## Key Features
+Moving through the slices shows how the bones change shape across the joint. A 3D view makes it easier to see how the surfaces fit together.
 
-- **Multi-modality support** — CT, MRI, PET, ultrasound, and more
-- **Segmentation** — Manual and semi-automatic segmentation tools
-- **Registration** — Image alignment and atlas-based registration
-- **DICOM support** — Full DICOM reading, writing, and networking
-- **3D printing** — Export segmented models for 3D printing
-- **Extensions** — Rich ecosystem of community extensions
-- **Python scripting** — Automate workflows and create custom modules
+![A VTK rendering of the Visible Woman knee volume with dense structures highlighted in ivory.](/showcase/knee.webp)
 
-## Use Cases
+*VTK volume rendering of the Visible Woman knee scan. The downloadable volume is the browser demo’s resampled scan in NRRD format.*
 
-- Surgical planning and navigation
-- Radiation therapy planning
-- Neuroimaging research
-- Cardiac imaging
-- Orthopedic analysis
-- Veterinary medicine
+<script setup>
+import { withBase } from 'vitepress'
+</script>
 
-## Links
+<a :href="withBase('/ecosystem/visible-woman-knee.nrrd')" download>Download the knee scan (.nrrd)</a>
 
-- [3D Slicer website](https://www.slicer.org/)
-- [Slicer documentation](https://slicer.readthedocs.io/)
-- [Slicer on GitHub](https://github.com/Slicer/Slicer)
+1. Open **Add Data**, select the NRRD file, and load it as a volume.
+2. Scroll through the slice views to locate the joint.
+3. In **Segment Editor**, add a segment and select **Threshold**. Try a lower bound of **90** with the upper bound at the dataset maximum. The values are the sample’s stored intensities.
+4. Click **Apply**, then **Show 3D** to see the selected structures as a surface. Adjust the threshold to see how the choice changes the result.
+
+[Read the Segment Editor guide](https://slicer.readthedocs.io/en/latest/user_guide/modules/segmenteditor.html) · [Explore the same scan in the browser](/whats-new/#knee-scan) · [View the source dataset](https://github.com/pyvista/data/blob/master/Data/vw_knee.slc)

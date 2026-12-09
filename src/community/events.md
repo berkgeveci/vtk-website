@@ -1,28 +1,26 @@
-# Events
+# Events and recordings
 
-Stay connected with the VTK community through regular events.
+Follow the VTK announcements forum for new release webinars, hackathons, and community meetings.
 
-## Office Hours
+[Follow VTK announcements](https://discourse.vtk.org/c/announcements/5)
 
-Kitware hosts regular VTK and ParaView office hours where community members can ask questions and get help from core developers.
+## VTK Project Days 2027 {#vtk-project-days}
 
-- Open to all community members
-- Informal Q&A format
-- Announcements posted on [Discourse](https://discourse.vtk.org)
+**February 23–24, 2027** · Kitware headquarters in Clifton Park, New York and online
 
-## Conferences
+The inaugural Project Days bring VTK users, contributors, and maintainers together around VTK 10. The announced program pairs technical presentations with office hours and discussions on WebGPU migration, browser applications, Python, and the project roadmap.
 
-### VIS (IEEE Visualization Conference)
-The premier forum for visualization research. VTK-related papers and tutorials are regularly presented.
+[Read the save-the-date and follow registration updates](https://discourse.vtk.org/t/16620)
 
-### Kitware Annual Webinars
-Technical webinars covering VTK features, best practices, and case studies.
+## Recent recordings
 
-## Past Events
+- [What’s new in VTK 9.7](https://www.youtube.com/watch?v=fMEF2HlM6Oo) covers the Python API, rendering, and changes for C++ developers.
+- [What’s new in VTK.wasm](https://www.kitware.com/webinars/whats-new-in-vtk-wasm/) shows standalone browser rendering and how trame applications can render on the client.
 
-*Event archive coming soon.*
+[Browse Kitware’s webinar catalog](https://www.kitware.com/webinars/)
 
-## Stay Updated
+## Community work
 
-- Follow [VTK on Discourse](https://discourse.vtk.org) for event announcements
-- Subscribe to the [Kitware Blog](https://www.kitware.com/blog/) for news
+At the May 2026 VTK hackathon, contributors triaged issues, worked on failing tests, and opened merge requests for fixes across the toolkit.
+
+[Read the hackathon recap](https://discourse.vtk.org/t/vtk-hackathon-on-may-13-2026/16407/5) · [Find ways to contribute](/community/contributing)

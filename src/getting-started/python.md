@@ -1,49 +1,30 @@
 # Getting Started with Python
 
-The fastest way to start using VTK is through Python with pip.
+This example uses VTK 10 to display a sphere and reveal the facets that make up its surface.
 
 ## Installation
 
+Use the Python environment for your VTK 10 build, or install a VTK 10 wheel for your platform in a virtual environment.
+
 ```bash
-pip install vtk
+python -m pip install "vtk>=10" numpy
 ```
+
+To check that your interpreter has the scientific view used below, run `python -c "from vtkmodules.vtkViewsScivis import vtkScivisView"`. The installation chapter covers configuring a source build with Python wrapping. [VTK installation](../guide/installation)
 
 ## Your First Visualization
 
 ```python
-import vtkmodules.all as vtk
+from vtkmodules.vtkFiltersSources import vtkSphereSource
+from vtkmodules.vtkViewsScivis import vtkScivisView
 
-# Create a sphere source
-sphere = vtk.vtkSphereSource()
-sphere.SetRadius(1.0)
-sphere.SetThetaResolution(32)
-sphere.SetPhiResolution(32)
-
-# Create a mapper
-mapper = vtk.vtkPolyDataMapper()
-mapper.SetInputConnection(sphere.GetOutputPort())
-
-# Create an actor
-actor = vtk.vtkActor()
-actor.SetMapper(mapper)
-
-# Create a renderer and render window
-renderer = vtk.vtkRenderer()
-renderer.AddActor(actor)
-renderer.SetBackground(0.1, 0.2, 0.4)
-
-render_window = vtk.vtkRenderWindow()
-render_window.AddRenderer(renderer)
-render_window.SetSize(800, 600)
-
-# Create an interactor
-interactor = vtk.vtkRenderWindowInteractor()
-interactor.SetRenderWindow(render_window)
-
-# Start the visualization
-render_window.Render()
-interactor.Start()
+sphere = vtkSphereSource(radius=1, theta_resolution=32, phi_resolution=32)
+view = vtkScivisView(window_title="Sphere", size=(800, 600))
+surface = view.show(sphere, color="tomato", representation="surfacewithedges")
+view.Start()
 ```
+
+Drag to rotate the sphere. Try setting `sphere.theta_resolution = 12` before starting the view to see the effect on its geometry. Set `surface.opacity = 0.5` to change how the same geometry is drawn.
 
 ## Next Steps
 

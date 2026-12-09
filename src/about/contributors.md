@@ -1,33 +1,13 @@
 # Contributors
 
-VTK is developed and maintained through the collaborative efforts of individuals and organizations worldwide.
+VTK began with Will Schroeder, Ken Martin, and Bill Lorensen. Its development now includes engineers, researchers, and other users from industry, academia, government labs, and the wider open-source community.
 
-## Kitware
+Kitware helps develop and maintain VTK. The project’s acknowledgments also recognize Los Alamos National Laboratory, Sandia National Laboratories, the National Library of Medicine, the U.S. Department of Energy’s Advanced Simulation and Computing program, and the U.S. Army Research Laboratory.
 
-[Kitware, Inc.](https://www.kitware.com) is the primary steward of VTK, providing core development, release management, and long-term maintenance. Kitware was founded in 1998 specifically to support VTK and other open-source scientific computing projects.
+[Project acknowledgments](https://docs.vtk.org/en/latest/about.html#acknowledgments) · [Browse contributors in the repository mirror](https://github.com/Kitware/VTK/graphs/contributors)
 
-## National Laboratories
+## Follow the work
 
-VTK has benefited from significant contributions by national laboratories, including:
+The GitLab repository hosts VTK’s source, issues, and merge requests. On Discourse, users share examples, report behavior they want to understand, and discuss design and project policies.
 
-- **Sandia National Laboratories** — Information visualization, parallel processing
-- **Los Alamos National Laboratory** — Large-scale visualization, parallel rendering
-- **Argonne National Laboratory** — Scientific visualization research
-
-## Academic Institutions
-
-Researchers and students from universities around the world have contributed algorithms, bug fixes, and extensions to VTK.
-
-## Community Contributors
-
-The VTK community includes hundreds of individual contributors who participate through:
-
-- Code contributions via merge requests
-- Bug reports and feature requests
-- Documentation improvements
-- Community support on the Discourse forum
-- Conference presentations and tutorials
-
-## How to Contribute
-
-Interested in contributing? See our [Contributing Guide](/community/contributing) for details on how to get involved.
+[Browse VTK merge requests](https://gitlab.kitware.com/vtk/vtk/-/merge_requests) · [Follow governance discussions](https://discourse.vtk.org/c/governance/15) · [Find a way to contribute](/community/contributing)

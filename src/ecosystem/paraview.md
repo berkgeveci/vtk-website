@@ -1,30 +1,32 @@
 # ParaView
 
-[ParaView](https://www.paraview.org/) is an open-source, multi-platform data analysis and visualization application built on VTK.
+ParaView uses VTK to read, process, and render scientific data. Its graphical interface lets you build a pipeline, inspect the result as you change it, and run the same workflow in batch or on a remote compute server.
 
-## Overview
+[Get ParaView](https://www.paraview.org/download/) · [Read the ParaView user guide](https://docs.paraview.org/en/latest/UsersGuide/)
 
-ParaView provides a complete GUI-based application for scientific visualization, making VTK's capabilities accessible without writing code. It is used worldwide in academia, government, and industry for post-processing simulation data.
+## Find reverse flow ahead of a blunt fin
 
-## Key Features
+Water approaching a blunt fin rolls back along the plate and forms a horseshoe vortex. A center section through the simulation shows where the streamwise velocity changes sign.
 
-- **Interactive GUI** — Point-and-click access to VTK filters and rendering
-- **Python scripting** — Automate workflows with Python
-- **Parallel processing** — Scale to thousands of cores for large datasets
-- **Client-server architecture** — Visualize remote data without transferring files
-- **In-situ visualization** — Analyze simulation data as it is generated (Catalyst)
-- **Extensible** — Custom plugins for specialized functionality
+![A cross section of water approaching the fin, with a gold line tracing the boundary of reverse flow.](/whats-new/blunt-fin-flow.webp)
 
-## Use Cases
+*VTK rendering of the OpenFOAM center section. Color encodes vorticity, white lines trace the flow, and gold marks where the streamwise velocity crosses zero.*
 
-- CFD and FEA post-processing
-- Climate and weather data analysis
-- Astrophysics simulations
-- Materials science
-- Oil and gas exploration
+<script setup>
+import { withBase } from 'vitepress'
+</script>
 
-## Links
+<a :href="withBase('/ecosystem/blunt-fin-section.vtu')" download>Download the center-section mesh (.vtu)</a>
 
-- [ParaView website](https://www.paraview.org/)
-- [ParaView documentation](https://docs.paraview.org/)
-- [ParaView on GitHub](https://github.com/Kitware/ParaView)
+1. Open the mesh in ParaView and click **Apply**. Rotate the view until you are looking straight at the section.
+2. Color the mesh by **Vorticity**.
+3. Select the mesh in the Pipeline Browser and add **Contour**. Set **Contour By** to **Streamwise velocity** and the contour value to **0**. Click **Apply**.
+4. Turn the source mesh’s visibility back on so the contour and the vorticity field appear together.
+
+[See the vortex in 3D](/showcases/fin) · [Reproduce the full analysis in Python](/whats-new/#blunt-fin-python)
+
+## Scale up the same workflow
+
+Use ParaView’s client–server mode to work with data on a remote system. ParaView Catalyst can run analysis as a simulation advances, so selected results can be analyzed or written without saving every field at every time step.
+
+[Client–server visualization](https://docs.paraview.org/en/latest/Tutorials/SelfDirectedTutorial/visualizingLargeModels.html) · [ParaView Catalyst](https://docs.paraview.org/en/latest/Catalyst/introduction.html)

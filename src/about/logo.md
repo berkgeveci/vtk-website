@@ -1,22 +1,15 @@
-# VTK Logo
+# VTK logo
 
-Official VTK logos for use in presentations, publications, and websites.
+Use this transparent PNG when referring to the Visualization Toolkit in a presentation, publication, or website.
 
-## Usage Guidelines
+<script setup>
+import { withBase } from 'vitepress'
+</script>
 
-- Use the official logos without modification
-- Maintain the aspect ratio when resizing
-- Ensure adequate spacing around the logo
-- Do not alter the colors or proportions
+<div class="project-logo">
+  <img :src="withBase('/branding/vtk-logo-1200.png')" width="360" height="193" alt="Visualization Toolkit logo">
+</div>
 
-## Available Formats
+<a :href="withBase('/branding/vtk-logo-1200.png')" download>Download the transparent PNG (1200 × 644)</a>
 
-*Logo downloads will be available here in the following formats:*
-
-- **SVG** — Scalable vector format for web and print
-- **PNG** — High-resolution raster format with transparent background
-- **PDF** — Vector format for print publications
-
-## Download
-
-*Logo files coming soon.*
+[Find additional sizes and white-background versions](https://vtk.org/about/#logos)

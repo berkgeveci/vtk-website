@@ -1,25 +1,27 @@
 # History of VTK
 
-VTK has a rich history spanning over three decades of development in scientific visualization.
+VTK started as a way to teach computer graphics and visualization with working code. As more people adopted it, their projects shaped what the toolkit could do.
 
-## Origins (1993)
+## 1993–1994 · A book and a codebase
 
-VTK was originally developed at GE Corporate Research & Development (now GE Global Research) in Niskayuna, New York. The project was created by Will Schroeder, Ken Martin, and Bill Lorensen as a companion to their textbook *The Visualization Toolkit: An Object-Oriented Approach to 3D Graphics*.
+Will Schroeder, Ken Martin, and Bill Lorensen began writing a graphics textbook and its companion software in December 1993. They drew on their work at GE Research, where they had built object-oriented graphics systems. The companion toolkit was first released in 1994 so readers could implement and extend the algorithms they were studying.
 
-## Kitware and Open Source
+[VTK’s history in the documentation](https://docs.vtk.org/en/latest/about.html#history) · [Read the VTK Book online](https://book.vtk.org/)
 
-- **1998** — Kitware, Inc. was founded to support and continue VTK development
-- The project transitioned to a fully open-source development model
-- Kitware became the primary steward of the VTK codebase
+## 1998 · Kitware is founded
 
-## Evolution
+Early users brought VTK into classrooms, medical imaging projects, and national laboratories. In 1998, Schroeder and Martin co-founded Kitware with Lisa Avila, Charles Law, and Bill Hoffman. Kitware continued development as the community grew. Sandia National Laboratories later helped expand VTK’s charts and information visualization.
 
-- Growth from a textbook companion to a comprehensive visualization framework
-- Addition of parallel processing, volume rendering, and information visualization capabilities
-- Development of language bindings for Python and Java
-- Integration with major scientific computing ecosystems
-- Spawned derivative projects including ParaView, 3D Slicer, and vtk.js
+[Read the original project history](https://vtk.org/about/#history) · [See project contributors](/about/contributors)
 
-## VTK Today
+## From a toolkit to a foundation
 
-VTK continues to evolve with active development, regular releases, and a growing community of contributors from academia, government laboratories, and industry worldwide.
+VTK’s readers, data model, filters, and renderers became building blocks for applications including ParaView and 3D Slicer. The toolkit now serves workflows from interactive Python analysis to distributed visualization on supercomputers.
+
+[Explore applications and libraries built with VTK](/ecosystem/)
+
+## VTK today
+
+Work on the Python API, WebGPU rendering, and WebAssembly continues to expand where developers can use the same toolkit. The release notes document changes by version.
+
+[See recent developments in action](/whats-new/) · [Read the release notes](https://docs.vtk.org/en/latest/release_details/index.html)

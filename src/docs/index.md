@@ -11,7 +11,7 @@ Central hub for VTK documentation resources.
 
 ## Learning Resources
 
-- [**User's Guide**](/guide/) — Comprehensive guide to using VTK
+- [**User's Guide**](/guide/) — The complete web edition, chapter examples and the original print edition
 - [**VTK Textbook**](/docs/textbook) — The Visualization Toolkit textbook
 - [**Examples**](https://examples.vtk.org) — Searchable collection of VTK examples
 - [**Getting Started**](/getting-started/) — Quick start guides by language

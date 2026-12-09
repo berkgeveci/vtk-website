@@ -1,6 +1,6 @@
 # Getting Started with C++
 
-Build VTK applications in C++ for maximum performance.
+Display a sphere with visible mesh edges using a VTK 10 scientific view and a surface representation.
 
 ## Prerequisites
 
@@ -15,11 +15,9 @@ cmake_minimum_required(VERSION 3.12)
 project(MyVTKApp)
 
 find_package(VTK REQUIRED COMPONENTS
-  CommonCore
   FiltersSources
-  InteractionStyle
-  RenderingCore
   RenderingOpenGL2
+  ViewsScivis
 )
 
 add_executable(MyVTKApp main.cpp)
@@ -30,41 +28,28 @@ vtk_module_autoinit(TARGETS MyVTKApp MODULES ${VTK_LIBRARIES})
 ## Your First Program (main.cpp)
 
 ```cpp
-#include <vtkActor.h>
-#include <vtkPolyDataMapper.h>
-#include <vtkRenderer.h>
-#include <vtkRenderWindow.h>
-#include <vtkRenderWindowInteractor.h>
-#include <vtkSphereSource.h>
 #include <vtkNew.h>
+#include <vtkScivisView.h>
+#include <vtkSphereSource.h>
+#include <vtkSurfaceRepresentation.h>
 
-int main() {
-    vtkNew<vtkSphereSource> sphere;
-    sphere->SetRadius(1.0);
-    sphere->SetThetaResolution(32);
-    sphere->SetPhiResolution(32);
+int main()
+{
+  vtkNew<vtkSphereSource> sphere;
+  sphere->SetRadius(1.0);
+  sphere->SetThetaResolution(32);
+  sphere->SetPhiResolution(32);
 
-    vtkNew<vtkPolyDataMapper> mapper;
-    mapper->SetInputConnection(sphere->GetOutputPort());
+  vtkNew<vtkSurfaceRepresentation> surface;
+  surface->SetInputConnection(sphere->GetOutputPort());
+  surface->SetColor(1.0, 0.3882, 0.2784);
+  surface->SetRepresentationToSurfaceWithEdges();
 
-    vtkNew<vtkActor> actor;
-    actor->SetMapper(mapper);
-
-    vtkNew<vtkRenderer> renderer;
-    renderer->AddActor(actor);
-    renderer->SetBackground(0.1, 0.2, 0.4);
-
-    vtkNew<vtkRenderWindow> window;
-    window->AddRenderer(renderer);
-    window->SetSize(800, 600);
-
-    vtkNew<vtkRenderWindowInteractor> interactor;
-    interactor->SetRenderWindow(window);
-
-    window->Render();
-    interactor->Start();
-
-    return 0;
+  vtkNew<vtkScivisView> view;
+  view->SetWindowTitle("Sphere");
+  view->SetWindowSize(800, 600);
+  view->AddRepresentation(surface);
+  view->Start();
 }
 ```
 

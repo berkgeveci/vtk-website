@@ -1,40 +1,22 @@
 # Citing VTK
 
-If you use VTK in your research or publications, please cite it appropriately.
+Cite the VTK textbook when you use the toolkit in a paper or other research publication.
 
-## Recommended Citation
-
-When citing VTK in academic papers, please use:
-
-> Schroeder, W., Martin, K., and Lorensen, B., *The Visualization Toolkit: An Object-Oriented Approach to 3D Graphics*, 4th Edition, Kitware Inc., 2006.
-
-## BibTeX
+> Schroeder, Will, Ken Martin, and Bill Lorensen. *The Visualization Toolkit: An Object-Oriented Approach to 3D Graphics*. 4th ed., Kitware, 2006. ISBN 978-1-930934-19-1.
 
 ```bibtex
 @book{vtk,
   title     = {The Visualization Toolkit: An Object-Oriented Approach to 3D Graphics},
   author    = {Schroeder, Will and Martin, Ken and Lorensen, Bill},
   edition   = {4th},
-  publisher = {Kitware, Inc.},
+  publisher = {Kitware},
   year      = {2006},
   isbn      = {978-1-930934-19-1}
 }
 ```
 
-## Citing Specific Features
+## Document your workflow
 
-If your work relies on a specific VTK algorithm or capability, consider also citing the original paper describing that algorithm. Many VTK classes reference the relevant publications in their documentation.
+Record the VTK release you used, or the commit hash for a development build. If a particular algorithm is central to your work, check its class documentation for the original publication.
 
-## Software Citation
-
-For citing a specific version of VTK software:
-
-```bibtex
-@software{vtk-software,
-  title   = {VTK - The Visualization Toolkit},
-  author  = {{Kitware, Inc.}},
-  url     = {https://vtk.org},
-  version = {9.x},
-  year    = {2024}
-}
-```
+[Official citation guidance](https://docs.vtk.org/en/latest/about.html#citing) · [Read the VTK Book](https://book.vtk.org/) · [Look up a VTK class](https://vtk.org/doc/nightly/html/classes.html)

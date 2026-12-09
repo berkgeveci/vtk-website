@@ -1,26 +1,13 @@
 # License
 
-VTK is distributed under the **BSD 3-Clause License**, making it free to use in both open-source and commercial applications.
+VTK is distributed under the **BSD 3-Clause License**. The license allows you to use, modify, and redistribute VTK in source or binary form, including in commercial and closed-source applications.
 
-## BSD 3-Clause License
+- For a source distribution, retain the copyright notice, license conditions, and disclaimer.
+- For a binary distribution, reproduce those notices and terms in the documentation or other materials you distribute with it.
+- Obtain written permission before using the names of the copyright holders or contributors to endorse a derived product.
 
-The BSD 3-Clause License permits:
+[Read VTK’s license text](https://github.com/Kitware/VTK/blob/master/Copyright.txt)
 
-- **Commercial use** — Use VTK in proprietary software
-- **Modification** — Modify the source code to suit your needs
-- **Distribution** — Redistribute VTK in source or binary form
-- **Private use** — Use VTK for private, non-distributed projects
+VTK also includes third-party components with their own license notices. Check the notices that accompany the version and components you distribute.
 
-The only requirements are:
-
-- Retain the copyright notice in source distributions
-- Retain the copyright notice in binary distributions (in documentation or other materials)
-- Do not use the names of the copyright holders to endorse derived products without permission
-
-## Full License Text
-
-The complete license text is available in the [VTK source repository](https://gitlab.kitware.com/vtk/vtk/-/blob/master/Copyright.txt).
-
-## Third-Party Licenses
-
-VTK includes several third-party libraries, each with their own compatible open-source licenses. Details are available in the source repository.
+[Browse third-party components in the VTK source](https://github.com/Kitware/VTK/tree/master/ThirdParty)
