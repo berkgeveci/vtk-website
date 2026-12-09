@@ -41,7 +41,7 @@ surface >> mapper1
 
 actor1 = vtkActor(mapper=mapper1)
 
-# --- Point-based threshold: keep only points with scalars > 0.8 ---
+# Keep points whose scalar value is at least 0.8.
 thresh_pts = vtkThresholdPoints(
     threshold_function=vtkThresholdPoints.THRESHOLD_UPPER, upper_threshold=0.8,
 )

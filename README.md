@@ -31,6 +31,8 @@ This repository powers the public-facing website for VTK, an open-source softwar
 
 Contributions are welcome! Please see the [CONTRIBUTING.md](CONTRIBUTING.md) file for guidelines.
 
+The January 2027 publication tracker records which Python examples work with the public nightly wheels and the local development build. [Python compatibility tracker](qa/january-2027.md)
+
 ## License
 
 This repository is licensed under the [Apache-2.0 License](LICENSE).

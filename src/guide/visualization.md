@@ -95,13 +95,15 @@ Another common visualization technique is generating contours. Contours are line
 
 The sampled quadric supplies the point array named `scalars`. Each entry in `contour_values` specifies one level surface. To draw just two, assign `contours.contour_values = [0.3, 0.9]` and call `view.Render()`. The outline shows the extent of the sampled field.
 
-For a one-off calculation on a dataset, the simple API also exposes filters as methods. Here `wavelet()` produces an image and `contour()` returns the extracted surface.
+To extract contours from an image, connect `vtkRTAnalyticSource` to `vtkContourFilter`. Calling the pipeline returns a `vtkPolyData` containing both isosurfaces of the source’s `RTData` scalar field.
 
 ```python
-from vtkmodules.simple_api import wavelet
+from vtkmodules.vtkFiltersCore import vtkContourFilter
+from vtkmodules.vtkImagingCore import vtkRTAnalyticSource
 
-image = wavelet()
-surface = image.contour(contour_values=[150, 200])
+source = vtkRTAnalyticSource()
+contour = vtkContourFilter(contour_values=[150, 200])
+surface = (source >> contour)()
 print(surface.number_of_cells)
 ```
 
@@ -638,13 +640,13 @@ In this example, we use cell clipping (i.e., using cell ids) in combination with
 
 Thresholding is one of the most fundamental filtering operations: it extracts the subset of cells (or points) from a dataset whose scalar values satisfy a criterion. VTK provides two complementary filters: `vtkThreshold`, which operates on cells and produces a `vtkUnstructuredGrid`, and `vtkThresholdPoints`, which operates on points and produces `vtkPolyData`.
 
-`vtkThreshold` supports three threshold modes, configured via `SetThresholdFunction()`:
+`vtkThreshold` uses `threshold_function` to select one of three modes.
 
-| Mode | Method | Keeps cells where scalar… |
-|------|--------|---------------------------|
-| `THRESHOLD_BETWEEN` | `SetLowerThreshold()` + `SetUpperThreshold()` | falls within [lower, upper] |
-| `THRESHOLD_LOWER` | `SetUpperThreshold()` | is ≤ upper |
-| `THRESHOLD_UPPER` | `SetLowerThreshold()` | is ≥ lower |
+| Mode | Bound properties | Scalar values that pass |
+|------|------------------|-------------------------|
+| `THRESHOLD_BETWEEN` | `lower_threshold`, `upper_threshold` | lower ≤ value ≤ upper |
+| `THRESHOLD_LOWER` | `lower_threshold` | value ≤ lower |
+| `THRESHOLD_UPPER` | `upper_threshold` | value ≥ upper |
 
 By default, `vtkThreshold` uses point scalars to decide whether a cell passes. A cell passes when **all** its points satisfy the criterion (the `AllScalars` mode). Set `all_scalars=False` to pass a cell when **any** point satisfies the criterion. To threshold cell data, set `input_arrays={"scalars": (name, "cells")}`. The [wall-thickness example](#working-with-data-attributes) uses this selection.
 
@@ -675,7 +677,7 @@ surface = vtkGeometryFilter()
 thresh >> surface
 ```
 
-For point-based thresholding, `vtkThresholdPoints` extracts only the points (as vertices) that pass. This is useful for scatter-plot-style visualizations. In modern VTK (9.6+), use `SetThresholdFunction()` and `SetUpperThreshold()`/`SetLowerThreshold()` rather than the deprecated `ThresholdByUpper()`/`ThresholdByLower()` methods.
+For point-based thresholding, `vtkThresholdPoints` extracts the points that pass as vertices. This is useful for scatter plots. The example keeps points whose scalar value is at least 0.8.
 
 ```python
 from vtkmodules.vtkFiltersCore import vtkThresholdPoints
@@ -688,7 +690,7 @@ sample >> thresh_pts
 
 <img src="./figures/Figure_5-10.png" alt="Thresholding a sampled quadric function" width="800" height="400" loading="lazy" decoding="async">
 
-*Figure 5–10 Thresholding a sampled quadric function. Left: `vtkThreshold` extracts cells with scalars in [0.5, 1.0]. Right: `vtkThresholdPoints` extracts points with scalars > 0.8.*
+*Figure 5–10 Thresholding a sampled quadric function. On the left, `vtkThreshold` extracts cells with scalars in [0.5, 1.0]. On the right, `vtkThresholdPoints` extracts points with scalars ≥ 0.8.*
 
 > **See also:** The [VTK Examples](https://examples.vtk.org/site/Python/) site has additional threshold examples.
 

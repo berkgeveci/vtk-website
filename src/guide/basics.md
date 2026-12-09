@@ -112,7 +112,7 @@ As you can see, creating a visualization pipeline is simple. You need to select 
 
 ### Thresholding
 
-Thresholding extracts cells whose scalar values fall within a specified range. The filter `vtkThreshold` accepts any `vtkDataSet` and produces a `vtkUnstructuredGrid` containing only the cells that pass the test. Three threshold modes are available: `THRESHOLD_BETWEEN` (keep values in a range), `THRESHOLD_LOWER` (keep values below an upper bound), and `THRESHOLD_UPPER` (keep values above a lower bound).
+The `vtkThreshold` filter accepts any `vtkDataSet` and produces a `vtkUnstructuredGrid` containing the cells that pass the threshold test. Use `THRESHOLD_BETWEEN` for the inclusive range from `lower_threshold` to `upper_threshold`, `THRESHOLD_LOWER` for values at or below `lower_threshold`, and `THRESHOLD_UPPER` for values at or above `upper_threshold`.
 
 The following example samples a quadric implicit function on a 3D grid, then thresholds to keep only the cells with scalar values between 0.5 and 1.0 (see <a :href="withBase('/guide/examples/chapter-04/examples/threshold_data.py')" download><code>examples/threshold_data.py</code></a>).
 

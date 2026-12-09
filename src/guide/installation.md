@@ -7,7 +7,7 @@ outline: [2, 3]
 
 [Print edition, p. 9](/guide/VTKUsersGuide.pdf#page=23)
 
-The Python examples in this book target VTK 10. Install its Python package in a virtual environment or use a VTK 10 source build with Python wrapping enabled. For C++ applications, install a development package or build the modules you need with CMake. Check which optional features your package provides when working with MPI, Qt or a particular rendering backend.
+The Python examples in this book target VTK 10. You can try them with a development wheel or a source build with Python wrapping enabled. For C++ applications, install a development package or build the modules you need with CMake. Check which optional features your package provides when working with MPI, Qt or a particular rendering backend.
 
 ## 2.1 Overview
 
@@ -30,6 +30,14 @@ python -m venv vtk-env
 source vtk-env/bin/activate
 python -m pip install vtk
 ```
+
+The command above installs the stable release. To try the development APIs used in this book, include VTK’s nightly wheel registry when you upgrade.
+
+```sh
+python -m pip install --upgrade --pre --no-cache-dir --extra-index-url https://wheels.vtk.org vtk
+```
+
+Development wheels use dated version numbers. Some examples need features that may arrive in a later wheel. The Python quick start shows how to check the version you installed and whether it includes the scientific view. [Check your Python installation](/getting-started/python#installation) · [Official wheel instructions](https://docs.vtk.org/en/latest/advanced/available_python_wheels.html)
 
 To verify the installation:
 

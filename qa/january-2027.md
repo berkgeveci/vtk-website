@@ -1,0 +1,64 @@
+# Python compatibility for the January 2027 website release
+
+Last checked December 9, 2026 on macOS arm64 with CPython 3.13.11. The Python quick-start sphere and the Chapter 1 sphere-and-cutter scene rendered on both builds. The cutter produced geometry in the requested plane.
+
+| Build tested | Downloadable scripts passing | Failing |
+| --- | ---: | ---: |
+| Public nightly wheel `9.7.20261206.dev0` | 77 | 23 |
+| Local `pythonic-integration` build `9.7.20261208`, commit `2ec0c76087`, with Boost Graph | 100 | 0 |
+
+Each of the 87 Python scripts in the chapter ZIPs matched its source file. Those scripts and 13 other website downloads were run with their sample inputs. The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
+
+### Open issues in downloadable examples
+
+| First failure | Nightly | Local | What to verify before publication |
+| --- | ---: | ---: | --- |
+| Filter constructors reject `input_arrays` | 13 | 0 | Run the affected scripts with their named point, cell and vector inputs. Examples include evenly spaced streamlines, the Gulf of Aden streamlines and the Mount St. Helens warp. |
+| Filter constructors reject `contour_values` | 3 | 0 | Run the two Chapter 5 cutter examples. Run `parallel-knee.py` on four MPI ranks with the supplied knee scan and check for 315,106 triangles in total. The nightly failed in `vtkFlyingEdges3D` with MPI and `mpi4py` installed. |
+| Surface representations reject `color_array_name` | 3 | 0 | Render Chapter 5’s `python_source.py`, `python_filter.py` and `vis_quad.py` with their named color arrays. |
+| Plane widget ignores property assignments | 1 | 0 | The nightly opens the knee example with the native plane at the origin and plane drawing enabled. Check that it starts at the scan center (74.469, 89.2905, 100) with plane drawing disabled and that moving the widget updates the image slice. The same API appears in Chapter 13. [Repeatable widget test](../scripts/check-plane-widget.py) |
+| Public wheel lacks the optional Boost graph wrappers | 3 | 0 | Check whether the January wheel supplies `vtkInfovisBoostGraphAlgorithms`. The [Chapter 8 build instructions](../src/guide/info-vis.md#84-graph-algorithms) give the CMake option for a source build. |
+
+After enabling Boost Graph on the local build, all three Chapter 8 downloads rendered at 800 × 800. Breadth-first search returned the expected distances for all 10 vertices. Brandes centrality produced values for 50 vertices and 60 edges. The 49 highlighted edges formed a spanning tree with the independently verified maximum total weight. The inline centrality and spanning-tree snippet also ran in a fresh process after adding its OpenGL backend import.
+
+**Working with optional dependencies.** Tack’s CPU example wrote 315,106 triangles on both builds with `tack-core` and `tack-vis` 0.6.0. The Chapter 3 Qt widget, trame remote-view construction and ImGui rendering also worked with their dependencies present. The tests did not exercise a live trame browser session, interactive event loops end to end, every optional command-line mode, or every rendering backend.
+
+Chapter 5’s `image_warp.py` passed with `vtkMergeFilter` warnings about absent attribute arrays. On both builds the warped mesh retained all 65,536 input RGB tuples, verified against the source image.
+
+The [Chapter 5 contouring example](../src/guide/visualization.md#contouring) produced 8,892 polygonal cells on both builds using `vtkRTAnalyticSource` and `vtkContourFilter`. The output contained both requested scalar levels, 150 and 200.
+
+The [knee volume example](../src/public/examples/knee-volume.py) uses the representation’s built-in `vtkSmartVolumeMapper`. It requests GPU mode and sets the sample distance to 0.35. The updated download rendered the scan to an 1100 × 860 PNG on both builds using OpenGL. The knee occupies more of the frame on the local build, so compare framing again with the January candidate.
+
+### Open issues in the book text
+
+These findings come from running Python code blocks in fresh processes. The 100-script totals above cover downloads only. Blocks that depend on preceding code, an external service or user input need to be checked in context.
+
+| Where | Finding | January check |
+| --- | --- | --- |
+| [Chapter 3 property inspection](../src/guide/system-overview.md#python) and [Chapter 4 camera state](../src/guide/basics.md#savingrestoring-camera-state) | The public nightly lacks `vtkmodules.util.properties`. The local build ran the `describe`, `state` and `apply` examples. | Inspect a property, apply a nested state update and restore a camera using the published wheel. |
+| [Chapter 4 text](../src/guide/basics.md#2d-text-annotation) and [Chapter 7 volume rendering](../src/guide/volume-rendering.md) | In fresh processes both builds report a missing text renderer, a missing ray-cast display helper or a GPU volume mapper with no concrete implementation. Registering the rendering implementations resolved those errors. Two volume fragments also require a reader or renderer from the surrounding example. | Make the required imports and surrounding setup available, then render the text and volume and construct the cropping mapper in fresh processes. |
+| [Chapter 8 graph views](../src/guide/info-vis.md) | The random-graph layout, rendered-sphere view and vertex-degree snippets exited with SIGSEGV on both builds as printed. With macOS graphics access and explicit rendering imports, all three ran. The medal examples also ran on the local build with a sample table and those imports. The nightly first rejected `input_arrays`. | Include the rendering imports and rerun the examples in fresh processes. The successful control registered `vtkRenderingOpenGL2`, `vtkRenderingFreeType`, `vtkInteractionStyle` and `vtkRenderingVolumeOpenGL2` together. Make `medals.txt`, `vtkclasses.xml` and `vtklibrary.xml` available for the data-driven examples. |
+| [Chapter 12 importers](../src/guide/reading-writing.md#123-importers) | The example logs a VTK error opening `iflamigm.3ds`. The site does not supply that input. | Provide a data link or a bundled input and confirm that the importer creates actors. |
+
+### Wheel availability
+
+The December 6 registry contained the following files. Only the Apple Silicon installation has been exercised here. [VTK wheel registry](https://wheels.vtk.org/vtk/) · [Official wheel instructions](https://docs.vtk.org/en/latest/advanced/available_python_wheels.html)
+
+| Interpreter tag | Published platforms | Runtime coverage |
+| --- | --- | --- |
+| `cp311-abi3` (standard CPython 3.11+) | macOS 11+ arm64 and x86_64, Linux glibc 2.28+ aarch64 and x86_64, Windows x64 | CPython 3.13 on macOS arm64 |
+| `cp314-cp314t` (free-threaded CPython 3.14) | Intel macOS 10.15+, Linux glibc 2.28+ aarch64 and x86_64 | Pending on all three |
+
+December 6 had no CPython 3.10 wheel. The registry still listed November 29 wheels for 3.10. Check the resolved version before attributing an example failure to the current nightly.
+
+### Retesting a release candidate
+
+In a fresh virtual environment, run the following from the website checkout. Record the package version, module path, Python version and platform alongside any new results.
+
+```sh
+python -m pip install --upgrade --pre --no-cache-dir --extra-index-url https://wheels.vtk.org vtk
+python -c "import vtkmodules, platform; from importlib.metadata import version; print(version('vtk'), vtkmodules.__file__, platform.python_version(), platform.platform())"
+python scripts/check-plane-widget.py
+```
+
+Run the affected downloads from their chapter’s `examples` directory with the adjacent `data` directory intact. For the site’s MPI example, use `mpiexec -n 4 python src/public/examples/parallel-knee.py src/public/whats-new/knee-scan.vti` from the website checkout. Update the per-example results and the dated build totals together. Close a wheel issue when the public candidate passes its behavior check.

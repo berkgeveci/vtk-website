@@ -536,16 +536,16 @@ int main(int argc, char* argv[])
 
 *Figure 8–9 The result of computing the breadth-first distance from a starting vertex (labeled "0").*
 
-As pipeline components the graph algorithms can also be combined in unique ways. For instance the following Python snippet shows two graph algorithms working together.
+The following Python example uses edge centrality to choose a spanning tree. It requires the optional `InfovisBoostGraphAlgorithms` module. To include it in a VTK source build, configure CMake with `-DVTK_MODULE_ENABLE_VTK_InfovisBoostGraphAlgorithms=YES` and Boost installed.
 
 ```python
-# Requires a VTK build with the optional InfovisBoostGraphAlgorithms module.
 from vtkmodules.vtkInfovisBoostGraphAlgorithms import (
     vtkBoostBrandesCentrality,
     vtkBoostKruskalMinimumSpanningTree,
 )
 from vtkmodules.vtkInfovisCore import vtkRandomGraphSource
 from vtkmodules.vtkViewsInfovis import vtkGraphLayoutView
+import vtkmodules.vtkRenderingOpenGL2  # Register the graph view's rendering backend.
 
 # Create a random graph
 random_graph = vtkRandomGraphSource()

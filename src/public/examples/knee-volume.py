@@ -5,9 +5,8 @@ from argparse import ArgumentParser
 from vtkmodules.vtkCommonDataModel import vtkPiecewiseFunction
 from vtkmodules.vtkIOImage import vtkPNGWriter, vtkSLCReader
 from vtkmodules.vtkRenderingCore import vtkColorTransferFunction
-from vtkmodules.vtkRenderingVolume import vtkGPUVolumeRayCastMapper
+from vtkmodules.vtkRenderingVolumeOpenGL2 import vtkSmartVolumeMapper
 from vtkmodules.vtkViewsScivis import vtkScivisView
-import vtkmodules.vtkRenderingVolumeOpenGL2  # Register the GPU volume mapper.
 
 
 def render_scan(path, output):
@@ -36,7 +35,7 @@ def render_scan(path, output):
     view.show(
         scan, "volume", color_transfer_function=colors, scalar_opacity=opacity,
         interpolation_type="linear", shade=True, ambient=0.25, diffuse=0.8, specular=0.16,
-        mapper_delegate=vtkGPUVolumeRayCastMapper(sample_distance=0.35),
+        requested_render_mode=vtkSmartVolumeMapper.GPURenderMode, sample_distance=0.35,
     )
     view.ResetCamera()
     x, y, z = scan.center

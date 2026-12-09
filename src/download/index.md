@@ -2,13 +2,21 @@
 
 ## Python
 
-Install VTK in your Python environment.
+Install the latest stable release from PyPI.
 
 ```bash
 python -m pip install vtk
 ```
 
-[Check available wheels on PyPI](https://pypi.org/project/vtk/#files) · [Start with Python](https://docs.vtk.org/en/latest/getting_started/index.html#using-python)
+[Check available wheels on PyPI](https://pypi.org/project/vtk/#files)
+
+For the development version used in the Python quick start, let pip consider pre-releases from VTK’s wheel registry.
+
+```bash
+python -m pip install --upgrade --pre --no-cache-dir --extra-index-url https://wheels.vtk.org vtk
+```
+
+[Run the Python quick start](/getting-started/python) · [Development wheel instructions](https://docs.vtk.org/en/latest/advanced/available_python_wheels.html)
 
 ## Source releases
 
