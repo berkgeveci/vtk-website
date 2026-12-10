@@ -44,6 +44,8 @@ For a complete application of a technique, explore the engineering, imaging and 
 
 ## Go deeper
 
+To reuse a chain of filters on another dataset, read [VTK Pipelines in Python](https://www.kitware.com/vtk-pipelines-in-python/). For a mesh-based calculation, try the velocity field in [Math on Meshes](https://www.kitware.com/math-on-meshes/). Both are part of [Berk Geveci’s VTK articles](https://docs.vtk.org/en/latest/learning.html#articles-by-berk-geveci).
+
 - [VTK Book](https://book.vtk.org/) for the visualization pipeline, algorithms, and data model.
 - [Documentation](https://docs.vtk.org/) for installation, supported data formats, platform requirements, and parallel builds.
 - [API reference](https://docs.vtk.org/en/latest/api/index.html) for C++, Python, and CMake.
