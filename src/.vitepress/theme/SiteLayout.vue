@@ -1,5 +1,15 @@
 <script setup lang="ts">
+import { computed, provide } from 'vue'
+import { dataSymbol, useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+
+const data = useData()
+provide(dataSymbol, {
+  ...data,
+  theme: computed(() => data.page.value.relativePath.startsWith('guide/')
+    ? { ...data.theme.value, sidebarMenuLabel: 'Chapters' }
+    : data.theme.value)
+})
 </script>
 
 <template>

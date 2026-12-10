@@ -1,5 +1,5 @@
 ---
-description: Try recent VTK developments on real scenes and datasets, from WebGPU rendering to Pythonic data analysis.
+description: Explore WebGPU rendering, scientific views and representations, Pythonic VTK, WebAssembly and GPU processing with Tack.
 aside: false
 pageClass: whats-new-page
 ---
@@ -12,9 +12,9 @@ import KneeExample from '../.vitepress/theme/KneeExample.vue'
 
 # What’s new in VTK
 
-Recent VTK work brings a cross-platform GPU renderer, a more expressive Python API, and compiled VTK pipelines in the browser. Tack extends those workflows with GPU data processing. Each section shows what the technology adds and gives you an example to try.
+VTK 10 introduces a WebGPU rendering backend and scientific views for building scenes in C++ and Python. Its Python API connects filters with `>>`, VTK.wasm runs compiled pipelines in the browser, and Tack processes meshes on the GPU.
 
-[WebGPU](#web-rendering) · [Pythonic VTK](#pythonic-vtk) · [WebAssembly](#webassembly) · [Tack](#gpu-computing)
+[WebGPU](#web-rendering) · [Views and representations](#views-and-representations) · [Pythonic VTK](#pythonic-vtk) · [WebAssembly](#webassembly) · [Tack](#gpu-computing)
 
 ## WebGPU rendering {#web-rendering}
 
@@ -39,6 +39,36 @@ In the engine benchmark on an Apple M4 Pro, the WebGPU deep framebuffer took **4
 
 <EngineExample />
 
+</div>
+
+## Views and representations {#views-and-representations}
+
+VTK’s new `ViewsScivis` module brings the rendering objects for a scientific scene together. A **surface representation** connects a pipeline to a mapper, an actor and its material properties. A **view** supplies the renderer, camera, lighting, window and interaction. Add a second representation and both objects rotate together, while each keeps its own appearance.
+
+In C++, connect a `vtkSurfaceRepresentation` to a filter’s output port and add it to a `vtkScivisView`. In Python, `shell = view.show(isosurface, color="ivory")` does both and returns the representation. Changing `shell.opacity` affects how the surface is drawn. Changing the contour value on the filter changes the mesh itself.
+
+<div class="news-example">
+<div>
+
+### See a scalar field as a surface and a volume
+
+The example generates a field and draws the surface where its value equals 200. To see how values vary throughout the image, keep the camera and outline in place and insert these lines before `view.Start()` in the script.
+
+```python
+shell.visibility = False
+volume = view.show(field, "volume", scalar_opacity_unit_distance=1.5)
+```
+
+<a :href="withBase('/guide/examples/chapter-03/examples/wavelet_view.py')" download>Download the Python example</a> · [Build the scene in the User’s Guide](/guide/system-overview#views-and-representations)
+
+</div>
+<div>
+
+![An ivory isosurface on the left and a translucent volume on the right, each inside the same blue outline.](../guide/figures/wavelet-surface-volume.webp)
+
+*The blue box marks the image bounds. Both renderings use the same field and camera position.*
+
+</div>
 </div>
 
 ## Pythonic VTK {#pythonic-vtk}

@@ -42,7 +42,7 @@ The reader feeds two filters. One extracts the knee surface and the other outlin
 
 ## Change the isovalue
 
-In a notebook, run the first two Python blocks with the notebook’s working directory set to the download directory. Then run this cell. You can also insert it before the view setup in the script.
+To inspect the effect on the mesh, insert this loop before the view setup in the script. To see the surface change inside a notebook, follow [Render a VTK pipeline in Jupyter](./jupyter).
 
 ```python
 for level in (77.5, 100, 255):

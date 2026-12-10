@@ -49,11 +49,18 @@ export default defineConfig({
     siteTitle: false,
     search: { provider: 'local' },
     nav: [
-      { text: 'Showcases', link: '/showcases/' },
-      { text: 'Capabilities', link: '/features/', activeMatch: '^/features(/|$)' },
-      { text: 'What’s new', link: '/whats-new/' },
-      { text: 'Learn', link: '/learn/', activeMatch: '^/learn(/|$)' },
+      {
+        text: 'Explore',
+        activeMatch: '^/(showcases|features|whats-new)(/|$)',
+        items: [
+          { text: 'Showcases', link: '/showcases/' },
+          { text: 'Capabilities', link: '/features/' },
+          { text: 'What’s new', link: '/whats-new/' }
+        ]
+      },
+      { text: 'Learn', link: '/learn/', activeMatch: '^/(learn|getting-started)(/|$)' },
       { text: 'User’s Guide', link: '/guide/', activeMatch: '^/guide(/|$)' },
+      { text: 'API Reference', link: '/docs/api', activeMatch: '^/docs/api(?:\\.html)?/?$' },
       { text: 'Project', link: '/about/', activeMatch: '^/(about|community|ecosystem)(/|$)' },
       { text: 'Get VTK', link: '/download/' }
     ],
@@ -61,6 +68,7 @@ export default defineConfig({
       '/learn/': [
         { text: 'Learn VTK', link: '/learn/' },
         { text: 'Write your first pipeline', link: '/learn/first-pipeline' },
+        { text: 'Render in Jupyter', link: '/learn/jupyter' },
         {
           text: 'Pythonic examples',
           items: [

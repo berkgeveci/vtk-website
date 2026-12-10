@@ -49,6 +49,6 @@ Read release notes for changes you can use, follow proposals on Discourse, or ch
 
 ## About the toolkit
 
-- [History](/about/history) and [contributors](/about/contributors) cover how VTK grew and who has helped build it.
+- <span id="history">[History of VTK](/about/history)</span> traces the project from its first source files. Meet the people and institutions behind it on the [contributors page](/about/contributors).
 - [License](/about/license), [citation](/about/citing), and [logo downloads](/about/logo) are resources for using and crediting VTK in your work.
 - The [ecosystem](/ecosystem/) includes applications such as ParaView and 3D Slicer, plus libraries and frameworks for building on VTK.

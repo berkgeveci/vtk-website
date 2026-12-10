@@ -139,7 +139,7 @@
 .webgpu-backends div { border-top: 2px solid var(--vp-c-brand-1); padding-top: .65rem; }
 .webgpu-backends dt { color: var(--vp-c-text-2); font-size: .875rem; }
 .webgpu-backends dd { font-size: 1rem; font-weight: 650; line-height: 1.25; margin: .25rem 0 0; }
-.advance-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 1.8rem; }
+.advance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 1.8rem; }
 .advance-grid a { border-top: 2px solid var(--vp-c-divider); padding-block: 1.2rem 0; }
 .advance-grid a:hover { border-color: var(--vp-c-brand-1); }
 .advance-grid h3, .collection-grid h2 { font-size: 1.35rem; font-weight: 620; line-height: 1.25; letter-spacing: -.035em; }
@@ -361,6 +361,7 @@
 }
 
 @media (min-width: 1024px) {
+  .advance-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .whats-new-page .VPDoc:not(.has-sidebar) > .container { max-width: 73rem; }
   .whats-new-page .VPDoc:not(.has-sidebar) > .container > .content {
     max-width: none;
@@ -396,6 +397,12 @@
   .section-heading { flex-wrap: wrap; gap: .8rem; }
 }
 @media (max-width: 420px) {
+  .kitware-bar-inner { padding-inline: 12px; }
+  .hero-layout { padding-inline: 16px; }
+  .hero-copy { padding-top: 18px; }
+  .hero-copy h1 { font-size: clamp(2.25rem, 11vw, 3rem); margin: .65rem 0; }
+  .hero-actions { gap: .65rem; margin-top: 1rem; }
+  .hero-figure { margin-top: .35rem; }
   .capability-grid { grid-template-columns: 1fr; gap: 1.3rem; }
 }
 

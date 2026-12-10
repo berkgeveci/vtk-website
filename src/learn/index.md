@@ -30,7 +30,7 @@ Each lesson includes the complete script, its inputs, and a result you can check
 
 ## Other ways to run VTK
 
-- [Work through the first pipeline in Jupyter](./first-pipeline#change-the-isovalue) to inspect results between updates.
+- [Render the knee scan in Jupyter with trame](./jupyter). Rotate the surface in the cell output, then change the isovalue and refresh the same view.
 - [Build a desktop application with C++](/getting-started/cpp) or [display a scene with vtk.js](/getting-started/javascript).
 - [Explore a scan in the browser](/whats-new/#knee-scan) with VTK.wasm.
 
@@ -47,7 +47,6 @@ For a complete application of a technique, explore the engineering, imaging and 
 - [VTK Book](https://book.vtk.org/) for the visualization pipeline, algorithms, and data model.
 - [Documentation](https://docs.vtk.org/) for installation, supported data formats, platform requirements, and parallel builds.
 - [API reference](https://docs.vtk.org/en/latest/api/index.html) for C++, Python, and CMake.
-- [Parallel processing](/features/parallel) for work across cores and MPI ranks on clusters and supercomputers.
 
 <style scoped>
 .learn-start {

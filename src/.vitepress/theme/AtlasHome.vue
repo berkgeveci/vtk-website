@@ -43,6 +43,7 @@ const backends = [
   { name: 'Direct3D 12', platform: 'Windows' }
 ]
 const advances = [
+  { title: 'Views and representations', text: 'Show surfaces and volumes in one scene, with a shared camera and independent appearance settings.', link: 'views-and-representations' },
   { title: 'A more natural Python API', text: 'Build meshes from NumPy, work with named fields, and connect filters with a single operator.', link: 'pythonic-vtk' },
   { title: 'VTK in the browser', text: 'Run compiled VTK pipelines in the browser with WebAssembly.', link: 'webassembly' },
   { title: 'GPU computing with Tack', text: 'Follow work on moving scientific data processing onto the GPU.', link: 'gpu-computing' }
