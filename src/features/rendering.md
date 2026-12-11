@@ -54,7 +54,9 @@ Ray casting samples a 3D grid along each viewing ray. Transfer functions turn th
 
 ## Use WebGPU in an application
 
-Build VTK with `VTK_ENABLE_WEBGPU=ON` and link your application with `VTK::RenderingWebGPU`. In an application that links both renderers and uses VTK’s object factories, select WebGPU before creating the scene. [WebGPU build and backend selection](https://docs.vtk.org/en/latest/modules/vtk-modules/Rendering/WebGPU/README.html) · [VTK build settings](https://docs.vtk.org/en/latest/build_instructions/build_settings.html)
+Dawn provides a desktop WebGPU runtime for VTK. Nightly Python wheels with Dawn are rolling out. To try one, install a nightly for your platform and check that it can open a WebGPU device. [Nightly wheels and device check](https://docs.vtk.org/en/latest/advanced/available_python_wheels.html#webgpu-in-nightly-wheels)
+
+For a C++ application, build VTK with `VTK_ENABLE_WEBGPU=ON` and link with `VTK::RenderingWebGPU`. If you link both renderers, select WebGPU before creating the scene. [WebGPU build and backend selection](https://docs.vtk.org/en/latest/modules/vtk-modules/Rendering/WebGPU/README.html) · [VTK build settings](https://docs.vtk.org/en/latest/build_instructions/build_settings.html)
 
 ```sh
 VTK_FACTORY_PREFER="RenderingBackend=WebGPU" ./my-vtk-application

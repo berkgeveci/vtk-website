@@ -60,6 +60,8 @@ The December 6 registry contained the following files. Only the Apple Silicon in
 
 December 6 had no CPython 3.10 wheel. The registry still listed November 29 wheels for 3.10. Check the resolved version before attributing an example failure to the current nightly.
 
+**WebGPU wheel rollout, December 10.** The public macOS arm64 wheel `9.7.20261206.dev0` tested with CPython 3.13 omitted `vtkmodules.vtkRenderingWebGPU` and the Dawn shared library. Recheck a newer wheel by initializing `vtkWebGPUConfiguration` and rendering a frame using the WebGPU backend. [Nightly wheel device check](https://docs.vtk.org/en/latest/advanced/available_python_wheels.html#webgpu-in-nightly-wheels)
+
 ### Retesting a release candidate
 
 In a fresh virtual environment, run the following from the website checkout. Record the package version, module path, Python version and platform alongside any new results.
