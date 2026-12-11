@@ -2,7 +2,7 @@
   "sources": {"vtk": "d8e1143f7543bc9fe6c29343ed8b2003476adede", "paraview": "5f71f5956b29ffa0b0f9ba19e0ff48458d86ad46"},
   "formats": [
     {"name": "3D Studio scene", "files": [".3ds"], "read": ["vtk3DSImporter"], "write": [], "provider": "VTK", "implementation": "IOImport"},
-    {"name": "ADIOS2 BP and streams (Fides)", "files": [".bp", ".bp4", ".bp5", ".json"], "read": ["vtkFidesReader"], "write": ["vtkFidesWriter"], "provider": "VTK", "implementation": "IOFides", "notes": "A Fides schema maps the variables to VTK data. The writer produces BP output."},
+    {"name": "ADIOS2 BP and streams (Fides)", "files": [".bp", ".bp3", ".bp4", ".bp5", ".json"], "read": ["vtkFidesReader"], "write": ["vtkFidesWriter"], "provider": "VTK", "implementation": "IOFides", "url": "https://docs.vtk.org/en/latest/vtk_file_formats/fides.html", "notes": "Open BP data with Fides metadata or supply a JSON schema. The writer produces BP output or an SST stream."},
     {"name": "ADIOS2 CoreImage", "files": [".bp", ".bp4", ".bp5", "md.idx"], "read": ["vtkADIOS2CoreImageReader"], "write": [], "provider": "VTK", "implementation": "IOADIOS2"},
     {"name": "ADIOS2 VTX (DOLFINx and other producers)", "files": [".bp", ".bp4"], "read": ["vtkADIOS2VTXReader"], "write": [], "provider": "VTK", "implementation": "IOADIOS2"},
     {"name": "Alembic scene", "files": [".abc"], "read": [], "write": ["vtkAlembicExporter"], "provider": "VTK", "implementation": "IOAlembic"},

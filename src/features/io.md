@@ -53,7 +53,7 @@ VTKHDF maps VTK’s data model into a defined HDF5 layout. It groups geometry, c
 
 ### ADIOS2 and Fides (.bp and streams)
 
-Use ADIOS2 for high-throughput simulation output or when analysis needs to consume time steps as a simulation produces them. BP is ADIOS2’s on-disk format, and engines such as SST deliver steps over a stream. A **Fides schema** describes how ADIOS2 variables become coordinates, connectivity, and fields. `vtkFidesReader` reads compatible BP data and streams. `vtkFidesWriter` writes VTK datasets to ADIOS2 BP with Fides metadata. The dedicated VTX and CoreImage readers handle their own ADIOS2 schemas. [Fides schema](https://fides.readthedocs.io/en/latest/schema/schema.html) · [ADIOS2 engines](https://adios2.readthedocs.io/en/latest/engines/engines.html)
+Use ADIOS2 for high-throughput simulation output or when analysis needs to consume time steps as a simulation produces them. BP is ADIOS2’s on-disk format, and engines such as SST deliver steps over a stream. A **Fides schema** describes how ADIOS2 variables become coordinates, connectivity, and fields. `vtkFidesReader` reads compatible BP data and streams. `vtkFidesWriter` writes VTK datasets to BP with Fides metadata or sends them over SST. The dedicated VTX and CoreImage readers handle their own ADIOS2 schemas. [Using Fides with VTK](https://docs.vtk.org/en/latest/vtk_file_formats/fides.html) · [ADIOS2 engines](https://adios2.readthedocs.io/en/latest/engines/engines.html)
 
 ## Format catalog
 
