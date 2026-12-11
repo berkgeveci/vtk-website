@@ -8,7 +8,7 @@ Extract a surface from a knee scan, rotate it in the notebook, then change the i
 
 ## Start JupyterLab
 
-Use a Python environment with `vtkScivisView`. If you need to install a VTK build with this class, follow the [Python installation instructions](/getting-started/python#installation). In that same environment, install JupyterLab and the trame packages.
+The notebook uses `vtkScivisView` to display the knee. Follow the [Python installation instructions](/getting-started/python#installation) for a build with this class. With VTK 9.7, you can run the same notebook by replacing the view setup with the [render-window cell in the VTK reference](https://docs.vtk.org/en/latest/getting_started/using_jupyter.html#use-a-render-window). In the environment you’ll use for the kernel, install JupyterLab and the trame packages.
 
 ```sh
 python -m pip install jupyterlab trame trame-vtk

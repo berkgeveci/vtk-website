@@ -25,6 +25,8 @@ After enabling Boost Graph on the local build, all three Chapter 8 downloads ren
 
 **Learn VTK Jupyter notebook.** The [notebook, viewer helper and scan](../src/public/learn/examples/knee-jupyter.zip) were extracted from the published ZIP and tested with JupyterLab 4.5.4 and trame-vtk 2.11.1 on both builds, separately from the script totals above. Chromium displayed `Viewer(view)` and dragging rotated the knee. Changing the isovalue from 77.5 to 100 and calling `view.Render()` refreshed the same output cell and reduced the mesh from 315,106 triangles to 134,243. Three consecutive render calls produced one frame request and the viewer stayed idle afterward. Redisplaying the same view and using the earlier render-window API also passed. [Repeatable render and redisplay test](../scripts/check-notebook-viewer.py)
 
+On December 10, the VTK 9.7.2 release wheel also passed the notebook in JupyterLab using the render-window cell linked from the [Learn VTK lesson](../src/learn/jupyter.md). Both that setup and the scientific view on the local build displayed the initial 315,106 triangles, responded to a mouse drag, and refreshed the same output at 134,243 triangles.
+
 **Client-side rendering to recheck before publication.** On both builds, using `VtkLocalView` with the knee surface failed during initial scene serialization. The polydata serializer in trame-vtk 2.11.1 calls `vtkCellArray.GetData()`, which is absent on both builds. Retest the client-side widget with the release candidates by displaying the surface and refreshing it after changing the isovalue.
 
 Chapter 5’s `image_warp.py` passed with `vtkMergeFilter` warnings about absent attribute arrays. On both builds the warped mesh retained all 65,536 input RGB tuples, verified against the source image.
