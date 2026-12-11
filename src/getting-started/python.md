@@ -1,10 +1,10 @@
 # Getting Started with Python
 
-This example uses VTK 10 to display a sphere and reveal the facets that make up its surface.
+Display a sphere with visible mesh edges to reveal the facets that make up its surface.
 
 ## Installation
 
-In a virtual environment, include VTK’s development wheels when installing the package. These wheels are built from `master` and can carry a dated 9.x version while VTK 10 is in development.
+In a virtual environment, include VTK’s development wheels when installing the package. During development of version 10, wheels built from `master` may still report a dated 9.x version.
 
 ```bash
 python -m pip install --upgrade --pre --no-cache-dir --extra-index-url https://wheels.vtk.org vtk

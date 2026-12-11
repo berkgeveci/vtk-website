@@ -26,3 +26,7 @@ If you do not already have Node.js installed, please download and install it fro
 6. Open a pull request against the `main` branch of this repository.
 
 For major changes, please open an issue first to discuss your proposed changes with the maintainers.
+
+## Release naming
+
+Use **VTK X** when naming the release or describing its features. Use **10** when specifying a version, including in package requirements, API compatibility notes, and build instructions.

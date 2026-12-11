@@ -1,7 +1,7 @@
 ---
 aside: false
 pageClass: rendering-page
-description: Explore VTK 10’s WebGPU renderer on desktop and in the browser, from depth-ordered transparency to GPU volume rendering.
+description: Explore the VTK X WebGPU renderer on desktop and in the browser, from depth-ordered transparency to GPU volume rendering.
 ---
 
 <script setup>
@@ -10,7 +10,7 @@ import EngineExample from '../.vitepress/theme/EngineExample.vue'
 
 # Rendering
 
-**WebGPU is the centerpiece of rendering in VTK 10.** The new renderer uses graphics and compute passes on the GPU to draw scientific surfaces and volumes. On desktop, WebGPU can target **Metal on macOS**, **Vulkan on Linux**, and **Direct3D 12 on Windows** through Dawn. In compatible browsers, VTK.wasm uses the browser’s WebGPU implementation. The same VTK scene concepts apply in both environments. [VTK WebGPU documentation](https://docs.vtk.org/en/latest/modules/vtk-modules/Rendering/WebGPU/README.html) · [Native graphics API defaults](https://docs.vtk.org/en/latest/release_details/9.4/add-graphics-backend-preference-for-webgpu-rendering.html)
+**WebGPU is the centerpiece of rendering in VTK X.** The new renderer uses graphics and compute passes on the GPU to draw scientific surfaces and volumes. On desktop, WebGPU can target **Metal on macOS**, **Vulkan on Linux**, and **Direct3D 12 on Windows** through Dawn. In compatible browsers, VTK.wasm uses the browser’s WebGPU implementation. The same VTK scene concepts apply in both environments. [VTK WebGPU documentation](https://docs.vtk.org/en/latest/modules/vtk-modules/Rendering/WebGPU/README.html) · [Native graphics API defaults](https://docs.vtk.org/en/latest/release_details/9.4/add-graphics-backend-preference-for-webgpu-rendering.html)
 
 ## See inside an engine casting {#webgpu-transparency}
 

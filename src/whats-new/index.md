@@ -1,5 +1,5 @@
 ---
-description: Explore WebGPU rendering, scientific views and representations, Pythonic VTK, WebAssembly and GPU processing with Tack.
+description: Explore WebGPU rendering, scientific views and representations, Pythonic VTK, WebAssembly and GPU processing with Tack in VTK X (version 10).
 aside: false
 pageClass: whats-new-page
 ---
@@ -10,9 +10,9 @@ import EngineExample from '../.vitepress/theme/EngineExample.vue'
 import KneeExample from '../.vitepress/theme/KneeExample.vue'
 </script>
 
-# What’s new in VTK
+# What’s new in VTK X {#what-s-new-in-vtk}
 
-VTK 10 introduces a WebGPU rendering backend and scientific views for building scenes in C++ and Python. Its Python API connects filters with `>>`, VTK.wasm runs compiled pipelines in the browser, and Tack processes meshes on the GPU.
+WebGPU rendering is the headline feature of VTK X (version 10). Scientific views and representations simplify scene setup in C++ and Python. The Python API connects filters with `>>`, VTK.wasm runs compiled pipelines in the browser, and Tack processes meshes on the GPU.
 
 [WebGPU](#web-rendering) · [Views and representations](#views-and-representations) · [Pythonic VTK](#pythonic-vtk) · [WebAssembly](#webassembly) · [Tack](#gpu-computing)
 
@@ -191,6 +191,6 @@ Try the CPU run or select CUDA on a supported setup. The interop guide explains 
 
 ## Release details
 
-For version-specific changes and requirements, see the release notes. To see another VTK 10 feature in action, compare how symmetric log scaling shows positive and negative values that span several orders of magnitude.
+For version-specific changes and requirements, see the release notes. To see another VTK X feature in action, compare how symmetric log scaling shows positive and negative values that span several orders of magnitude.
 
-[Read the VTK release notes](https://docs.vtk.org/en/latest/release_details/index.html) · [See the VTK 10 color-scaling example](https://www.kitware.com/coming-soon-in-vtk-10-symlog-color-scaling/)
+[Read the VTK release notes](https://docs.vtk.org/en/latest/release_details/index.html) · [See the symmetric log color-scaling example](https://www.kitware.com/coming-soon-in-vtk-10-symlog-color-scaling/)

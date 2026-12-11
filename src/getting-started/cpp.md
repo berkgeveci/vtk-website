@@ -1,12 +1,12 @@
 # Getting Started with C++
 
-Display a sphere with visible mesh edges using a VTK 10 scientific view and a surface representation.
+Display a sphere with visible mesh edges using a scientific view and a surface representation.
 
 ## Prerequisites
 
 - A C++17-compatible compiler (GCC, Clang, or MSVC)
 - [CMake](https://cmake.org/) 3.12 or later
-- VTK installed or built from source (see [Building from Source](/docs/building))
+- VTK version 10 or a development build that includes `ViewsScivis`. [Build VTK from source](/docs/building)
 
 ## CMakeLists.txt
 

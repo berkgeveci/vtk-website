@@ -55,7 +55,7 @@ const advances = [
     <section class="atlas-hero">
       <div class="atlas-wrap hero-layout">
         <div class="hero-copy">
-          <a class="release-link" :href="withBase(webgpu)">Looking ahead to VTK 10 · WebGPU rendering</a>
+          <a class="release-link" :href="withBase(webgpu)">Looking ahead to VTK X · WebGPU rendering</a>
           <h1>The Visualization<br>Toolkit<span>.</span></h1>
           <p>Open-source software for exploring scientific data. Turn simulations, scans, and measurements into images you can investigate.</p>
           <div class="hero-actions">
@@ -91,7 +91,7 @@ const advances = [
       </div>
     </section>
     <section class="atlas-wrap atlas-section">
-      <div class="section-heading"><h2>What’s new in VTK</h2><a :href="withBase('/whats-new/')">All developments</a></div>
+      <div class="section-heading"><h2>What’s new in VTK X</h2><a :href="withBase('/whats-new/')">All developments</a></div>
       <div class="webgpu-feature">
         <div>
           <h3>WebGPU rendering</h3>

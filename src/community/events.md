@@ -8,7 +8,7 @@ Follow the VTK announcements forum for new release webinars, hackathons, and com
 
 **February 23–24, 2027** · Kitware headquarters in Clifton Park, New York and online
 
-The inaugural Project Days bring VTK users, contributors, and maintainers together around VTK 10. The announced program pairs technical presentations with office hours and discussions on WebGPU migration, browser applications, Python, and the project roadmap.
+The inaugural Project Days bring VTK users, contributors, and maintainers together to discuss VTK X. The announced program pairs technical presentations with office hours and discussions on WebGPU migration, browser applications, Python, and the project roadmap.
 
 [Read the save-the-date and follow registration updates](https://discourse.vtk.org/t/16620)
 
