@@ -12,7 +12,7 @@ In the knee pipeline, intensity changes continuously through a scan. In a segmen
 
 The Express version requires a VTK build with `vtkmodules.express`.
 
-The script generates its image with NumPy, prints the x bounds, and opens a scientific view. Use a VTK build that accepts `contour_values` and `input_arrays` on `vtkDiscreteFlyingEdges3D`. The December 6 nightly can run it with the adjustment below. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/label-surfaces-express.py')" download>Download label-surfaces-express.py</a> · <a :href="withBase('/learn/examples/label-surfaces.py')" download>Download label-surfaces.py</a>
+The script generates its image with NumPy, prints the x bounds, and opens a scientific view. Use a VTK build that accepts `contour_values` and `input_arrays` on `vtkDiscreteFlyingEdges3D`. For the December 6 wheel, use the filter and camera changes below. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/label-surfaces-express.py')" download>Download label-surfaces-express.py</a> · <a :href="withBase('/learn/examples/label-surfaces.py')" download>Download label-surfaces.py</a>
 
 ::: code-group
 
@@ -35,6 +35,14 @@ Inside the loop, replace the `contour = vtkDiscreteFlyingEdges3D(...)` statement
 contour = vtkDiscreteFlyingEdges3D(compute_scalars=False)
 contour.SetInputArrayToProcess(0, 0, 0, image.FIELD_ASSOCIATION_POINTS, "Label")
 contour.SetValue(0, label)
+```
+
+In the VTK pipeline download, also replace the `view.camera.pose = ...` line with the three camera properties supported by that wheel.
+
+```python
+view.camera.position = (11, -16, 12)
+view.camera.focal_point = (5, 3, 2)
+view.camera.view_up = (0, 0, 1)
 ```
 
 </details>

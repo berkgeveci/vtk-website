@@ -23,8 +23,6 @@ view = vx.show(
     size=(800, 620), background=(0.06, 0.10, 0.15), gradient_background=False, interactive=False,
 )
 view.orientation_axes_visibility = False
-view.camera.focal_point = (0, 0, np.pi / 2)
-view.camera.position = (-4, -8, 5)
-view.camera.view_up = (0, 0, 1)
+view.camera.pose = ((-4, -8, 5), (0, 0, np.pi / 2), (0, 0, 1))
 view.ResetCamera()
 view.Start()

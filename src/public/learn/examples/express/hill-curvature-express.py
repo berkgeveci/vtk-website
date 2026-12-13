@@ -28,7 +28,7 @@ view = vx.view(
     window_title="Elevation and curvature", size=(800, 620),
     background=(0.06, 0.10, 0.15), gradient_background=False,
     orientation_axes_visibility=False,
-    camera=dict(position=(0, -16, 28), focal_point=surface.center, view_up=(0, 0, 1)),
+    camera=dict(pose=((0, -16, 28), surface.center, (0, 0, 1))),
 )
 if args.elevation:
     field = "Elevation"
@@ -36,9 +36,7 @@ if args.elevation:
 else:
     field = "Interior curvature"
     stops = [(-0.2, (0.16, 0.47, 0.76)), (0, (0.93, 0.92, 0.84)), (0.2, (0.87, 0.32, 0.12))]
-colors = vtkColorTransferFunction(nan_color=(0.40, 0.41, 0.42))
-for value, rgb in stops:
-    colors.AddRGBPoint(value, *rgb)
+colors = vtkColorTransferFunction(node_values=stops, nan_color=(0.40, 0.41, 0.42))
 view.lookup_table_manager[field] = colors
 view.show(surface, color_array_name=field)
 

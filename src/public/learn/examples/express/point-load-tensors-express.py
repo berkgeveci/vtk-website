@@ -24,7 +24,7 @@ view = vx.view(
     window_title="Point-load stress", size=(800, 620),
     background=(0.06, 0.10, 0.15), gradient_background=False,
     orientation_axes_visibility=False,
-    camera=dict(position=(50, 13, 12), focal_point=(0, 0, 0), view_up=(0, 0, 1)),
+    camera=dict(pose=((50, 13, 12), (0, 0, 0), (0, 0, 1))),
 )
 view.show(ellipsoids, color="turquoise", ambient=0.55, diffuse=0.45)
 view.show(vx.cone(center=(0, 0, 12), height=3, radius=0.6, direction=(0, 0, -1)), color="tomato")

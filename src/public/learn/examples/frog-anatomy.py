@@ -28,8 +28,6 @@ for name, label, color in [("skeleton", 13, "wheat"), ("heart", 6, "tomato"),
 
 tissues["skeleton"].opacity = args.skeleton_opacity
 tissues["skeleton"].visibility = args.skeleton_opacity > 0
-view.camera.focal_point = image.center
-view.camera.position = (250, 230, 900)
-view.camera.view_up = (1, 0, 0)
+view.camera.pose = ((250, 230, 900), image.center, (1, 0, 0))
 view.ResetCamera()
 view.Start()

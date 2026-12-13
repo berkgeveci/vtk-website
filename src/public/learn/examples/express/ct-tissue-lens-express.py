@@ -20,13 +20,16 @@ sampled = shell.probe(source_data=scan)
 lens, _ = sampled.clip_poly_data(value=500)
 print(f"{outside.number_of_polys:,} exterior triangles · {lens.number_of_polys:,} lens triangles")
 
-gray = vtkColorTransferFunction()
-for value, shade in [(500, 0.18), (1100, 0.50), (1500, 0.83), (2350, 1)]:
-    gray.AddRGBPoint(value, shade, shade, shade)
+gray = vtkColorTransferFunction(node_values=[
+    (500, (0.18, 0.18, 0.18)),
+    (1100, (0.50, 0.50, 0.50)),
+    (1500, (0.83, 0.83, 0.83)),
+    (2350, (1, 1, 1)),
+])
 view = vx.view(
     window_title="CT tissue lens", background=(0.06, 0.10, 0.15),
     gradient_background=False, orientation_axes_visibility=False,
-    camera=dict(position=(155, -400, 145), focal_point=scan.center, view_up=(0, 0, 1)),
+    camera=dict(pose=((155, -400, 145), scan.center, (0, 0, 1))),
 )
 view.scalar_bars.auto_visibility = False
 view.show(outside, color=(0.86, 0.74, 0.62))

@@ -13,7 +13,7 @@ A single stress value tells you how much a material is loaded at a point. A stre
 
 ## Run it in Python
 
-The Express version requires a VTK build with `vtkmodules.express`.
+Both downloads use `camera.pose` to frame the scene. The Express version also uses `vtkmodules.express`. [Tested VTK build](./#pythonic-examples)
 
 The script generates an 8 × 8 × 8 field in memory. Close the first view before running the second command. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/point-load-tensors-express.py')" download>Download point-load-tensors-express.py</a> · <a :href="withBase('/learn/examples/point-load-tensors.py')" download>Download point-load-tensors.py</a>
 

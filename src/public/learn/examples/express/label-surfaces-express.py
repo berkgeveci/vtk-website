@@ -15,7 +15,7 @@ image = vtkImageData(
 
 view = vx.view(
     window_title="Material boundaries", size=(800, 520),
-    camera=dict(position=(11, -16, 12), focal_point=(5, 3, 2), view_up=(0, 0, 1)),
+    camera=dict(pose=((11, -16, 12), (5, 3, 2), (0, 0, 1))),
 )
 for label, color in [(1, "turquoise"), (2, "tomato")]:
     shell = image.discrete_flying_edges(

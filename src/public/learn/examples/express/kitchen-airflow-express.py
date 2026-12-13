@@ -24,7 +24,7 @@ view = vx.view(
     window_title="Kitchen airflow", size=(800, 620),
     background=(0.06, 0.10, 0.15), gradient_background=False,
     orientation_axes_visibility=False,
-    camera=dict(position=(16, 16, 10), focal_point=grid.center, view_up=(0, 0, 1)),
+    camera=dict(pose=((16, 16, 10), grid.center, (0, 0, 1))),
 )
 view.show(grid, representation="outline", color="slate_grey")
 # Each extent selects one grid face. The last two are the cooktop and the hood.

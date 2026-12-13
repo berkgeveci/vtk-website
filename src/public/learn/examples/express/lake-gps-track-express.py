@@ -25,13 +25,14 @@ view = vx.view(
     window_title="Lake Ginninderra GPS track", size=(800, 620),
     background=(0.06, 0.10, 0.15), gradient_background=False,
     orientation_axes_visibility=False,
-    camera=dict(position=(cx, cy, 4000), focal_point=track.center, view_up=(0, 1, 0)),
+    camera=dict(pose=((cx, cy, 4000), track.center, (0, 1, 0)), parallel_projection=True),
 )
-colors = vtkColorTransferFunction()
-for fraction, rgb in [(0, (0.40, 0.54, 1)), (0.5, (0.96, 0.45, 0.39)), (1, (1, 0.93, 0.39))]:
-    colors.AddRGBPoint(fraction * minutes[-1], *rgb)
+colors = vtkColorTransferFunction(node_values=[
+    (0, (0.40, 0.54, 1)),
+    (0.5 * minutes[-1], (0.96, 0.45, 0.39)),
+    (minutes[-1], (1, 0.93, 0.39)),
+])
 view.lookup_table_manager["Minutes"] = colors
 view.show(track, color_array_name="Minutes", line_width=4, lighting=False)
-view.camera.parallel_projection = True
 view.ResetCamera()
 view.Start()

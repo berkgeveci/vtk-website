@@ -27,8 +27,6 @@ if args.atoms:
 else:
     view.show(ribbon, color_array_name="RGB", color_mode="directscalars")
 view.scalar_bars.auto_visibility = False
-view.camera.focal_point = atoms.center
-view.camera.position = (100, 90, 30)
-view.camera.view_up = (0, 0, 1)
+view.camera.pose = ((100, 90, 30), atoms.center, (0, 0, 1))
 view.renderer.ResetCamera(atoms.bounds)
 view.Start()

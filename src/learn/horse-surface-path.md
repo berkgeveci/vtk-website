@@ -10,7 +10,7 @@ How far apart are a horse’s front and rear hooves? A straight line measures th
 
 ## Run it
 
-The Express version requires a VTK build with `vtkmodules.express`.
+Both downloads use `camera.pose` to frame the scene. The Express version also uses `vtkmodules.express`. [Tested VTK build](./#pythonic-examples)
 
 Save the script beside the original triangulated mesh. The default vertex IDs select the two marked hooves in this file. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/horse-surface-path-express.py')" download>Download horse-surface-path-express.py</a> · <a :href="withBase('/learn/examples/horse-surface-path.py')" download>Download horse-surface-path.py</a> · [Download horse.vtp (719 KiB)](https://gitlab.kitware.com/vtk/vtk-examples/-/raw/0d392f8f7ae714190bba2b787b1a63319892695e/src/Testing/Data/horse.vtp?inline=false)
 

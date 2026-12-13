@@ -21,7 +21,7 @@ view = vx.view(
     window_title="Armadillo reconstruction", size=(800, 620),
     background=(0.06, 0.10, 0.15), gradient_background=False,
     orientation_axes_visibility=False,
-    camera=dict(position=(140, 58, -230), focal_point=cloud.center, view_up=(0, 1, 0)),
+    camera=dict(pose=((140, 58, -230), cloud.center, (0, 1, 0))),
 )
 if args.points:
     samples = cloud.mask_points(on_ratio=10, generate_vertices=True)

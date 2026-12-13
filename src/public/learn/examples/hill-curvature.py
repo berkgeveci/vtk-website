@@ -35,9 +35,7 @@ if args.elevation:
 else:
     field = "Interior curvature"
     stops = [(-0.2, (0.16, 0.47, 0.76)), (0, (0.93, 0.92, 0.84)), (0.2, (0.87, 0.32, 0.12))]
-colors = vtkColorTransferFunction(nan_color=(0.40, 0.41, 0.42))
-for value, rgb in stops:
-    colors.AddRGBPoint(value, *rgb)
+colors = vtkColorTransferFunction(node_values=stops, nan_color=(0.40, 0.41, 0.42))
 view.lookup_table_manager[field] = colors
 view.show(surface, color_array_name=field)
 
@@ -47,8 +45,6 @@ for name, xy, color in [("Summit", (6.67, 14.5), "black"), ("Saddle", (-2.67, 13
     print(f"{name}: elevation {xyz[i, 2]:.2f}, Gaussian curvature {k.flat[i]:+.3f}")
     view.show(vtkSphereSource(center=xyz[i], radius=0.22), color=color)
 
-view.camera.focal_point = surface.center
-view.camera.position = (0, -16, 28)
-view.camera.view_up = (0, 0, 1)
+view.camera.pose = ((0, -16, 28), surface.center, (0, 0, 1))
 view.ResetCamera()
 view.Start()

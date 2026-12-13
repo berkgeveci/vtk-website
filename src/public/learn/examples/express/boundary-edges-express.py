@@ -28,7 +28,7 @@ print(f"Open shell: {rim.number_of_lines} boundary edges")
 
 view = vx.view(
     window_title="Open boundary", size=(800, 520),
-    camera=dict(position=(2, 2.6, 1.8), focal_point=(0.3, 0.3, 0.3), view_up=(0, 0, 1)),
+    camera=dict(pose=((2, 2.6, 1.8), (0.3, 0.3, 0.3), (0, 0, 1))),
 )
 view.show(opened, color="steel_blue")
 view.show(rim, color="tomato", line_width=5, lighting=False)

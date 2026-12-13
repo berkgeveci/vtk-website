@@ -25,7 +25,7 @@ view = vx.view(
     window_title="Pine-root decimation", size=(800, 620),
     background=(0.06, 0.10, 0.15), gradient_background=False,
     orientation_axes_visibility=False,
-    camera=dict(position=(40, -250, 48), focal_point=root.center, view_up=(0, 0, 1)),
+    camera=dict(pose=((40, -250, 48), root.center, (0, 0, 1))),
 )
 view.show(root if args.original else simplified, color="burlywood", edge_color=(0.26, 0.14, 0.07),
           representation="surfacewithedges" if args.detail else "surface")

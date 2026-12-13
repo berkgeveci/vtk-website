@@ -39,8 +39,6 @@ else:
     print(f"{surface.number_of_polys:,} reconstructed polygons")
     view.show(surface, color="wheat")
 
-view.camera.position = (140, 58, -230)
-view.camera.focal_point = cloud.center
-view.camera.view_up = (0, 1, 0)
+view.camera.pose = ((140, 58, -230), cloud.center, (0, 1, 0))
 view.renderer.ResetCamera(cloud.bounds)
 view.Start()

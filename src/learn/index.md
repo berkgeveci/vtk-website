@@ -27,6 +27,8 @@ Start with a spring made from a single line, then work with points, surfaces, an
 
 Each lesson has two Python downloads that use the same data and command-line options. **VTK Express** runs filters directly on datasets and requires a build with `vtkmodules.express`. **VTK pipeline** shows how to configure the underlying VTK classes. Seven lessons also run in your browser.
 
+For the gallery as written, use the VTK integration build with `camera.pose` and structured `vtkColorTransferFunction.node_values`. On the December 6, 2026 wheel, assigning a pose to an existing camera silently leaves its native position and orientation unchanged. [VTK source used for the gallery](https://gitlab.kitware.com/berkgeveci/vtk/-/tree/2e392228091dff2f1f15628f05b67cae3d55567d)
+
 <PythonExampleGallery />
 
 ## Other ways to run VTK

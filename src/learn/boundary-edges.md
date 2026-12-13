@@ -10,7 +10,7 @@ Removing one face from a closed triangular shell leaves a hole. You can find its
 
 ## Run it
 
-The Express version requires a VTK build with `vtkmodules.express`.
+Both downloads use `camera.pose` to frame the scene. The Express version also uses `vtkmodules.express`. [Tested VTK build](./#pythonic-examples)
 
 Run the script in a VTK Python environment with NumPy and scientific views. It prints the two counts and opens a window where you can rotate the shell. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/boundary-edges-express.py')" download>Download boundary-edges-express.py</a> · <a :href="withBase('/learn/examples/boundary-edges.py')" download>Download boundary-edges.py</a>
 

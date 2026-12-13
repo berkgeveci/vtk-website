@@ -10,7 +10,7 @@ A pine root extracted from an MRI volume has a thick central stem and a tangle o
 
 ## Run it
 
-The Express version requires a VTK build with `vtkmodules.express`.
+Both downloads use `camera.pose` to frame the scene. The Express version also uses `vtkmodules.express`. [Tested VTK build](./#pythonic-examples)
 
 Download the script and mesh into one directory. Close each view before running the next command. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/pine-root-decimation-express.py')" download>Download pine-root-decimation-express.py</a> · <a :href="withBase('/learn/examples/pine-root-decimation.py')" download>Download pine-root-decimation.py</a> · [Download pine_root.tri (24 MiB)](https://gitlab.kitware.com/vtk/vtk-examples/-/raw/0d392f8f7ae714190bba2b787b1a63319892695e/src/Testing/Data/pine_root.tri?inline=false)
 

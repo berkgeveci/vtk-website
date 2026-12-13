@@ -27,8 +27,6 @@ view = vtkScivisView(window_title="Lorenz occupancy", background=(0.06, 0.10, 0.
 view.show(surface, color=(0.95, 0.70, 0.38))
 if args.path:
     view.show(trajectory, color=(0.31, 0.84, 0.90), lighting=False)
-view.camera.focal_point = (0, 0, 24)
-view.camera.position = (2, -131, 30)
-view.camera.view_up = (0, 0, 1)
+view.camera.pose = ((2, -131, 30), (0, 0, 24), (0, 0, 1))
 view.ResetCamera()
 view.Start()

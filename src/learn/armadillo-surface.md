@@ -10,7 +10,7 @@ A scanner can measure positions on a figurine without telling you how to connect
 
 ## Run it
 
-The Express version requires a VTK build with `vtkmodules.express`.
+Both downloads use `camera.pose` to frame the scene. The Express version also uses `vtkmodules.express`. [Tested VTK build](./#pythonic-examples)
 
 Save the script and the PLY file in the same directory. Each command opens its own view. Close the window to continue. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/armadillo-surface-express.py')" download>Download armadillo-surface-express.py</a> · <a :href="withBase('/learn/examples/armadillo-surface.py')" download>Download armadillo-surface.py</a> · [Download Armadillo.ply (6.3 MiB)](https://gitlab.kitware.com/vtk/vtk-examples/-/raw/0d392f8f7ae714190bba2b787b1a63319892695e/src/Testing/Data/Armadillo.ply?inline=false)
 

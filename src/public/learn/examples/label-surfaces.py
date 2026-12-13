@@ -24,8 +24,6 @@ for label, color in [(1, "turquoise"), (2, "tomato")]:
     print(f"Label {label}: x from {xmin:g} to {xmax:g}")
     view.show(shell, color=color, representation="surfacewithedges")
 
-view.camera.position = (11, -16, 12)
-view.camera.focal_point = (5, 3, 2)
-view.camera.view_up = (0, 0, 1)
+view.camera.pose = ((11, -16, 12), (5, 3, 2), (0, 0, 1))
 view.ResetCamera()
 view.Start()
