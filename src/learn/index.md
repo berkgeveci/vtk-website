@@ -23,7 +23,7 @@ Read a knee scan, connect it to a contour filter, and draw the surface where the
 
 ## Pythonic examples
 
-Each lesson includes a downloadable script and a result you can check. Six examples also run in your browser. Try moving a lens through a CT scan, brushing rows of a car table, or removing stripes from a photograph.
+Start with a spring made from a single line, then work with points, surfaces, and the data attached to them. Later lessons combine filters to trace flow, reconstruct a scan, and visualize stress. Each lesson includes a downloadable Python script and a result you can check. Seven also run in your browser.
 
 <PythonExampleGallery />
 

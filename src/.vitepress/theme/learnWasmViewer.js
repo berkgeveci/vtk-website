@@ -3,6 +3,7 @@ import { loadVtkRuntime } from './wasmRuntime'
 import { tissueScene, lorenzScene } from './learnVolumeScenes'
 
 const scenes = {
+  spring: [null, springScene],
   beam: ['beam-modes.vtp', beamScene], stress: ['point-load.vti', stressScene],
   tissue: ['head-ct.vti', tissueScene], lorenz: ['lorenz-samples.vtp', lorenzScene]
 }
@@ -16,6 +17,33 @@ function addMesh(vtk, renderer, mesh, color) {
   actor.getProperty().setColor(color)
   renderer.addActor(actor)
   return actor
+}
+
+function springScene(vtk, renderer) {
+  const points = vtk.vtkPoints()
+  for (let i = 0; i <= 120; i++) {
+    const angle = 5 * Math.PI * i / 120
+    points.insertNextPoint([1.3 * Math.cos(angle), 1.3 * Math.sin(angle), angle / 5])
+  }
+  const line = vtk.vtkLineSource({ points, resolution: 1 })
+  const tube = vtk.vtkTubeFilter({ radius: 0.22, capping: 1, sidesShareVertices: 0 })
+  tube.setInputConnection(0, line.getOutputPort(0))
+  const triangles = vtk.vtkTriangleFilter()
+  triangles.setInputConnection(0, tube.getOutputPort(0))
+  const mapper = vtk.vtkPolyDataMapper({ scalarVisibility: false })
+  mapper.setInputConnection(0, triangles.getOutputPort(0))
+  const actor = vtk.vtkActor({ mapper })
+  actor.getProperty().setColor([0.27, 0.84, 0.78])
+  renderer.addActor(actor)
+  return {
+    center: [0, 0, Math.PI / 2], position: [-4, -8, 5], bounds: [-1.55, 1.55, -1.55, 1.55, -0.25, Math.PI + 0.25],
+    update({ sides }) {
+      tube.setNumberOfSides(sides)
+      triangles.update()
+      const mesh = triangles.getOutput()
+      return `${points.getNumberOfPoints()} centerline points · ${sides} sides · ${mesh.getNumberOfPolys().toLocaleString('en-US')} triangles`
+    }
+  }
 }
 
 function beamScene(vtk, renderer, path) {
@@ -91,7 +119,7 @@ export async function openLearnScene(kind, canvas, initial, signal) {
   const [filename, buildScene] = scenes[kind]
   const [runtime, buffer] = await Promise.all([
     loadVtkRuntime('webgl'),
-    fetch(withBase('/learn/data/' + filename), { signal }).then(response => {
+    filename && fetch(withBase('/learn/data/' + filename), { signal }).then(response => {
       if (!response.ok) throw new Error('Could not load ' + filename)
       return response.arrayBuffer()
     })
@@ -100,7 +128,7 @@ export async function openLearnScene(kind, canvas, initial, signal) {
   const session = runtime.createStandaloneSession()
   const { vtk } = session
   const id = ++nextCanvas
-  const path = '/learn-' + id + '-' + filename
+  const path = filename && '/learn-' + id + '-' + filename
   let selector, win, interactor, observer, hasFile = false
   function dispose() {
     observer?.disconnect()
@@ -115,8 +143,10 @@ export async function openLearnScene(kind, canvas, initial, signal) {
   }
   try {
     selector = session.registerCanvas('!vtk-learn-' + id, canvas)
-    session.wasmModule.FS.writeFile(path, new Uint8Array(buffer))
-    hasFile = true
+    if (buffer) {
+      session.wasmModule.FS.writeFile(path, new Uint8Array(buffer))
+      hasFile = true
+    }
     win = vtk.vtkWebAssemblyOpenGLRenderWindow({ canvasSelector: selector })
     const renderer = vtk.vtkRenderer({ background: [0.06, 0.10, 0.15] })
     win.addRenderer(renderer)

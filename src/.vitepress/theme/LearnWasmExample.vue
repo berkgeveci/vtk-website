@@ -4,15 +4,17 @@ import { withBase } from 'vitepress'
 
 const props = defineProps({ kind: { type: String, required: true }, image: String, alt: String })
 const canvasNames = {
+  spring: 'Rotatable spring with a polygonal tube cross-section',
   beam: 'Interactive cantilever beam deformation', stress: 'Interactive stress tensor slice',
   tissue: 'Rotatable CT scan with a movable tissue lens', lorenz: 'Rotatable Lorenz visit-count surface'
 }
 const state = ref('still'), message = ref(''), result = ref(''), canvas = ref(null)
 const mode = ref('mode1'), scale = ref(1.5), slice = ref(3)
 const position = ref(0), visits = ref(2), showPath = ref(false)
+const sides = ref(3)
 let request, scene
 const settings = () => ({ mode: mode.value, scale: scale.value, slice: slice.value,
-  position: position.value, visits: visits.value, showPath: showPath.value })
+  position: position.value, visits: visits.value, showPath: showPath.value, sides: sides.value })
 
 function close() {
   request?.abort()
@@ -33,7 +35,7 @@ async function open() {
   const current = new AbortController()
   request = current
   state.value = 'loading'
-  message.value = 'Loading VTK.wasm and the dataset…'
+  message.value = 'Loading VTK.wasm…'
   try {
     await nextTick()
     const { openLearnScene } = await import('./learnWasmViewer')
@@ -63,7 +65,10 @@ onBeforeUnmount(close)
         :aria-label="canvasNames[kind]" @contextmenu.prevent />
     </div>
     <div v-if="state === 'ready'" class="settings">
-      <template v-if="kind === 'beam'">
+      <label v-if="kind === 'spring'" class="range-field">Cross-section sides <span aria-hidden="true">{{ sides }}</span>
+        <input v-model.number="sides" type="range" min="3" max="24" @input="update">
+      </label>
+      <template v-else-if="kind === 'beam'">
         <label>Vibration mode
           <select v-model="mode" @change="update">
             <option value="mode1">Mode 1 · bend</option><option value="mode3">Mode 3 · twist</option>

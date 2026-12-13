@@ -1,13 +1,13 @@
 # Python compatibility for the January 2027 website release
 
-The original download checks ran on December 9, 2026 on macOS arm64 with CPython 3.13.11. Nineteen additional Learn VTK downloads were checked on December 12. The Python quick-start sphere and the Chapter 1 sphere-and-cutter scene rendered on both builds. The cutter produced geometry in the requested plane.
+The original download checks ran on December 9, 2026 on macOS arm64 with CPython 3.13.11. Nineteen additional Learn VTK downloads were checked on December 12 and the spring tube on December 13. The Python quick-start sphere and the Chapter 1 sphere-and-cutter scene rendered on both builds. The cutter produced geometry in the requested plane.
 
 | Build tested | Downloadable scripts passing | Failing |
 | --- | ---: | ---: |
-| Public nightly wheel `9.7.20261206.dev0` | 91 | 34 |
-| Local `pythonic-integration` build `9.7.20261208`, commit `2ec0c76087`, with Boost Graph | 125 | 0 |
+| Public nightly wheel `9.7.20261206.dev0` | 92 | 34 |
+| Local `pythonic-integration` build `9.7.20261208`, commit `2ec0c76087`, with Boost Graph | 126 | 0 |
 
-Each of the 88 Python scripts in the chapter ZIPs matched its source file. Those scripts, 24 Learn VTK scripts and 13 other website downloads were run with their sample inputs. The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
+Each of the 88 Python scripts in the chapter ZIPs matched its source file. Those scripts, 25 Learn VTK scripts and 13 other website downloads were run with their sample inputs. The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
 
 ### Open issues in downloadable examples
 
@@ -21,7 +21,7 @@ Each of the 88 Python scripts in the chapter ZIPs matched its source file. Those
 
 **Visual Learn examples.** The Armadillo and pine-root defaults rendered on both builds. The local build rendered all six new examples, including the atom and ribbon views, two seed heights and the isolated frog organs. At 64³, 128³ and 192³ the Armadillo reconstruction produced 21,783, 79,476 and 175,072 polygons. At absolute errors 0.0005, 0.05 and 0.5 the pine root retained 227,750, 84,931 and 42,834 triangles. The horse path and point-load scripts also ran on both builds. The 228-vertex hoof-to-hoof path was 1.85 times the direct distance. Moving from slice 3 to slice 0 reduced maximum effective stress from 2.547 to 0.102. All measurements used the data linked in the lessons.
 
-**Interactive Learn lessons.** The pinned VTK.wasm runtime recomputed beam coordinates and stress glyphs in Chromium at desktop and mobile viewport sizes. Changing modes and slices changed the rendered geometry and reproduced the Python measurements above. Both canvases could be closed and reopened. To retest with Playwright and Chromium installed, run `python scripts/check-learn-wasm.py <site-root>`. [Browser regression check](../scripts/check-learn-wasm.py)
+**Interactive Learn lessons.** The spring tube rendered on both Python builds and produced 722, 1,932 and 5,804 triangles with 3, 8 and 24 sides. The pinned VTK.wasm runtime recomputed beam coordinates and stress glyphs in Chromium at desktop and mobile viewport sizes. Changing modes and slices changed the rendered geometry and reproduced the Python measurements above. Both canvases could be closed and reopened. To retest with Playwright and Chromium installed, run `python scripts/check-learn-wasm.py <site-root>`. [Browser regression check](../scripts/check-learn-wasm.py)
 
 After enabling Boost Graph on the local build, all three Chapter 8 downloads rendered at 800 × 800. Breadth-first search returned the expected distances for all 10 vertices. Brandes centrality produced values for 50 vertices and 60 edges. The 49 highlighted edges formed a spanning tree with the independently verified maximum total weight. The inline centrality and spanning-tree snippet also ran in a fresh process after adding its OpenGL backend import.
 

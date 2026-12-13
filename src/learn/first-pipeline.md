@@ -59,4 +59,6 @@ for level in (77.5, 100, 255):
 
 The last value is above the maximum intensity in the file, so the result is an empty mesh. Set `contour.contour_values = [77.5]` before running the display block to see the original surface. You can use the same pipeline for each value.
 
-Next, send a filter’s output to a file as well as a view. [Slice a surface and save the curves](./torus-section)
+To start the example gallery, build a spring and change the number of triangles around its wire. [Turn a spring’s centerline into a tube](./spring-tube)
+
+To send a filter’s output to a file as well as a view, try [Slice a surface and save the curves](./torus-section).

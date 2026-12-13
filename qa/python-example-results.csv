@@ -122,5 +122,6 @@ src/public/learn/examples/point-load-tensors.py,pass,pass,
 src/public/learn/examples/protein-ribbons.py,fail,pass,color_array_name
 src/public/learn/examples/reverse-flow-cells.py,fail,pass,input_arrays
 src/public/learn/examples/seeded-streamlines.py,fail,pass,input_arrays
+src/public/learn/examples/spring-tube.py,pass,pass,
 src/public/learn/examples/terrain-transect.py,pass,pass,
 src/public/learn/examples/torus-section.py,pass,pass,

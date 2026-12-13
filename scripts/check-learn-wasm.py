@@ -87,6 +87,8 @@ with sync_playwright() as playwright:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda message: errors.append(message.text) if "ERR|" in message.text else None)
+        check_view(page, "spring-tube", "3 sides · 722 triangles", "24 sides · 5,804 triangles", "Explore in 3D",
+                   ("slider", "Cross-section sides", "24"))
         check_view(page, "beam-vibration", "1.50 to 1.50", "-1.49 to 1.50", "Explore in 3D",
                    ("combobox", "Vibration mode", "mode3"), "0.00 to 0.00")
         check_view(page, "point-load-tensors", "0.033 to 2.547", "0.021 to 0.102", "Explore in 3D",
@@ -100,6 +102,6 @@ with sync_playwright() as playwright:
         check_view(page, "image-spectrum", "±64 cycles · RMS error 0.040", "±64 cycles · RMS error 28.284",
                    "Filter the image", ("combobox", "Remove frequency pair", "0"), "±128 cycles · RMS error 0.042")
         assert not errors, errors
-        print(f"Six interactive lessons passed at {width}px", flush=True)
+        print(f"Seven interactive lessons passed at {width}px", flush=True)
         context.close()
     browser.close()

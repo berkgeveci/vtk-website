@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { learnExamples } from './theme/learnExamples'
 import { showcases } from './theme/showcases'
 
 const projectSidebar = [
@@ -72,29 +73,7 @@ export default defineConfig({
         {
           text: 'Pythonic examples',
           link: '/gallery/',
-          items: [
-            { text: 'CT tissue lens', link: '/learn/ct-tissue-lens' },
-            { text: 'Brush car records', link: '/learn/car-parallel-coordinates' },
-            { text: 'Filter periodic stripes', link: '/learn/image-spectrum' },
-            { text: 'Lorenz occupancy', link: '/learn/lorenz-occupancy' },
-            { text: 'Bend and twist a beam', link: '/learn/beam-vibration' },
-            { text: 'Measure along a horse mesh', link: '/learn/horse-surface-path' },
-            { text: 'See stress beneath a point load', link: '/learn/point-load-tensors' },
-            { text: 'Trace a GPS circuit', link: '/learn/lake-gps-track' },
-            { text: 'See a protein as atoms and ribbons', link: '/learn/protein-ribbons' },
-            { text: 'Reconstruct the Armadillo', link: '/learn/armadillo-surface' },
-            { text: 'Simplify a pine-root mesh', link: '/learn/pine-root-decimation' },
-            { text: 'Measure hill curvature', link: '/learn/hill-curvature' },
-            { text: 'Find a distorted mesh element', link: '/learn/mesh-quality' },
-            { text: 'Count disconnected pieces', link: '/learn/mesh-connectivity' },
-            { text: 'Find open boundary edges', link: '/learn/boundary-edges' },
-            { text: 'Slice a surface and save the curves', link: '/learn/torus-section' },
-            { text: 'Align landmarks', link: '/learn/landmark-registration' },
-            { text: 'Extract surfaces from labels', link: '/learn/label-surfaces' },
-            { text: 'Measure reversed flow', link: '/learn/reverse-flow-cells' },
-            { text: 'Sample a terrain transect', link: '/learn/terrain-transect' },
-            { text: 'Trace seeded streamlines', link: '/learn/seeded-streamlines' }
-          ]
+          items: learnExamples.map(({ sidebarTitle, link }) => ({ text: sidebarTitle, link }))
         }
       ],
       '/showcases/': [

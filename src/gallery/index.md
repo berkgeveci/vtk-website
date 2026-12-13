@@ -12,7 +12,7 @@ import PythonExampleGallery from '../.vitepress/theme/PythonExampleGallery.vue'
 
 # Pythonic VTK example gallery
 
-Choose a figure to open its lesson, inspect the data and download the Python script. Six lessons also let you change the pipeline directly in your browser.
+The examples progress from building lines and surfaces to sampling fields, selecting cells, and combining filters. Start with the spring or choose any figure to open its lesson and Python script. Seven lessons also run in your browser.
 
 <PythonExampleGallery />
 
