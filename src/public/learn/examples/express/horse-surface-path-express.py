@@ -29,7 +29,9 @@ view = vx.view(
     window_title="Surface distance", size=(800, 620),
     background=(0.06, 0.10, 0.15), gradient_background=False,
     orientation_axes_visibility=False,
-    camera=dict(pose=((0.46, 0.06, -0.07), horse.center, (0, 0, 1))),
+    camera=dict(
+        pose=dict(position=(0.46, 0.06, -0.07), focal_point=horse.center, view_up=(0, 0, 1)),
+    ),
 )
 view.show(horse, color="wheat", opacity=0.52)
 view.show(path.tube(radius=0.00135, number_of_sides=12), color="tomato", lighting=False)

@@ -19,7 +19,7 @@ view = vx.view(
     window_title="Protein structure", size=(800, 620),
     background=(0.06, 0.10, 0.15), gradient_background=False,
     orientation_axes_visibility=False,
-    camera=dict(pose=((100, 90, 30), atoms.center, (0, 0, 1))),
+    camera=dict(pose=dict(position=(100, 90, 30), focal_point=atoms.center, view_up=(0, 0, 1))),
 )
 if args.atoms:
     view.show(atoms, representation="points", point_size=4,

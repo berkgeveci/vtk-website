@@ -27,7 +27,7 @@ view = vtkScivisView(window_title="Pine-root decimation", size=(800, 620),
                      orientation_axes_visibility=False)
 view.show(root if args.original else simplified, color="burlywood", edge_color=(0.26, 0.14, 0.07),
           representation="surfacewithedges" if args.detail else "surface")
-view.camera.pose = ((40, -250, 48), root.center, (0, 0, 1))
+view.camera.pose = dict(position=(40, -250, 48), focal_point=root.center, view_up=(0, 0, 1))
 view.renderer.ResetCamera(root.bounds)
 if args.detail:
     view.camera.focal_point = (40, 37, 65)

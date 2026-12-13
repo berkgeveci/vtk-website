@@ -29,7 +29,7 @@ gray = vtkColorTransferFunction(node_values=[
 view = vx.view(
     window_title="CT tissue lens", background=(0.06, 0.10, 0.15),
     gradient_background=False, orientation_axes_visibility=False,
-    camera=dict(pose=((155, -400, 145), scan.center, (0, 0, 1))),
+    camera=dict(pose=dict(position=(155, -400, 145), focal_point=scan.center, view_up=(0, 0, 1))),
 )
 view.scalar_bars.auto_visibility = False
 view.show(outside, color=(0.86, 0.74, 0.62))

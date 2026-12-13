@@ -42,6 +42,6 @@ for extent, color, opacity in fixtures:
 
 view.show(seeds, color="tomato", line_width=4)
 view.show(paths >> vtkTubeFilter(radius=0.018, number_of_sides=8), color="turquoise", lighting=False)
-view.camera.pose = ((16, 16, 10), grid.center, (0, 0, 1))
+view.camera.pose = dict(position=(16, 16, 10), focal_point=grid.center, view_up=(0, 0, 1))
 view.ResetCamera()
 view.Start()

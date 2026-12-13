@@ -21,7 +21,7 @@ view = vx.view(
     window_title="Beam vibration", size=(800, 620),
     background=(0.06, 0.10, 0.15), gradient_background=False,
     orientation_axes_visibility=False,
-    camera=dict(pose=((16, 9, 14), beam.center, (0, 0, 1))),
+    camera=dict(pose=dict(position=(16, 9, 14), focal_point=beam.center, view_up=(0, 0, 1))),
 )
 view.show(beam, representation="wireframe", color=(0.35, 0.46, 0.52))
 view.show(warped, representation="surfacewithedges", edge_color=(0.17, 0.24, 0.28),

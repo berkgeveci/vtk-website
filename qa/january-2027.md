@@ -7,13 +7,13 @@ The download checks ran December 9–13, 2026 on macOS arm64 with CPython 3.13.1
 | Public nightly wheel `9.7.20261206.dev0` | 86 | 64 |
 | Local `pythonic-integration` builds with Boost Graph | 150 | 0 |
 
-Each of the 88 Python scripts in the chapter ZIPs matched its source file. The checks cover those scripts, 49 Learn VTK scripts and 13 other website downloads. The original 126 downloads passed on the local build at `2ec0c76087`. The gallery rerun used the camera and color changes in `2e39222809`. The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
+Each of the 88 Python scripts in the chapter ZIPs matched its source file. The checks cover those scripts, 49 Learn VTK scripts and 13 other website downloads. The original 126 downloads passed on the local build at `2ec0c76087`. The gallery rerun used the named camera and color fields in `4469cb6926`. The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
 
 ### VTK Express downloads
 
 All 24 Learn gallery lessons have an Express download alongside the original Python script. On December 13 the pipeline and Express versions each passed all 38 comparisons (24 defaults and 14 alternate settings). Each run checked printed results and applicable numerical or file outputs against the corresponding PyVista script. Graphical lessons also rendered offscreen. The checks include the 384 exported torus segments, the ordered streamline coordinates, the terrain CSV, and row IDs for an empty car selection.
 
-The 15 lessons that specify a full camera pose now use `camera.pose` in both versions. The hill curvature, lake GPS and CT lens lessons define their color stops through `vtkColorTransferFunction(node_values=...)`. In 34 before-and-after scene checks, the native eye position, focal point, view-up, clipping range, view angle, projection and parallel scale matched. For custom maps, all nodes, NaN colors and 17 evenly spaced RGB samples matched. The camera regression also rendered on WebGPU with Dawn.
+The 15 lessons that specify a full camera pose now set `position`, `focal_point` and `view_up` by name in a single `camera.pose` assignment or constructor argument. The hill curvature, lake GPS and CT lens lessons define their color stops through `vtkColorTransferFunction(node_values=...)`. In 34 before-and-after scene checks, the native eye position, focal point, view-up, clipping range, view angle, projection and parallel scale matched. For custom maps, all nodes, NaN colors and 17 evenly spaced RGB samples matched. The camera regression also rendered on WebGPU with Dawn.
 
 All 24 Express scripts failed at the Express import on the December 6 public wheel. Recheck the downloads against a release-candidate wheel that provides `vtkmodules.express`.
 

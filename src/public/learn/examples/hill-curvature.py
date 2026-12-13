@@ -45,6 +45,6 @@ for name, xy, color in [("Summit", (6.67, 14.5), "black"), ("Saddle", (-2.67, 13
     print(f"{name}: elevation {xyz[i, 2]:.2f}, Gaussian curvature {k.flat[i]:+.3f}")
     view.show(vtkSphereSource(center=xyz[i], radius=0.22), color=color)
 
-view.camera.pose = ((0, -16, 28), surface.center, (0, 0, 1))
+view.camera.pose = dict(position=(0, -16, 28), focal_point=surface.center, view_up=(0, 0, 1))
 view.ResetCamera()
 view.Start()

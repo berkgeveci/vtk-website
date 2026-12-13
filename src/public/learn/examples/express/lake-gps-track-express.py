@@ -25,7 +25,10 @@ view = vx.view(
     window_title="Lake Ginninderra GPS track", size=(800, 620),
     background=(0.06, 0.10, 0.15), gradient_background=False,
     orientation_axes_visibility=False,
-    camera=dict(pose=((cx, cy, 4000), track.center, (0, 1, 0)), parallel_projection=True),
+    camera=dict(
+        pose=dict(position=(cx, cy, 4000), focal_point=track.center, view_up=(0, 1, 0)),
+        parallel_projection=True,
+    ),
 )
 colors = vtkColorTransferFunction(node_values=[
     (0, (0.40, 0.54, 1)),

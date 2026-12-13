@@ -38,6 +38,6 @@ chord = vtkLineSource(point1=a, point2=b)
 view.show(chord >> vtkTubeFilter(radius=0.00065, number_of_sides=10), color="turquoise", lighting=False)
 for tip in (a, b):
     view.show(vtkSphereSource(center=tip, radius=0.003), color="white")
-view.camera.pose = ((0.46, 0.06, -0.07), horse.center, (0, 0, 1))
+view.camera.pose = dict(position=(0.46, 0.06, -0.07), focal_point=horse.center, view_up=(0, 0, 1))
 view.ResetCamera()
 view.Start()

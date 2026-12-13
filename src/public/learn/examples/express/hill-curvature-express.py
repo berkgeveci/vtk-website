@@ -28,7 +28,7 @@ view = vx.view(
     window_title="Elevation and curvature", size=(800, 620),
     background=(0.06, 0.10, 0.15), gradient_background=False,
     orientation_axes_visibility=False,
-    camera=dict(pose=((0, -16, 28), surface.center, (0, 0, 1))),
+    camera=dict(pose=dict(position=(0, -16, 28), focal_point=surface.center, view_up=(0, 0, 1))),
 )
 if args.elevation:
     field = "Elevation"

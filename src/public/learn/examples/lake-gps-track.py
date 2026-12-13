@@ -31,7 +31,7 @@ colors = vtkColorTransferFunction(node_values=[
 view.lookup_table_manager["Minutes"] = colors
 view.show(track, color_array_name="Minutes", line_width=4, lighting=False)
 cx, cy, _ = track.center
-view.camera.pose = ((cx, cy, 4000), track.center, (0, 1, 0))
+view.camera.pose = dict(position=(cx, cy, 4000), focal_point=track.center, view_up=(0, 1, 0))
 view.camera.parallel_projection = True
 view.ResetCamera()
 view.Start()

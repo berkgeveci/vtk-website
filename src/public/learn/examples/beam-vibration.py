@@ -25,6 +25,6 @@ view = vtkScivisView(window_title="Beam vibration", size=(800, 620),
 view.show(beam, representation="wireframe", color=(0.35, 0.46, 0.52))
 view.show(warped, representation="surfacewithedges", edge_color=(0.17, 0.24, 0.28),
           color="turquoise" if args.mode == "mode1" else "wheat")
-view.camera.pose = ((16, 9, 14), beam.center, (0, 0, 1))
+view.camera.pose = dict(position=(16, 9, 14), focal_point=beam.center, view_up=(0, 0, 1))
 view.ResetCamera()
 view.Start()

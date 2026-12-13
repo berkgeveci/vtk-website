@@ -34,6 +34,6 @@ view = vtkScivisView(window_title="CT tissue lens", background=(0.06, 0.10, 0.15
 view.scalar_bars.auto_visibility = False
 view.show(outside, color=(0.86, 0.74, 0.62))
 view.show(lens, color_array_name="MetaImage", color_map=gray, lighting=False)
-view.camera.pose = ((155, -400, 145), scan.center, (0, 0, 1))
+view.camera.pose = dict(position=(155, -400, 145), focal_point=scan.center, view_up=(0, 0, 1))
 view.ResetCamera()
 view.Start()

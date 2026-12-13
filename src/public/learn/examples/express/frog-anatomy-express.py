@@ -17,7 +17,7 @@ view = vx.view(
     window_title="Frog anatomy", size=(800, 620),
     background=(0.06, 0.10, 0.15), gradient_background=False,
     orientation_axes_visibility=False,
-    camera=dict(pose=((250, 230, 900), image.center, (1, 0, 0))),
+    camera=dict(pose=dict(position=(250, 230, 900), focal_point=image.center, view_up=(1, 0, 0))),
 )
 tissues = {}
 for name, label, color in [("skeleton", 13, "wheat"), ("heart", 6, "tomato"),

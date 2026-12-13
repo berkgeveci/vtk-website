@@ -23,7 +23,7 @@ print(f"{len(xyz):,} samples · {np.count_nonzero(counts):,} occupied bins · {s
 view = vx.view(
     window_title="Lorenz occupancy", background=(0.06, 0.10, 0.15),
     gradient_background=False, orientation_axes_visibility=False,
-    camera=dict(pose=((2, -131, 30), (0, 0, 24), (0, 0, 1))),
+    camera=dict(pose=dict(position=(2, -131, 30), focal_point=(0, 0, 24), view_up=(0, 0, 1))),
 )
 view.show(surface, color=(0.95, 0.70, 0.38))
 if args.path:
