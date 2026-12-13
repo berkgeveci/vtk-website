@@ -3,6 +3,26 @@ import { withBase } from 'vitepress'
 
 const examples = [
   {
+    slug: 'beam-vibration', image: 'beam-vibration.webp', title: 'Bend and twist a cantilever beam',
+    alt: 'Two vibration modes deform a beam relative to its original wireframe.',
+    caption: 'Switch displacement fields and change their scale in the interactive 3D view.'
+  },
+  {
+    slug: 'horse-surface-path', image: 'horse-surface-path.webp', title: 'Measure along a horse mesh',
+    alt: 'A surface route and a straight line connect two hooves.',
+    caption: 'Find the shortest route along triangle edges and compare it with the direct distance.'
+  },
+  {
+    slug: 'point-load-tensors', image: 'point-load-tensors.webp', title: 'See stress beneath a point load',
+    alt: 'Ellipsoids fan out beneath a load in two slices of a tensor field.',
+    caption: 'Move a slice through the field in 3D and read the directions of principal stress.'
+  },
+  {
+    slug: 'lake-gps-track', image: 'lake-gps-track.webp', title: 'Trace a GPS circuit of Lake Ginninderra',
+    alt: 'A loop around the lake changes color with elapsed time.',
+    caption: 'Connect 760 GPS fixes and compare the track length with its start-to-finish distance.'
+  },
+  {
     slug: 'armadillo-surface', image: 'armadillo-surface.webp', title: 'Reconstruct the Stanford Armadillo',
     alt: 'The scanned figurine as points, then as a coarse and a fine surface.',
     caption: 'Build a surface from 172,974 points and see what grid resolution does to the fingers.'

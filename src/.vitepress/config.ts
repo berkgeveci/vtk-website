@@ -73,6 +73,10 @@ export default defineConfig({
           text: 'Pythonic examples',
           link: '/gallery/',
           items: [
+            { text: 'Bend and twist a beam', link: '/learn/beam-vibration' },
+            { text: 'Measure along a horse mesh', link: '/learn/horse-surface-path' },
+            { text: 'See stress beneath a point load', link: '/learn/point-load-tensors' },
+            { text: 'Trace a GPS circuit', link: '/learn/lake-gps-track' },
             { text: 'See a protein as atoms and ribbons', link: '/learn/protein-ribbons' },
             { text: 'Reconstruct the Armadillo', link: '/learn/armadillo-surface' },
             { text: 'Simplify a pine-root mesh', link: '/learn/pine-root-decimation' },
