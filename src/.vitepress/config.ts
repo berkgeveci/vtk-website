@@ -72,7 +72,12 @@ export default defineConfig({
         {
           text: 'Pythonic examples',
           items: [
+            { text: 'Find a distorted mesh element', link: '/learn/mesh-quality' },
+            { text: 'Count disconnected pieces', link: '/learn/mesh-connectivity' },
+            { text: 'Find open boundary edges', link: '/learn/boundary-edges' },
             { text: 'Slice a surface and save the curves', link: '/learn/torus-section' },
+            { text: 'Align landmarks', link: '/learn/landmark-registration' },
+            { text: 'Extract surfaces from labels', link: '/learn/label-surfaces' },
             { text: 'Measure reversed flow', link: '/learn/reverse-flow-cells' },
             { text: 'Sample a terrain transect', link: '/learn/terrain-transect' },
             { text: 'Trace seeded streamlines', link: '/learn/seeded-streamlines' }

@@ -19,11 +19,16 @@ Read a knee scan, connect it to a contour filter, and draw the surface where the
 
 ## Pythonic examples
 
-Each lesson includes the complete script, its inputs, and a result you can check. The torus and streamline examples generate their data in Python.
+Each lesson includes a downloadable script and a result you can check. The reversed-flow and terrain lessons include data to download. The other examples generate their inputs in Python.
 
 | What would you like to do? | What you’ll learn |
 | --- | --- |
+| [Find a distorted mesh element](./mesh-quality) | Measure triangle quality and trace an extracted cell back to its simulation element ID. |
+| [Count disconnected pieces of a mesh](./mesh-connectivity) | Use shared point IDs to find regions and count their cells. |
+| [Find the open boundary of a surface](./boundary-edges) | Extract edges used by a single face and draw them on the mesh. |
 | [Slice a surface and save the curves](./torus-section) | Cut with an implicit plane and connect the result to both a writer and a view. |
+| [Align two coordinate systems from landmarks](./landmark-registration) | Fit a rigid transform and verify it with a held-out point. |
+| [Extract surfaces from a labeled image](./label-surfaces) | Reconstruct each material boundary and measure its position in physical coordinates. |
 | [Measure the area of reversed flow](./reverse-flow-cells) | Convert point data to cell data, select whole cells by a named field, and integrate their area. |
 | [Sample elevation along a transect](./terrain-transect) | Supply two inputs to a probe, check sample validity, and write a NumPy table to CSV. |
 | [Trace streamlines from seed points](./seeded-streamlines) | Attach a vector field to a grid and see how seed location and integration length affect the curves. |

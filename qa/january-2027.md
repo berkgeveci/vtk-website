@@ -1,20 +1,20 @@
 # Python compatibility for the January 2027 website release
 
-Last checked December 9, 2026 on macOS arm64 with CPython 3.13.11. The Python quick-start sphere and the Chapter 1 sphere-and-cutter scene rendered on both builds. The cutter produced geometry in the requested plane.
+The original download checks ran on December 9, 2026 on macOS arm64 with CPython 3.13.11. Five additional Learn VTK downloads were checked on December 12. The Python quick-start sphere and the Chapter 1 sphere-and-cutter scene rendered on both builds. The cutter produced geometry in the requested plane.
 
 | Build tested | Downloadable scripts passing | Failing |
 | --- | ---: | ---: |
-| Public nightly wheel `9.7.20261206.dev0` | 81 | 25 |
-| Local `pythonic-integration` build `9.7.20261208`, commit `2ec0c76087`, with Boost Graph | 106 | 0 |
+| Public nightly wheel `9.7.20261206.dev0` | 85 | 26 |
+| Local `pythonic-integration` build `9.7.20261208`, commit `2ec0c76087`, with Boost Graph | 111 | 0 |
 
-Each of the 88 Python scripts in the chapter ZIPs matched its source file. Those scripts, 5 Learn VTK scripts and 13 other website downloads were run with their sample inputs. The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
+Each of the 88 Python scripts in the chapter ZIPs matched its source file. Those scripts, 10 Learn VTK scripts and 13 other website downloads were run with their sample inputs. The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
 
 ### Open issues in downloadable examples
 
 | First failure | Nightly | Local | What to verify before publication |
 | --- | ---: | ---: | --- |
 | Filter constructors reject `input_arrays` | 15 | 0 | Run the affected scripts with their named point, cell and vector inputs. In the Learn collection, the reversed-flow selection returned 308 cells covering 11.97 mm² and the stream tracer produced three circular arcs on the local build. |
-| Filter constructors reject `contour_values` | 3 | 0 | Run the two Chapter 5 cutter examples. Run `parallel-knee.py` on four MPI ranks with the supplied knee scan and check for 315,106 triangles in total. The nightly failed in `vtkFlyingEdges3D` with MPI and `mpi4py` installed. |
+| Filter constructors reject `contour_values` | 4 | 0 | Run the two Chapter 5 cutter examples. Run `parallel-knee.py` on four MPI ranks with the supplied knee scan and check for 315,106 triangles in total. The nightly failed in `vtkFlyingEdges3D` with MPI and `mpi4py` installed. For the [labeled image](../src/learn/label-surfaces.md), check that `vtkDiscreteFlyingEdges3D` accepts both `contour_values` and the `scalars` input role. Its two shells should have x bounds [0.5, 3.5] and [6.5, 9.5]. The wheel-specific instructions on the lesson page rendered both shells with those bounds. |
 | Surface representations reject `color_array_name` | 3 | 0 | Render Chapter 5’s `python_source.py`, `python_filter.py` and `vis_quad.py` with their named color arrays. |
 | Plane widget ignores property assignments | 1 | 0 | The nightly opens the knee example with the native plane at the origin and plane drawing enabled. Check that it starts at the scan center (74.469, 89.2905, 100) with plane drawing disabled and that moving the widget updates the image slice. The same API appears in Chapter 13. [Repeatable widget test](../scripts/check-plane-widget.py) |
 | Public wheel lacks the optional Boost graph wrappers | 3 | 0 | Check whether the January wheel supplies `vtkInfovisBoostGraphAlgorithms`. The [Chapter 8 build instructions](../src/guide/info-vis.md#84-graph-algorithms) give the CMake option for a source build. |
