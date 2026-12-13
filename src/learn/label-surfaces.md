@@ -40,3 +40,28 @@ The discrete boundary lies halfway between adjacent samples with different label
 **Try doubling the x spacing.** Change `spacing=(1, 1, 1)` to `spacing=(2, 1, 1)`. The same labeled samples now produce surfaces spanning **1 to 7** and **13 to 19** along x. Image spacing determines the physical coordinates. [Images and NumPy in the User’s Guide](/guide/data-objects#move-an-image-from-numpy-into-vtk)
 
 The VTK Examples catalog uses discrete contouring to extract surfaces from a larger collection of generated labels. [DiscreteFlyingEdges3D](https://examples.vtk.org/site/PythonicAPI/Modelling/DiscreteFlyingEdges3D/)
+
+## Explore the segmented frog {#frog-anatomy}
+
+The same filter can extract individual organs from a labeled volume. The frog image has 500 × 470 × 136 samples. Each integer identifies a tissue. Extract the skeleton (13), heart (6), and lungs (11), then give each its own representation.
+
+![The frog skeleton frames a red heart and turquoise lungs. A second view enlarges the organs with the skeleton hidden.](/learn/figures/frog-anatomy.webp)
+
+Download the script and extract the ZIP in the same directory. Keep the MetaImage header and its compressed voxel file together. The December 6 nightly wheel lacks the contour properties used here. <a :href="withBase('/learn/examples/frog-anatomy.py')" download>Download frog-anatomy.py</a> · <a :href="withBase('/learn/data/frog-tissue.zip')" download>Download frog-tissue.zip (232 KiB)</a>
+
+```sh
+python -m zipfile -e frog-tissue.zip .
+python frog-anatomy.py
+python frog-anatomy.py --skeleton-opacity 0
+```
+
+Close the first view before running the second command. The first frames all three tissues. The second hides the skeleton and frames the two visible organs. The heart still has **30,396 triangles** and the lungs **44,932**. Opacity and visibility belong to the representations, so changing either leaves the extracted geometry intact.
+
+<details>
+<summary>Read the frog example</summary>
+
+<<< @/public/learn/examples/frog-anatomy.py{python}
+
+</details>
+
+**Try isolating the heart.** Add `tissues["lungs"].visibility = False` immediately before `view.ResetCamera()`, then run with `--skeleton-opacity 0`. The view now frames the heart alone. The tissue masks come from photographed sections prepared at Lawrence Berkeley National Laboratory. [Frog dataset and tissue definitions](https://examples.vtk.org/site/PythonicAPI/Visualization/FroggieSurface/)

@@ -25,3 +25,28 @@ python seeded-streamlines.py
 Each streamline runs forward for three units of arc length. The inner seed lies at radius 0.5, where a full circle is about 3.14 units long. The outer seed lies at radius 1.5 and travels through a smaller angle over the same distance. The tube filter gives the output lines thickness for display.
 
 **Try tracing backward.** Change `integration_direction` to `"backward"`. The paths should leave the same seeds in the opposite direction. To apply this technique to a measured velocity field, try the [Gulf of Aden surface currents](/showcases/aden).
+
+## Move the seeds through a kitchen {#kitchen-airflow}
+
+What part of a room does air from a window reach? The kitchen simulation has a door, two windows, a cooktop and a hood. Its structured grid stores velocity at 11,424 points. Release a line of seeds near one window, then raise the line while keeping the velocity field fixed.
+
+![Streamlines from a low seed line stay in the lower half of the kitchen. Some paths from the raised line curve toward the ceiling.](/learn/figures/kitchen-airflow.webp)
+
+Save the script and extract the grid beside it. Use a VTK build with the stream tracer’s named `vectors` role. The December 6, 2026 nightly wheel lacks that constructor property. <a :href="withBase('/learn/examples/kitchen-airflow.py')" download>Download kitchen-airflow.py</a> · <a :href="withBase('/learn/data/kitchen.zip')" download>Download kitchen.zip (763 KiB)</a>
+
+```sh
+python -m zipfile -e kitchen.zip .
+python kitchen-airflow.py
+python kitchen-airflow.py --height 1.6
+```
+
+Close the first window before opening the second. The red line places 20 seeds. With the line at *z* = 0.71, the highest point on any of the 20 streamlines is **1.21**. Raising the seeds to *z* = 1.60 still produces 20 lines, but now some reach **2.49**, near the ceiling. The highest point tells you something the line count alone misses.
+
+<details>
+<summary>Read the kitchen example</summary>
+
+<<< @/public/learn/examples/kitchen-airflow.py{python}
+
+</details>
+
+The tracer follows the point array named `velocity`. A second branch of the pipeline takes index extents from the same grid to draw the windows, door, cooktop and hood at their simulated locations. Rotate the room to see which paths pass above the cooktop. [VTK Examples kitchen airflow](https://examples.vtk.org/site/PythonicAPI/Visualization/Kitchen/)

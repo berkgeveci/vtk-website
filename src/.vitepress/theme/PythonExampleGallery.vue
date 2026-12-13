@@ -3,6 +3,36 @@ import { withBase } from 'vitepress'
 
 const examples = [
   {
+    slug: 'armadillo-surface', image: 'armadillo-surface.webp', title: 'Reconstruct the Stanford Armadillo',
+    alt: 'The scanned figurine as points, then as a coarse and a fine surface.',
+    caption: 'Build a surface from 172,974 points and see what grid resolution does to the fingers.'
+  },
+  {
+    slug: 'frog-anatomy', path: 'label-surfaces.html#frog-anatomy', image: 'frog-anatomy.webp',
+    title: 'Isolate organs in a segmented frog', alt: 'A frog skeleton beside a close view of its heart and lungs.',
+    caption: 'Extract three tissues from a single volume and control each one independently.'
+  },
+  {
+    slug: 'kitchen-airflow', path: 'seeded-streamlines.html#kitchen-airflow', image: 'kitchen-airflow.webp',
+    title: 'Follow airflow through a kitchen', alt: 'Two bundles of streamlines cross a kitchen from different seed heights.',
+    caption: 'Raise the seed line at a window and measure how high the airflow carries the new paths.'
+  },
+  {
+    slug: 'protein-ribbons', image: 'protein-ribbons.webp', title: 'See a protein as atoms and ribbons',
+    alt: 'An atom cloud and a folded ribbon seen from the same angle.',
+    caption: 'Use two representations of a PDB structure to trace the fold through a dense cloud of atoms.'
+  },
+  {
+    slug: 'hill-curvature', image: 'hill-curvature.webp', title: 'Find a summit and a saddle',
+    alt: 'The same hills colored first by elevation and then by Gaussian curvature.',
+    caption: 'Compare the height of a point with how the ground bends around it.'
+  },
+  {
+    slug: 'pine-root-decimation', image: 'pine-root-decimation.webp', title: 'Simplify a pine-root mesh',
+    alt: 'A pine root with close views of the branch triangles at two error limits.',
+    caption: 'Set an error limit on decimation and measure how many triangles the fine branches need.'
+  },
+  {
     slug: 'mesh-quality', image: 'mesh-quality.webp', title: 'Find a distorted mesh element',
     alt: 'An equilateral triangle beside a nearly flat triangle.',
     caption: 'Use aspect ratio to pick out the thin triangle and recover its simulation element ID.'
@@ -53,7 +83,7 @@ const examples = [
 <template>
   <ul class="example-gallery" role="list">
     <li v-for="example in examples" :key="example.slug">
-      <a :href="withBase('/learn/' + example.slug + '.html')" :aria-labelledby="'lesson-' + example.slug">
+      <a :href="withBase('/learn/' + (example.path ?? example.slug + '.html'))" :aria-labelledby="'lesson-' + example.slug">
         <img :src="withBase('/learn/figures/' + example.image)" :alt="example.alt" loading="lazy">
         <strong :id="'lesson-' + example.slug">{{ example.title }}</strong>
         <span>{{ example.caption }}</span>

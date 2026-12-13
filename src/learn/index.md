@@ -23,7 +23,7 @@ Read a knee scan, connect it to a contour filter, and draw the surface where the
 
 ## Pythonic examples
 
-Each lesson includes a downloadable script and a result you can check. The reversed-flow and terrain lessons include data to download. The other examples generate their inputs in Python.
+Each lesson includes a downloadable script and a result you can check. Explore a scanned figurine, a segmented frog, and a simulated kitchen, or start with a smaller example that generates its data in Python.
 
 <PythonExampleGallery />
 

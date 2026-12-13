@@ -1,23 +1,25 @@
 # Python compatibility for the January 2027 website release
 
-The original download checks ran on December 9, 2026 on macOS arm64 with CPython 3.13.11. Five additional Learn VTK downloads were checked on December 12. The Python quick-start sphere and the Chapter 1 sphere-and-cutter scene rendered on both builds. The cutter produced geometry in the requested plane.
+The original download checks ran on December 9, 2026 on macOS arm64 with CPython 3.13.11. Eleven additional Learn VTK downloads were checked on December 12. The Python quick-start sphere and the Chapter 1 sphere-and-cutter scene rendered on both builds. The cutter produced geometry in the requested plane.
 
 | Build tested | Downloadable scripts passing | Failing |
 | --- | ---: | ---: |
-| Public nightly wheel `9.7.20261206.dev0` | 85 | 26 |
-| Local `pythonic-integration` build `9.7.20261208`, commit `2ec0c76087`, with Boost Graph | 111 | 0 |
+| Public nightly wheel `9.7.20261206.dev0` | 87 | 30 |
+| Local `pythonic-integration` build `9.7.20261208`, commit `2ec0c76087`, with Boost Graph | 117 | 0 |
 
-Each of the 88 Python scripts in the chapter ZIPs matched its source file. Those scripts, 10 Learn VTK scripts and 13 other website downloads were run with their sample inputs. The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
+Each of the 88 Python scripts in the chapter ZIPs matched its source file. Those scripts, 16 Learn VTK scripts and 13 other website downloads were run with their sample inputs. The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
 
 ### Open issues in downloadable examples
 
 | First failure | Nightly | Local | What to verify before publication |
 | --- | ---: | ---: | --- |
-| Filter constructors reject `input_arrays` | 15 | 0 | Run the affected scripts with their named point, cell and vector inputs. In the Learn collection, the reversed-flow selection returned 308 cells covering 11.97 mm² and the stream tracer produced three circular arcs on the local build. |
-| Filter constructors reject `contour_values` | 4 | 0 | Run the two Chapter 5 cutter examples. Run `parallel-knee.py` on four MPI ranks with the supplied knee scan and check for 315,106 triangles in total. The nightly failed in `vtkFlyingEdges3D` with MPI and `mpi4py` installed. For the [labeled image](../src/learn/label-surfaces.md), check that `vtkDiscreteFlyingEdges3D` accepts both `contour_values` and the `scalars` input role. Its two shells should have x bounds [0.5, 3.5] and [6.5, 9.5]. The wheel-specific instructions on the lesson page rendered both shells with those bounds. |
-| Surface representations reject `color_array_name` | 3 | 0 | Render Chapter 5’s `python_source.py`, `python_filter.py` and `vis_quad.py` with their named color arrays. |
+| Filter constructors reject `input_arrays` | 16 | 0 | Run the affected scripts with their named point, cell and vector inputs. In the Learn collection, the reversed-flow selection returned 308 cells covering 11.97 mm² and the stream tracer produced three circular arcs on the local build. The kitchen example should produce 20 lines at each seed height, reaching z = 1.21 and 2.49 respectively. |
+| Filter constructors reject `contour_values` | 5 | 0 | Run the two Chapter 5 cutter examples. Run `parallel-knee.py` on four MPI ranks with the supplied knee scan and check for 315,106 triangles in total. The nightly failed in `vtkFlyingEdges3D` with MPI and `mpi4py` installed. For the [labeled image](../src/learn/label-surfaces.md), check that `vtkDiscreteFlyingEdges3D` accepts both `contour_values` and the `scalars` input role. Its two shells should have x bounds [0.5, 3.5] and [6.5, 9.5]. The wheel-specific instructions on the lesson page rendered both shells with those bounds. On the frog volume, verify that tissues 13, 6 and 11 produce 741,028, 30,396 and 44,932 triangles. |
+| Surface representations reject `color_array_name` | 5 | 0 | Render Chapter 5’s `python_source.py`, `python_filter.py` and `vis_quad.py` with their named color arrays. On the protein, verify direct RGB coloring for both atom positions and ribbons. On the hills, verify the selected elevation and curvature maps, including opposite signs at the marked summit and saddle. |
 | Plane widget ignores property assignments | 1 | 0 | The nightly opens the knee example with the native plane at the origin and plane drawing enabled. Check that it starts at the scan center (74.469, 89.2905, 100) with plane drawing disabled and that moving the widget updates the image slice. The same API appears in Chapter 13. [Repeatable widget test](../scripts/check-plane-widget.py) |
 | Public wheel lacks the optional Boost graph wrappers | 3 | 0 | Check whether the January wheel supplies `vtkInfovisBoostGraphAlgorithms`. The [Chapter 8 build instructions](../src/guide/info-vis.md#84-graph-algorithms) give the CMake option for a source build. |
+
+**Visual Learn examples.** The Armadillo and pine-root defaults rendered on both builds. The local build rendered all six new examples, including the atom and ribbon views, two seed heights and the isolated frog organs. At 64³, 128³ and 192³ the Armadillo reconstruction produced 21,783, 79,476 and 175,072 polygons. At absolute errors 0.0005, 0.05 and 0.5 the pine root retained 227,750, 84,931 and 42,834 triangles. All measurements used the data linked in the lessons.
 
 After enabling Boost Graph on the local build, all three Chapter 8 downloads rendered at 800 × 800. Breadth-first search returned the expected distances for all 10 vertices. Brandes centrality produced values for 50 vertices and 60 edges. The 49 highlighted edges formed a spanning tree with the independently verified maximum total weight. The inline centrality and spanning-tree snippet also ran in a fresh process after adding its OpenGL backend import.
 

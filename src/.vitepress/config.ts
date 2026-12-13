@@ -73,6 +73,10 @@ export default defineConfig({
           text: 'Pythonic examples',
           link: '/gallery/',
           items: [
+            { text: 'See a protein as atoms and ribbons', link: '/learn/protein-ribbons' },
+            { text: 'Reconstruct the Armadillo', link: '/learn/armadillo-surface' },
+            { text: 'Simplify a pine-root mesh', link: '/learn/pine-root-decimation' },
+            { text: 'Measure hill curvature', link: '/learn/hill-curvature' },
             { text: 'Find a distorted mesh element', link: '/learn/mesh-quality' },
             { text: 'Count disconnected pieces', link: '/learn/mesh-connectivity' },
             { text: 'Find open boundary edges', link: '/learn/boundary-edges' },
