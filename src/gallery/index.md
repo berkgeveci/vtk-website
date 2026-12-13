@@ -1,24 +1,29 @@
-# Gallery
+---
+layout: page
+title: Pythonic VTK example gallery
+description: Browse mesh, image and flow visualizations and open the Python lessons that produce them.
+---
 
-A showcase of visualizations created with VTK and VTK-based tools.
+<script setup>
+import PythonExampleGallery from '../.vitepress/theme/PythonExampleGallery.vue'
+</script>
 
-## Featured Visualizations
+<main class="vp-doc atlas-wrap gallery-page">
 
-*Gallery content coming soon.*
+# Pythonic VTK example gallery
 
-Planned content:
-- Medical imaging and surgical planning visualizations
-- CFD and FEA simulation post-processing
-- Geospatial and terrain rendering
-- Volume rendering of scientific data
-- Information visualization and charts
-- Web-based visualization applications
+Choose a figure to open the lesson and download the Python script that produced the result.
 
-## Submit Your Work
+<PythonExampleGallery />
 
-If you've created compelling visualizations with VTK, we'd love to feature them here. Share your work on the [VTK Discourse Forum](https://discourse.vtk.org).
+## More visualizations
 
-## See Also
+Explore scientific datasets in the [VTK showcases](/showcases/), browse the [VTK Examples catalog](https://examples.vtk.org/) or visit the [ParaView Gallery](https://www.paraview.org/gallery/).
 
-- [VTK Examples](https://examples.vtk.org) — Working code with rendered output
-- [ParaView Gallery](https://www.paraview.org/gallery/) — Visualizations made with ParaView
+If you have a visualization to share, post it on the [VTK Discourse Forum](https://discourse.vtk.org).
+
+</main>
+
+<style scoped>
+.gallery-page { padding-block: clamp(2rem, 5vw, 4rem); }
+</style>

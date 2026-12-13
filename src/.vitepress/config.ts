@@ -58,7 +58,7 @@ export default defineConfig({
           { text: 'What’s new', link: '/whats-new/' }
         ]
       },
-      { text: 'Learn', link: '/learn/', activeMatch: '^/(learn|getting-started)(/|$)' },
+      { text: 'Learn', link: '/learn/', activeMatch: '^/(learn|getting-started|gallery)(/|$)' },
       { text: 'User’s Guide', link: '/guide/', activeMatch: '^/guide(/|$)' },
       { text: 'API Reference', link: '/docs/api', activeMatch: '^/docs/api(?:\\.html)?/?$' },
       { text: 'Project', link: '/about/', activeMatch: '^/(about|community|ecosystem)(/|$)' },
@@ -71,6 +71,7 @@ export default defineConfig({
         { text: 'Render in Jupyter', link: '/learn/jupyter' },
         {
           text: 'Pythonic examples',
+          link: '/gallery/',
           items: [
             { text: 'Find a distorted mesh element', link: '/learn/mesh-quality' },
             { text: 'Count disconnected pieces', link: '/learn/mesh-connectivity' },

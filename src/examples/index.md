@@ -1,6 +1,6 @@
 # Examples
 
-Start with a worked Python pipeline. Each Learn VTK example includes a runnable script, sample data or a built-in source, and an expected result. [Write your first pipeline](/learn/first-pipeline) · [Browse the Pythonic examples](/learn/#pythonic-examples)
+Start with a worked Python pipeline. Each Learn VTK example includes a runnable script, sample data or a built-in source, and an expected result. [Write your first pipeline](/learn/first-pipeline) · [Browse the Pythonic example gallery](/gallery/)
 
 ## VTK Examples Website
 
