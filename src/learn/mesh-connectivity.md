@@ -10,7 +10,7 @@ Three triangles can belong to one mesh while forming several separate pieces. He
 
 ## Run it
 
-The Express version requires a VTK build with `vtkmodules.express`.
+Both downloads use a VTK build that accepts rows of point IDs in `vtkPolyData(polys=...)`. The Express version also uses `vtkmodules.express`. [Tested VTK build](./#pythonic-examples)
 
 The script generates the points and triangles with NumPy and prints the region sizes. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/mesh-connectivity-express.py')" download>Download mesh-connectivity-express.py</a> · <a :href="withBase('/learn/examples/mesh-connectivity.py')" download>Download mesh-connectivity.py</a>
 
@@ -36,7 +36,7 @@ python mesh-connectivity.py
 
 ## Read the result
 
-Each row in `triangles` gives the three point IDs of a cell. The offsets `[0, 3, 6, 9]` mark the start of each row and the end of the flattened array. `vtkConnectivityFilter` can walk from one cell to another through any shared point.
+Each row in `triangles` gives the three point IDs of a cell. Passing that table as `polys=triangles` lets VTK infer the offsets from the row width. For a mix of triangles and quads, pass a `vtkCellArray` with explicit offsets. `vtkConnectivityFilter` can walk from one cell to another through any shared point.
 
 With `color_regions=True`, the filter writes a `RegionId` for each cell. Counting how often each ID appears gives **two pieces with 2 and 1 triangles**. Sorting the counts makes the answer independent of which region the filter visits first.
 

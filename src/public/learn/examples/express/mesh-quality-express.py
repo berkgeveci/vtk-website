@@ -2,7 +2,7 @@
 
 import numpy as np
 from vtkmodules import express as vx
-from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData, vtkSelection
+from vtkmodules.vtkCommonDataModel import vtkPolyData, vtkSelection
 from vtkmodules.vtkFiltersVerdict import vtkMeshQuality
 
 points = np.array([
@@ -10,7 +10,7 @@ points = np.array([
     [2, 0, 0], [3, 0, 0], [2.5, 0.01, 0],
 ])
 mesh = vtkPolyData(
-    points=points, polys=vtkCellArray(offsets=[0, 3, 6], connectivity=[0, 1, 2, 3, 4, 5]),
+    points=points, polys=[[0, 1, 2], [3, 4, 5]],
     cell_data={"ElementId": np.array([101, 108])},
 )
 metric = vtkMeshQuality.QualityMeasureTypes.ASPECT_RATIO

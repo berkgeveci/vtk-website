@@ -102,7 +102,7 @@ src/public/guide/examples/chapter-10/examples/reconstruct_surface.py,pass,pass,
 src/public/guide/examples/chapter-10/examples/spring.py,pass,pass,
 src/public/learn/examples/armadillo-surface.py,fail,pass,camera.pose
 src/public/learn/examples/beam-vibration.py,fail,pass,input_arrays
-src/public/learn/examples/boundary-edges.py,fail,pass,camera.pose
+src/public/learn/examples/boundary-edges.py,fail,pass,polys
 src/public/learn/examples/car-parallel-coordinates.py,pass,pass,
 src/public/learn/examples/ct-tissue-lens.py,fail,pass,contour_values
 src/public/learn/examples/frog-anatomy.py,fail,pass,contour_values
@@ -112,11 +112,11 @@ src/public/learn/examples/image-spectrum.py,pass,pass,
 src/public/learn/examples/kitchen-airflow.py,fail,pass,input_arrays
 src/public/learn/examples/knee-isosurface.py,pass,pass,
 src/public/learn/examples/label-surfaces.py,fail,pass,contour_values
-src/public/learn/examples/lake-gps-track.py,fail,pass,node_values
+src/public/learn/examples/lake-gps-track.py,fail,pass,lines
 src/public/learn/examples/landmark-registration.py,pass,pass,
 src/public/learn/examples/lorenz-occupancy.py,fail,pass,contour_values
-src/public/learn/examples/mesh-connectivity.py,pass,pass,
-src/public/learn/examples/mesh-quality.py,pass,pass,
+src/public/learn/examples/mesh-connectivity.py,fail,pass,polys
+src/public/learn/examples/mesh-quality.py,fail,pass,polys
 src/public/learn/examples/pine-root-decimation.py,fail,pass,camera.pose
 src/public/learn/examples/point-load-tensors.py,fail,pass,camera.pose
 src/public/learn/examples/protein-ribbons.py,fail,pass,color_array_name

@@ -2,15 +2,10 @@
 
 import numpy as np
 from vtkmodules import express as vx
-from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData
+from vtkmodules.vtkCommonDataModel import vtkPolyData
 
 points = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], dtype=float)
 faces = np.array([[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]])
-
-
-def surface(triangles):
-    polys = vtkCellArray(offsets=3 * np.arange(len(triangles) + 1), connectivity=triangles.ravel())
-    return vtkPolyData(points=points, polys=polys)
 
 
 def boundary(mesh):
@@ -20,9 +15,9 @@ def boundary(mesh):
     )
 
 
-closed = surface(faces)
+closed = vtkPolyData(points=points, polys=faces)
 print(f"Closed shell: {boundary(closed).number_of_lines} boundary edges")
-opened = surface(faces[:-1])
+opened = vtkPolyData(points=points, polys=faces[:-1])
 rim = boundary(opened)
 print(f"Open shell: {rim.number_of_lines} boundary edges")
 

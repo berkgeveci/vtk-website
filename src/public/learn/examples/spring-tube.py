@@ -23,6 +23,5 @@ view = vtkScivisView(window_title="A tube around a spring", size=(800, 620),
                      background=(0.06, 0.10, 0.15), gradient_background=False,
                      orientation_axes_visibility=False)
 view.show(surface, color=(0.27, 0.84, 0.78))
-view.camera.pose = dict(position=(-4, -8, 5), focal_point=(0, 0, np.pi / 2), view_up=(0, 0, 1))
-view.ResetCamera()
+view.camera.pose = dict(position=(-4.5, -9, 5.4), focal_point=(0, 0, np.pi / 2), view_up=(0, 0, 1))
 view.Start()

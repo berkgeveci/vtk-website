@@ -41,7 +41,7 @@ python spring-tube.py --sides 24
 
 ## Check the triangle count
 
-The Express script uses `vx.show(surface, interactive=False)` to draw the spring and get its view. In `view.camera.pose`, `position` is the eye, `focal_point` is the point it looks at, and `view_up` sets the up direction. The spring looks clearest from the side, looking toward the middle of the coil with *z* up.
+The Express script opens the view with one `vx.show()` call. Its `color` sets the tube’s appearance. The `camera` and `orientation_axes_visibility` keywords configure the view. Both scripts keep the same camera pose as you change the tube sides. The eye (`position`) looks toward the middle of the coil (`focal_point`), with *z* up (`view_up`).
 
 There are 120 segments between the 121 centerline points. With three sides, each segment has three quadrilateral faces. Splitting each face into two triangles gives 720 triangles along the wire. Its two triangular end caps bring the total to **722**. With 24 sides, the walls need 5,760 triangles and each cap needs 22, for **5,804** in all.
 

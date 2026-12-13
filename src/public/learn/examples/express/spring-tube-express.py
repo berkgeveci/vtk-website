@@ -18,11 +18,11 @@ surface = centerline.tube(
 ).triangle()
 print(f"{len(xyz)} centerline points · {args.sides} sides · {surface.number_of_polys:,} triangles")
 
-view = vx.show(
+vx.show(
     surface, color=(0.27, 0.84, 0.78), window_title="A tube around a spring",
-    size=(800, 620), background=(0.06, 0.10, 0.15), gradient_background=False, interactive=False,
+    size=(800, 620), background=(0.06, 0.10, 0.15), gradient_background=False,
+    orientation_axes_visibility=False,
+    camera=dict(pose=dict(
+        position=(-4.5, -9, 5.4), focal_point=(0, 0, np.pi / 2), view_up=(0, 0, 1),
+    )),
 )
-view.orientation_axes_visibility = False
-view.camera.pose = dict(position=(-4, -8, 5), focal_point=(0, 0, np.pi / 2), view_up=(0, 0, 1))
-view.ResetCamera()
-view.Start()

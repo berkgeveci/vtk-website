@@ -10,7 +10,7 @@ A simulation reports results by element ID. If you extract a bad element into a 
 
 ## Run it
 
-The Express version requires a VTK build with `vtkmodules.express`.
+Both downloads use a VTK build that accepts rows of point IDs in `vtkPolyData(polys=...)`. The Express version also uses `vtkmodules.express`. [Tested VTK build](./#pythonic-examples)
 
 With VTK and NumPy installed, download the script and run it in a terminal. It creates the mesh and prints the selection. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/mesh-quality-express.py')" download>Download mesh-quality-express.py</a> · <a :href="withBase('/learn/examples/mesh-quality.py')" download>Download mesh-quality.py</a>
 

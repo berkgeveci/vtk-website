@@ -4,7 +4,7 @@ import csv
 
 import numpy as np
 from vtkmodules import express as vx
-from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData
+from vtkmodules.vtkCommonDataModel import vtkPolyData
 from vtkmodules.vtkRenderingCore import vtkColorTransferFunction
 
 with open("LakeGininderra.csv", newline="") as source:
@@ -13,8 +13,7 @@ xy = np.array([(float(r["Easting(m)"]), float(r["Northing(m)"])) for r in fixes]
 xy -= xy[0].copy()
 minutes = np.array([float(r["Time(s)"]) / 60 for r in fixes])
 points = np.column_stack((xy, np.zeros(len(xy))))
-line = vtkCellArray(offsets=[0, len(points)], connectivity=np.arange(len(points)))
-track = vtkPolyData(points=points, lines=line, point_data={"Minutes": minutes})
+track = vtkPolyData(points=points, lines=[np.arange(len(points))], point_data={"Minutes": minutes})
 
 distance = np.linalg.norm(np.diff(xy, axis=0), axis=1).sum()
 print(f"{len(points)} fixes in {minutes[-1]:.2f} minutes; track length {distance / 1000:.2f} km")

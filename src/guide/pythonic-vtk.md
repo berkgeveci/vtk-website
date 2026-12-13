@@ -200,6 +200,21 @@ print(section.bounds[4:])  # (0.75, 0.75)
 
 Each form cuts 24 line segments at `z = 0.75`. The role is filter-specific. On builds with named array roles, `vtkContourFilter().input_arrays.describe()` lists the choices and what each means. To change one role later, assign its entry in the mapping, for example `contour.input_arrays["scalars"] = ("height", "points")`. If the installed wrapper rejects the `input_arrays` keyword, the classic tab shows the per-filter selection for the same calculation. [Measure an area using a cell field](/learn/reverse-flow-cells) · [Trace a named vector field](/learn/seeded-streamlines)
 
+## Construct a triangle mesh
+
+For triangles, each row of `polys` contains the three point IDs of one face. Reusing a point ID joins faces at that vertex. The same convention works for `verts`, `lines`, and triangle `strips`.
+
+```python
+from vtkmodules.vtkCommonDataModel import vtkPolyData
+
+mesh = vtkPolyData(
+    points=[[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]],
+    polys=[[0, 1, 2], [1, 3, 2]],
+)
+```
+
+VTK infers the cell offsets from the row width. For cells with different numbers of points, pass a `vtkCellArray` with explicit offsets and connectivity. Both forms support constructor keywords and later assignment, and `mesh.polys` returns the underlying `vtkCellArray`. [Count disconnected pieces of a mesh](/learn/mesh-connectivity)
+
 ## Translate a rendering example
 
 Classic C++ often connects a source to a mapper, assigns the mapper to an actor, and adds the actor to a renderer. You can port those objects individually with assignments such as `actor.mapper = mapper` and `actor.property.opacity = 0.6`. For a scientific scene, `vtkScivisView.show()` takes a connected algorithm or pipeline and returns its **representation**. Put appearance settings on that representation and camera settings on the view’s camera.
@@ -223,6 +238,23 @@ To change the tube’s thickness, assign `tube.radius`. To make the same mesh mo
 | `renderer->GetActiveCamera()->ParallelProjectionOn()` | `view.camera.parallel_projection = True` |
 | `renderer->ResetCamera()` | `view.ResetCamera()` |
 | `renderWindow->Render()` | `view.Render()` |
+
+### Inspect and restore a camera pose
+
+The camera’s `pose` groups its `position`, `focal_point` and `view_up`. Reading it gives three vectors in that order. You can save the result, interact with the scene, then restore the same camera in one change.
+
+```python
+from vtkmodules.util.properties import apply, describe
+
+camera = view.camera
+saved = camera.pose
+print(describe(camera, instance=False)["pose"]["writes"])
+# ['Position', 'FocalPoint', 'ViewUp']
+camera.pose = dict(position=(4, 3, 2), focal_point=(0, 0, 0), view_up=(0, 0, 1))
+apply(camera, {"pose": saved})
+```
+
+A full `state(camera)` snapshot records the three component properties individually. To set a pose when opening an Express view, pass `camera=dict(pose=...)` to `vx.show()`. [Frame a spring with VTK Express](/learn/spring-tube)
 
 ### Use named colors in a scene and a transfer function
 
