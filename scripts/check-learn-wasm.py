@@ -11,6 +11,17 @@ parser.add_argument("--chromium", help="optional path to a Chromium executable")
 args = parser.parse_args()
 
 
+def control_layout(viewer):
+    """Measure relative to the canvas so scrolling does not affect the comparison."""
+    return viewer.evaluate("""figure => {
+        const frame = figure.querySelector('canvas').getBoundingClientRect()
+        return Array.from(figure.querySelectorAll('input, select, button, output'), element => {
+            const r = element.getBoundingClientRect()
+            return [r.left - frame.left, r.top - frame.bottom, r.width, r.height].map(Math.round)
+        })
+    }""")
+
+
 def check_view(page, slug, initial, changed, start_label, controls, reopen=None):
     page.goto(urljoin(args.site.rstrip("/") + "/", f"learn/{slug}.html"))
     viewer = page.locator(".learn-wasm")
@@ -22,6 +33,7 @@ def check_view(page, slug, initial, changed, start_label, controls, reopen=None)
     expect(output).to_contain_text(initial, timeout=90000)
     canvas = viewer.locator("canvas")
     before = canvas.screenshot()
+    layout = control_layout(viewer)
     role, label, value = controls
     control = viewer.get_by_role(role, name=label)
     if role == "combobox":
@@ -30,7 +42,10 @@ def check_view(page, slug, initial, changed, start_label, controls, reopen=None)
         control.fill(value)
     expect(output).to_contain_text(changed)
     assert before != canvas.screenshot(), f"{slug} did not redraw"
+    assert control_layout(viewer) == layout, f"{slug} controls moved when the value changed"
     if slug == "beam-vibration":
+        viewer.get_by_role("slider").fill("-1.5")
+        assert control_layout(viewer) == layout
         viewer.get_by_role("slider").fill("0")
         expect(output).to_contain_text("0.00 to 0.00")
     elif slug == "lorenz-occupancy":
@@ -38,6 +53,10 @@ def check_view(page, slug, initial, changed, start_label, controls, reopen=None)
         viewer.get_by_role("checkbox").check()
         assert before != canvas.screenshot(), "Trajectory overlay did not redraw"
     elif slug == "car-parallel-coordinates":
+        economy = viewer.get_by_role("slider", name="Minimum economy")
+        economy.fill("9")
+        assert control_layout(viewer) == layout
+        economy.fill("30")
         viewer.locator("summary").click()
         expect(viewer.get_by_role("listitem")).to_have_count(64)
         viewer.get_by_role("slider", name="Maximum weight").fill("1500")
@@ -49,6 +68,7 @@ def check_view(page, slug, initial, changed, start_label, controls, reopen=None)
         expect(output).to_contain_text("±128 cycles · RMS error 28.284")
         viewer.get_by_role("combobox", name="Remove frequency pair").select_option("128")
         expect(output).to_contain_text(reopen)
+    assert control_layout(viewer) == layout, f"{slug} controls moved after further interaction"
     if start_label == "Explore in 3D":
         viewer.get_by_role("button", name="Reset camera").click()
     viewer.get_by_role("button", name="Show figure").click()

@@ -62,26 +62,36 @@ onBeforeUnmount(close)
       <canvas v-if="state !== 'still'" ref="canvas" :class="{ visible: state === 'ready' }"
         :aria-label="canvasNames[kind]" @contextmenu.prevent />
     </div>
-    <div class="controls">
-      <button v-if="state === 'still'" @click="open">Explore in 3D</button>
-      <template v-if="state === 'ready'">
-        <template v-if="kind === 'beam'">
-          <label>Vibration mode <select v-model="mode" @change="update">
+    <div v-if="state === 'ready'" class="settings">
+      <template v-if="kind === 'beam'">
+        <label>Vibration mode
+          <select v-model="mode" @change="update">
             <option value="mode1">Mode 1 · bend</option><option value="mode3">Mode 3 · twist</option>
-          </select></label>
-          <label>Displacement scale {{ scale }} <input v-model.number="scale" type="range" min="-2" max="2" step="0.1" @input="update"></label>
-        </template>
-        <label v-else-if="kind === 'stress'">Slice {{ slice }} <input v-model.number="slice" type="range" min="0" max="7" step="1" @input="update"></label>
-        <label v-else-if="kind === 'tissue'">Lens position {{ position }}% <input v-model.number="position" type="range" min="0" max="100" step="1" @change="update"></label>
-        <template v-else>
-          <label>Minimum visits {{ visits }} <input v-model.number="visits" type="range" min="1" max="20" @input="update"></label>
-          <label><input v-model="showPath" type="checkbox" @change="update"> Overlay trajectory</label>
-        </template>
-        <button @click="scene.resetCamera()">Reset camera</button>
+          </select>
+        </label>
+        <label class="range-field">Displacement scale <span aria-hidden="true">{{ scale }}</span>
+          <input v-model.number="scale" type="range" min="-2" max="2" step="0.1" @input="update">
+        </label>
       </template>
+      <label v-else-if="kind === 'stress'" class="range-field">Slice <span aria-hidden="true">{{ slice }}</span>
+        <input v-model.number="slice" type="range" min="0" max="7" step="1" @input="update">
+      </label>
+      <label v-else-if="kind === 'tissue'" class="range-field">Lens position <span aria-hidden="true">{{ position }}%</span>
+        <input v-model.number="position" type="range" min="0" max="100" step="1" :aria-valuetext="position + '%'" @change="update">
+      </label>
+      <template v-else>
+        <label class="range-field">Minimum visits <span aria-hidden="true">{{ visits }}</span>
+          <input v-model.number="visits" type="range" min="1" max="20" @input="update">
+        </label>
+        <label class="toggle"><input v-model="showPath" type="checkbox" @change="update"> Overlay trajectory</label>
+      </template>
+    </div>
+    <div class="actions">
+      <button v-if="state === 'still'" @click="open">Explore in 3D</button>
+      <button v-if="state === 'ready'" @click="scene.resetCamera()">Reset camera</button>
       <button v-if="state !== 'still'" @click="close">{{ state === 'loading' ? 'Cancel' : 'Show figure' }}</button>
     </div>
-    <output v-if="result">{{ result }}</output>
+    <output v-if="result" class="metrics">{{ result }}</output>
     <span role="status">{{ message }}</span>
   </figure>
 </template>
