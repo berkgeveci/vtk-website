@@ -23,7 +23,9 @@ Read a knee scan, connect it to a contour filter, and draw the surface where the
 
 ## Pythonic examples
 
-Start with a spring made from a single line, then work with points, surfaces, and the data attached to them. Later lessons combine filters to trace flow, reconstruct a scan, and visualize stress. Each lesson includes a downloadable Python script and a result you can check. Seven also run in your browser.
+Start with a spring made from a single line, then work with points, surfaces, and the data attached to them. Later lessons combine filters to trace flow, reconstruct a scan, and visualize stress.
+
+Each lesson has two Python downloads that use the same data and command-line options. **VTK Express** runs filters directly on datasets and requires a build with `vtkmodules.express`. **VTK pipeline** shows how to configure the underlying VTK classes. Seven lessons also run in your browser.
 
 <PythonExampleGallery />
 

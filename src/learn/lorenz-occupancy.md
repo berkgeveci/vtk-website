@@ -13,14 +13,31 @@ A line through the Lorenz attractor shows the order in which a trajectory crosse
 
 ## Run it in Python
 
-Save the script and data in the same directory. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/lorenz-occupancy.py')" download>Download lorenz-occupancy.py</a> · <a :href="withBase('/learn/data/lorenz-samples.vtp')" download>Download lorenz-samples.vtp (1.0 MiB)</a>
+The Express version requires a VTK build with `vtkmodules.express`.
 
-```sh
+Save the script and data in the same directory. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/lorenz-occupancy-express.py')" download>Download lorenz-occupancy-express.py</a> · <a :href="withBase('/learn/examples/lorenz-occupancy.py')" download>Download lorenz-occupancy.py</a> · <a :href="withBase('/learn/data/lorenz-samples.vtp')" download>Download lorenz-samples.vtp (1.0 MiB)</a>
+
+::: code-group
+
+```sh [VTK Express]
+python lorenz-occupancy-express.py
+python lorenz-occupancy-express.py --visits 7 --path
+```
+
+```sh [VTK pipeline]
 python lorenz-occupancy.py
 python lorenz-occupancy.py --visits 7 --path
 ```
 
-<<< @/public/learn/examples/lorenz-occupancy.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/lorenz-occupancy-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/lorenz-occupancy.py{python} [VTK pipeline]
+
+:::
 
 ## Turn counts into a surface
 

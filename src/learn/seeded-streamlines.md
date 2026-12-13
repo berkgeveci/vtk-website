@@ -38,20 +38,36 @@ What part of a room does air from a window reach? The kitchen simulation has a d
 
 ![Streamlines from a low seed line stay in the lower half of the kitchen. Some paths from the raised line curve toward the ceiling.](/learn/figures/kitchen-airflow.webp)
 
-Save the script and extract the grid beside it. Use a VTK build with the stream tracer’s named `vectors` role. The December 6, 2026 nightly wheel lacks that constructor property. <a :href="withBase('/learn/examples/kitchen-airflow.py')" download>Download kitchen-airflow.py</a> · <a :href="withBase('/learn/data/kitchen.zip')" download>Download kitchen.zip (763 KiB)</a>
+Save the script and extract the grid beside it. Use a VTK build with the stream tracer’s named `vectors` role. The December 6, 2026 nightly wheel lacks that constructor property. <a :href="withBase('/learn/examples/express/kitchen-airflow-express.py')" download>Download kitchen-airflow-express.py</a> · <a :href="withBase('/learn/examples/kitchen-airflow.py')" download>Download kitchen-airflow.py</a> · <a :href="withBase('/learn/data/kitchen.zip')" download>Download kitchen.zip (763 KiB)</a>
 
-```sh
+::: code-group
+
+```sh [VTK Express]
+python -m zipfile -e kitchen.zip .
+python kitchen-airflow-express.py
+python kitchen-airflow-express.py --height 1.6
+```
+
+```sh [VTK pipeline]
 python -m zipfile -e kitchen.zip .
 python kitchen-airflow.py
 python kitchen-airflow.py --height 1.6
 ```
+
+:::
 
 Close the first window before opening the second. The red line places 20 seeds. With the line at *z* = 0.71, the highest point on any of the 20 streamlines is **1.21**. Raising the seeds to *z* = 1.60 still produces 20 lines, but now some reach **2.49**, near the ceiling. The highest point tells you something the line count alone misses.
 
 <details>
 <summary>Read the kitchen example</summary>
 
-<<< @/public/learn/examples/kitchen-airflow.py{python}
+::: code-group
+
+<<< @/public/learn/examples/express/kitchen-airflow-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/kitchen-airflow.py{python} [VTK pipeline]
+
+:::
 
 </details>
 

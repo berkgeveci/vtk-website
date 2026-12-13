@@ -13,16 +13,35 @@ A polyline tells you where a wire runs. To give the wire thickness, pass the lin
 
 ## Run it in Python
 
-The script generates the spring from 121 points. With VTK and NumPy installed, download the script and run it from a terminal. Close the first view before running the second command. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/spring-tube.py')" download>Download spring-tube.py</a>
+The Express version requires a VTK build with `vtkmodules.express`.
 
-```sh
+The script generates the spring from 121 points. With VTK and NumPy installed, download the script and run it from a terminal. Close the first view before running the second command. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/spring-tube-express.py')" download>Download spring-tube-express.py</a> · <a :href="withBase('/learn/examples/spring-tube.py')" download>Download spring-tube.py</a>
+
+::: code-group
+
+```sh [VTK Express]
+python spring-tube-express.py
+python spring-tube-express.py --sides 24
+```
+
+```sh [VTK pipeline]
 python spring-tube.py
 python spring-tube.py --sides 24
 ```
 
-<<< @/public/learn/examples/spring-tube.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/spring-tube-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/spring-tube.py{python} [VTK pipeline]
+
+:::
 
 ## Check the triangle count
+
+The Express script uses `vx.show(surface, interactive=False)` to draw the spring and get its view. It positions the camera so the turns are visible before starting interaction.
 
 There are 120 segments between the 121 centerline points. With three sides, each segment has three quadrilateral faces. Splitting each face into two triangles gives 720 triangles along the wire. Its two triangular end caps bring the total to **722**. With 24 sides, the walls need 5,760 triangles and each cap needs 22, for **5,804** in all.
 

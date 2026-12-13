@@ -13,14 +13,31 @@ A single stress value tells you how much a material is loaded at a point. A stre
 
 ## Run it in Python
 
-The script generates an 8 × 8 × 8 field in memory. Close the first view before running the second command. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/point-load-tensors.py')" download>Download point-load-tensors.py</a>
+The Express version requires a VTK build with `vtkmodules.express`.
 
-```sh
+The script generates an 8 × 8 × 8 field in memory. Close the first view before running the second command. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/point-load-tensors-express.py')" download>Download point-load-tensors-express.py</a> · <a :href="withBase('/learn/examples/point-load-tensors.py')" download>Download point-load-tensors.py</a>
+
+::: code-group
+
+```sh [VTK Express]
+python point-load-tensors-express.py
+python point-load-tensors-express.py --slice 0
+```
+
+```sh [VTK pipeline]
 python point-load-tensors.py
 python point-load-tensors.py --slice 0
 ```
 
-<<< @/public/learn/examples/point-load-tensors.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/point-load-tensors-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/point-load-tensors.py{python} [VTK pipeline]
+
+:::
 
 ## Read the ellipsoids
 

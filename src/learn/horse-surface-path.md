@@ -10,13 +10,29 @@ How far apart are a horse’s front and rear hooves? A straight line measures th
 
 ## Run it
 
-Save the script beside the original triangulated mesh. The default vertex IDs select the two marked hooves in this file. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/horse-surface-path.py')" download>Download horse-surface-path.py</a> · [Download horse.vtp (719 KiB)](https://gitlab.kitware.com/vtk/vtk-examples/-/raw/0d392f8f7ae714190bba2b787b1a63319892695e/src/Testing/Data/horse.vtp?inline=false)
+The Express version requires a VTK build with `vtkmodules.express`.
 
-```sh
+Save the script beside the original triangulated mesh. The default vertex IDs select the two marked hooves in this file. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/horse-surface-path-express.py')" download>Download horse-surface-path-express.py</a> · <a :href="withBase('/learn/examples/horse-surface-path.py')" download>Download horse-surface-path.py</a> · [Download horse.vtp (719 KiB)](https://gitlab.kitware.com/vtk/vtk-examples/-/raw/0d392f8f7ae714190bba2b787b1a63319892695e/src/Testing/Data/horse.vtp?inline=false)
+
+::: code-group
+
+```sh [VTK Express]
+python horse-surface-path-express.py --vertices 347 604
+```
+
+```sh [VTK pipeline]
 python horse-surface-path.py --vertices 347 604
 ```
 
-<<< @/public/learn/examples/horse-surface-path.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/horse-surface-path-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/horse-surface-path.py{python} [VTK pipeline]
+
+:::
 
 ## Compare the distances
 

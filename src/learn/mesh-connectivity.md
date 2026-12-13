@@ -10,13 +10,29 @@ Three triangles can belong to one mesh while forming several separate pieces. He
 
 ## Run it
 
-The script generates the points and triangles with NumPy and prints the region sizes. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/mesh-connectivity.py')" download>Download mesh-connectivity.py</a>
+The Express version requires a VTK build with `vtkmodules.express`.
 
-```sh
+The script generates the points and triangles with NumPy and prints the region sizes. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/mesh-connectivity-express.py')" download>Download mesh-connectivity-express.py</a> · <a :href="withBase('/learn/examples/mesh-connectivity.py')" download>Download mesh-connectivity.py</a>
+
+::: code-group
+
+```sh [VTK Express]
+python mesh-connectivity-express.py
+```
+
+```sh [VTK pipeline]
 python mesh-connectivity.py
 ```
 
-<<< @/public/learn/examples/mesh-connectivity.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/mesh-connectivity-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/mesh-connectivity.py{python} [VTK pipeline]
+
+:::
 
 ## Read the result
 

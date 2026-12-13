@@ -10,14 +10,31 @@ Two points at the same elevation can have very different surroundings. Water run
 
 ## Run it
 
-The script generates the hills from a fixed random seed. Run each command and close the view before continuing. The script uses NumPy and a VTK build with named color arrays on surface representations and a lookup-table manager. The December 6, 2026 nightly stops at the named color-array property. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/hill-curvature.py')" download>Download hill-curvature.py</a>
+The Express version requires a VTK build with `vtkmodules.express`.
 
-```sh
+The script generates the hills from a fixed random seed. Run each command and close the view before continuing. The script uses NumPy and a VTK build with named color arrays on surface representations and a lookup-table manager. The December 6, 2026 nightly stops at the named color-array property. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/hill-curvature-express.py')" download>Download hill-curvature-express.py</a> · <a :href="withBase('/learn/examples/hill-curvature.py')" download>Download hill-curvature.py</a>
+
+::: code-group
+
+```sh [VTK Express]
+python hill-curvature-express.py --elevation
+python hill-curvature-express.py
+```
+
+```sh [VTK pipeline]
 python hill-curvature.py --elevation
 python hill-curvature.py
 ```
 
-<<< @/public/learn/examples/hill-curvature.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/hill-curvature-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/hill-curvature.py{python} [VTK pipeline]
+
+:::
 
 ## Read the two fields
 

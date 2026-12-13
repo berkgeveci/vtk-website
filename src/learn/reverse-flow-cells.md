@@ -10,13 +10,29 @@ In a flow simulation past a blunt fin, some fluid near the wall moves upstream. 
 
 ## Run it
 
-Use a VTK build that accepts the `input_arrays` keyword on `vtkThreshold`. Put the two downloads in the same working directory. The script prints the result and runs without a display. <a :href="withBase('/learn/examples/reverse-flow-cells.py')" download>Download reverse-flow-cells.py</a> · <a :href="withBase('/ecosystem/blunt-fin-section.vtu')" download>Download blunt-fin-section.vtu</a>
+The Express version requires a VTK build with `vtkmodules.express`.
 
-```sh
+Use a VTK build that accepts the `input_arrays` keyword on `vtkThreshold`. Put the two downloads in the same working directory. The script prints the result and runs without a display. <a :href="withBase('/learn/examples/express/reverse-flow-cells-express.py')" download>Download reverse-flow-cells-express.py</a> · <a :href="withBase('/learn/examples/reverse-flow-cells.py')" download>Download reverse-flow-cells.py</a> · <a :href="withBase('/ecosystem/blunt-fin-section.vtu')" download>Download blunt-fin-section.vtu</a>
+
+::: code-group
+
+```sh [VTK Express]
+python reverse-flow-cells-express.py
+```
+
+```sh [VTK pipeline]
 python reverse-flow-cells.py
 ```
 
-<<< @/public/learn/examples/reverse-flow-cells.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/reverse-flow-cells-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/reverse-flow-cells.py{python} [VTK pipeline]
+
+:::
 
 ## Read the result
 

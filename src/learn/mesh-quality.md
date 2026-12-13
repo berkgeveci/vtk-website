@@ -10,19 +10,35 @@ A simulation reports results by element ID. If you extract a bad element into a 
 
 ## Run it
 
-With VTK and NumPy installed, download the script and run it in a terminal. It creates the mesh and prints the selection. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/mesh-quality.py')" download>Download mesh-quality.py</a>
+The Express version requires a VTK build with `vtkmodules.express`.
 
-```sh
+With VTK and NumPy installed, download the script and run it in a terminal. It creates the mesh and prints the selection. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/mesh-quality-express.py')" download>Download mesh-quality-express.py</a> · <a :href="withBase('/learn/examples/mesh-quality.py')" download>Download mesh-quality.py</a>
+
+::: code-group
+
+```sh [VTK Express]
+python mesh-quality-express.py
+```
+
+```sh [VTK pipeline]
 python mesh-quality.py
 ```
 
-<<< @/public/learn/examples/mesh-quality.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/mesh-quality-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/mesh-quality.py{python} [VTK pipeline]
+
+:::
 
 ## Read the result
 
 `vtkMeshQuality` writes one aspect ratio per triangle to the cell array `Quality`. An equilateral triangle scores 1. As the third vertex approaches the base, the ratio grows. The thin triangle scores **57.74** and is the only one above the chosen limit of 10.
 
-`np.flatnonzero` returns the cell indices that satisfy the test. The selection goes to port 1 of `vtkExtractSelection`, and the mesh goes to port 0 when you call `extract(rated)`. The output identifies the same triangle three ways. [Pythonic VTK and multiple input ports](/guide/pythonic-vtk#connect-algorithms-or-pass-data)
+`np.flatnonzero` returns the cell indices that satisfy the test. The mesh goes to port 0 of `vtkExtractSelection` and the selection goes to port 1. Express connects those same inputs with `rated.extract_selection(selection)`. The output identifies the same triangle three ways. [Pythonic VTK and multiple input ports](/guide/pythonic-vtk#connect-algorithms-or-pass-data)
 
 | Output cell index | Input cell index (`vtkOriginalCellIds`) | Simulation ID (`ElementId`) |
 | ---: | ---: | ---: |

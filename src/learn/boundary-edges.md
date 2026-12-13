@@ -10,13 +10,29 @@ Removing one face from a closed triangular shell leaves a hole. You can find its
 
 ## Run it
 
-Run the script in a VTK Python environment with NumPy and scientific views. It prints the two counts and opens a window where you can rotate the shell. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/boundary-edges.py')" download>Download boundary-edges.py</a>
+The Express version requires a VTK build with `vtkmodules.express`.
 
-```sh
+Run the script in a VTK Python environment with NumPy and scientific views. It prints the two counts and opens a window where you can rotate the shell. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/boundary-edges-express.py')" download>Download boundary-edges-express.py</a> · <a :href="withBase('/learn/examples/boundary-edges.py')" download>Download boundary-edges.py</a>
+
+::: code-group
+
+```sh [VTK Express]
+python boundary-edges-express.py
+```
+
+```sh [VTK pipeline]
 python boundary-edges.py
 ```
 
-<<< @/public/learn/examples/boundary-edges.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/boundary-edges-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/boundary-edges.py{python} [VTK pipeline]
+
+:::
 
 ## Read the result
 

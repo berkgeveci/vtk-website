@@ -11,7 +11,9 @@ Each of the 88 Python scripts in the chapter ZIPs matched its source file. Those
 
 ### VTK Express downloads
 
-Both versions of the [torus](../src/learn/torus-section.md) and [seeded streamlines](../src/learn/seeded-streamlines.md) rendered offscreen on December 13. The Express downloads using `vx.view()` passed on `pythonic-integration` commit `9084fc2310`. The saved torus curves matched the reference’s 384 segments and the three streamlines matched its coordinates. Both Express downloads failed at `from vtkmodules import express` on the December 6 public wheel. Recheck both with a release-candidate wheel before publication.
+All 24 Learn gallery lessons have an Express download alongside the original Python script. On December 13 the Express versions passed all 38 comparisons on `pythonic-integration` commit `ca82d709a5` (24 defaults and 14 alternate settings). Each run checked printed results and applicable numerical or file outputs against the corresponding PyVista script. Graphical lessons also rendered offscreen. The checks include the 384 exported torus segments, the ordered streamline coordinates, the terrain CSV, and row IDs for an empty car selection.
+
+All 24 Express scripts failed at the Express import on the December 6 public wheel. Recheck the downloads against a release-candidate wheel that provides `vtkmodules.express`.
 
 ### Open issues in downloadable examples
 
