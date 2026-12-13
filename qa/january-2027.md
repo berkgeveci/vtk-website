@@ -9,6 +9,10 @@ The original download checks ran on December 9, 2026 on macOS arm64 with CPython
 
 Each of the 88 Python scripts in the chapter ZIPs matched its source file. Those scripts, 25 Learn VTK scripts and 13 other website downloads were run with their sample inputs. The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
 
+### VTK Express downloads
+
+Two additional downloads were checked on December 13 against the merged Express Python package on `pythonic-integration` (`0cd0165309`). Both versions of the [torus](../src/learn/torus-section.md) and [seeded streamlines](../src/learn/seeded-streamlines.md) rendered offscreen. The torus files matched the reference’s 384 segments and the three streamlines matched its coordinates. Both Express downloads failed at `from vtkmodules import express` on the December 6 public wheel. Recheck both with a release-candidate wheel before publication.
+
 ### Open issues in downloadable examples
 
 | First failure | Nightly | Local | What to verify before publication |

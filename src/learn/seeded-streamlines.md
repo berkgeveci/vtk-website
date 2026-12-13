@@ -10,17 +10,23 @@ In a steadily rotating field, the velocity at `(x, y, 0)` is `(-y, x, 0)`. The v
 
 ## Run it
 
-The script builds the field with NumPy. It requires a VTK build that accepts `input_arrays` on `vtkStreamTracer`. <a :href="withBase('/learn/examples/seeded-streamlines.py')" download>Download seeded-streamlines.py</a>
+Both scripts build the field with NumPy and require a VTK build that accepts `input_arrays` on `vtkStreamTracer`. The Express version also requires `vtkmodules.express`.
 
-```sh
-python seeded-streamlines.py
-```
+<a :href="withBase('/learn/examples/express/seeded-streamlines-express.py')" download>Download seeded-streamlines-express.py</a> · <a :href="withBase('/learn/examples/seeded-streamlines.py')" download>Download seeded-streamlines.py</a>
 
-<<< @/public/learn/examples/seeded-streamlines.py{python}
+::: code-group
+
+<<< @/public/learn/examples/express/seeded-streamlines-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/seeded-streamlines.py{python} [VTK pipeline]
+
+:::
+
+Run `python seeded-streamlines-express.py` or `python seeded-streamlines.py`. Each prints `3 streamlines` and opens the view.
 
 ## Read the result
 
-`vtkImageData` supplies the grid positions. The NumPy array has one row per point and three columns for the velocity components. The tracer’s `vectors` role selects that named point field. Its other input, `source_connection`, supplies the three seed positions along the positive *x* axis.
+`vtkImageData` supplies the grid positions. The NumPy array has one row per point and three columns for the velocity components. The tracer’s `vectors` role selects that named point field. In Express, `vx.line()` produces the seed points and `field.streamlines(source_data=seeds, ...)` traces the paths immediately. The pipeline version connects the line source to the tracer using `source_connection`. Moving the line’s endpoints makes the next render recalculate the paths and their tubes.
 
 Each streamline runs forward for three units of arc length. The inner seed lies at radius 0.5, where a full circle is about 3.14 units long. The outer seed lies at radius 1.5 and travels through a smaller angle over the same distance. The tube filter gives the output lines thickness for display.
 
