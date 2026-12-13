@@ -23,7 +23,7 @@ Read a knee scan, connect it to a contour filter, and draw the surface where the
 
 ## Pythonic examples
 
-Each lesson includes a downloadable script and a result you can check. Explore a scanned figurine, a segmented frog, or a recorded GPS track. You can also bend a beam and slice a stress field directly in your browser.
+Each lesson includes a downloadable script and a result you can check. Six examples also run in your browser. Try moving a lens through a CT scan, brushing rows of a car table, or removing stripes from a photograph.
 
 <PythonExampleGallery />
 

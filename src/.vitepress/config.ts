@@ -73,6 +73,10 @@ export default defineConfig({
           text: 'Pythonic examples',
           link: '/gallery/',
           items: [
+            { text: 'CT tissue lens', link: '/learn/ct-tissue-lens' },
+            { text: 'Brush car records', link: '/learn/car-parallel-coordinates' },
+            { text: 'Filter periodic stripes', link: '/learn/image-spectrum' },
+            { text: 'Lorenz occupancy', link: '/learn/lorenz-occupancy' },
             { text: 'Bend and twist a beam', link: '/learn/beam-vibration' },
             { text: 'Measure along a horse mesh', link: '/learn/horse-surface-path' },
             { text: 'See stress beneath a point load', link: '/learn/point-load-tensors' },

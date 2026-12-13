@@ -3,6 +3,26 @@ import { withBase } from 'vitepress'
 
 const examples = [
   {
+    slug: "ct-tissue-lens", image: "ct-tissue-lens.webp", title: "Move a tissue lens through a head CT",
+    alt: "Two views of the same head scan with a spherical opening at different positions.",
+    caption: "Move a spherical probe through a scan and see the tissue on the wall of the opening."
+  },
+  {
+    slug: "car-parallel-coordinates", image: "car-parallel-coordinates.webp", title: "Brush car records in parallel coordinates",
+    alt: "Orange lines highlight the cars that meet both limits on four parallel axes.",
+    caption: "Brush two columns and follow the matching cars across acceleration and cylinder count."
+  },
+  {
+    slug: "image-spectrum", image: "image-spectrum.webp", title: "Remove periodic stripes with a Fourier transform",
+    alt: "The same patch of brickwork before and after removing a pair of Fourier coefficients.",
+    caption: "Find the frequency of vertical stripes and remove them from a photograph."
+  },
+  {
+    slug: "lorenz-occupancy", image: "lorenz-occupancy.webp", title: "Where does the Lorenz trajectory spend its time?",
+    alt: "Two amber surfaces enclose regions of the Lorenz attractor visited with different frequencies.",
+    caption: "Bin 47,200 equal-time samples and trace the regions a chaotic trajectory revisits."
+  },
+  {
     slug: 'beam-vibration', image: 'beam-vibration.webp', title: 'Bend and twist a cantilever beam',
     alt: 'Two vibration modes deform a beam relative to its original wireframe.',
     caption: 'Switch displacement fields and change their scale in the interactive 3D view.'

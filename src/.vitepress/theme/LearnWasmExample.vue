@@ -3,10 +3,16 @@ import { nextTick, onBeforeUnmount, ref } from 'vue'
 import { withBase } from 'vitepress'
 
 const props = defineProps({ kind: { type: String, required: true }, image: String, alt: String })
+const canvasNames = {
+  beam: 'Interactive cantilever beam deformation', stress: 'Interactive stress tensor slice',
+  tissue: 'Rotatable CT scan with a movable tissue lens', lorenz: 'Rotatable Lorenz visit-count surface'
+}
 const state = ref('still'), message = ref(''), result = ref(''), canvas = ref(null)
 const mode = ref('mode1'), scale = ref(1.5), slice = ref(3)
+const position = ref(0), visits = ref(2), showPath = ref(false)
 let request, scene
-const settings = () => ({ mode: mode.value, scale: scale.value, slice: slice.value })
+const settings = () => ({ mode: mode.value, scale: scale.value, slice: slice.value,
+  position: position.value, visits: visits.value, showPath: showPath.value })
 
 function close() {
   request?.abort()
@@ -54,7 +60,7 @@ onBeforeUnmount(close)
     <div class="surface">
       <img v-if="state !== 'ready'" :src="withBase(image)" :alt="alt" width="1200" height="780">
       <canvas v-if="state !== 'still'" ref="canvas" :class="{ visible: state === 'ready' }"
-        :aria-label="kind === 'beam' ? 'Beam deformation in 3D' : 'Stress tensor slice in 3D'" @contextmenu.prevent />
+        :aria-label="canvasNames[kind]" @contextmenu.prevent />
     </div>
     <div class="controls">
       <button v-if="state === 'still'" @click="open">Explore in 3D</button>
@@ -65,7 +71,12 @@ onBeforeUnmount(close)
           </select></label>
           <label>Displacement scale {{ scale }} <input v-model.number="scale" type="range" min="-2" max="2" step="0.1" @input="update"></label>
         </template>
-        <label v-else>Slice {{ slice }} <input v-model.number="slice" type="range" min="0" max="7" step="1" @input="update"></label>
+        <label v-else-if="kind === 'stress'">Slice {{ slice }} <input v-model.number="slice" type="range" min="0" max="7" step="1" @input="update"></label>
+        <label v-else-if="kind === 'tissue'">Lens position {{ position }}% <input v-model.number="position" type="range" min="0" max="100" step="1" @change="update"></label>
+        <template v-else>
+          <label>Minimum visits {{ visits }} <input v-model.number="visits" type="range" min="1" max="20" @input="update"></label>
+          <label><input v-model="showPath" type="checkbox" @change="update"> Overlay trajectory</label>
+        </template>
         <button @click="scene.resetCamera()">Reset camera</button>
       </template>
       <button v-if="state !== 'still'" @click="close">{{ state === 'loading' ? 'Cancel' : 'Show figure' }}</button>
@@ -75,17 +86,4 @@ onBeforeUnmount(close)
   </figure>
 </template>
 
-<style scoped>
-.learn-wasm { margin: 1.25rem 0; }
-.surface { position: relative; aspect-ratio: 20 / 13; overflow: hidden; border-radius: 6px; background: #0f1a26; }
-.surface img, canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
-canvas { position: absolute; inset: 0; visibility: hidden; touch-action: none; }
-canvas.visible { visibility: visible; }
-.controls, label { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .65rem; }
-.controls { margin: .75rem 0 .35rem; }
-button, select { border: 1px solid var(--vp-c-divider); border-radius: 5px; background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); padding: .35rem .65rem; min-height: 40px; }
-button:hover { border-color: var(--vp-c-brand-1); }
-button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
-output, [role=status] { display: block; font-size: .92rem; }
-[role=status] { color: var(--vp-c-text-2); }
-</style>
+<style scoped src="./learnWasm.css"></style>

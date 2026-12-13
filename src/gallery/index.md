@@ -12,7 +12,7 @@ import PythonExampleGallery from '../.vitepress/theme/PythonExampleGallery.vue'
 
 # Pythonic VTK example gallery
 
-Choose a figure to open the lesson and download the Python script that produced the result.
+Choose a figure to open its lesson, inspect the data and download the Python script. Six lessons also let you change the pipeline directly in your browser.
 
 <PythonExampleGallery />
 

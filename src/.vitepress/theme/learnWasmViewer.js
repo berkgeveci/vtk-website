@@ -1,5 +1,11 @@
 import { withBase } from 'vitepress'
 import { loadVtkRuntime } from './wasmRuntime'
+import { tissueScene, lorenzScene } from './learnVolumeScenes'
+
+const scenes = {
+  beam: ['beam-modes.vtp', beamScene], stress: ['point-load.vti', stressScene],
+  tissue: ['head-ct.vti', tissueScene], lorenz: ['lorenz-samples.vtp', lorenzScene]
+}
 
 let nextCanvas = 0
 
@@ -82,7 +88,7 @@ function stressScene(vtk, renderer, path) {
 }
 
 export async function openLearnScene(kind, canvas, initial, signal) {
-  const filename = kind === 'beam' ? 'beam-modes.vtp' : 'point-load.vti'
+  const [filename, buildScene] = scenes[kind]
   const [runtime, buffer] = await Promise.all([
     loadVtkRuntime('webgl'),
     fetch(withBase('/learn/data/' + filename), { signal }).then(response => {
@@ -118,7 +124,7 @@ export async function openLearnScene(kind, canvas, initial, signal) {
       canvasSelector: selector, renderWindow: win, expandCanvasToContainer: false, installHTMLResizeObserver: false
     })
     interactor.setInteractorStyle(vtk.vtkInteractorStyleTrackballCamera())
-    const scene = kind === 'beam' ? beamScene(vtk, renderer, path) : stressScene(vtk, renderer, path)
+    const scene = buildScene(vtk, renderer, path, addMesh)
     function resize() {
       const { width, height } = canvas.getBoundingClientRect()
       win.setSize(Math.max(1, Math.round(width * devicePixelRatio)), Math.max(1, Math.round(height * devicePixelRatio)))
