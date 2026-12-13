@@ -11,7 +11,7 @@ Each of the 88 Python scripts in the chapter ZIPs matched its source file. Those
 
 ### VTK Express downloads
 
-Two additional downloads were checked on December 13 against the merged Express Python package on `pythonic-integration` (`0cd0165309`). Both versions of the [torus](../src/learn/torus-section.md) and [seeded streamlines](../src/learn/seeded-streamlines.md) rendered offscreen. The torus files matched the reference’s 384 segments and the three streamlines matched its coordinates. Both Express downloads failed at `from vtkmodules import express` on the December 6 public wheel. Recheck both with a release-candidate wheel before publication.
+Both versions of the [torus](../src/learn/torus-section.md) and [seeded streamlines](../src/learn/seeded-streamlines.md) rendered offscreen on December 13. The Express downloads using `vx.view()` passed on `pythonic-integration` commit `9084fc2310`. The saved torus curves matched the reference’s 384 segments and the three streamlines matched its coordinates. Both Express downloads failed at `from vtkmodules import express` on the December 6 public wheel. Recheck both with a release-candidate wheel before publication.
 
 ### Open issues in downloadable examples
 

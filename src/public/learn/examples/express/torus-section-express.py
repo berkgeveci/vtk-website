@@ -3,7 +3,6 @@
 from vtkmodules import express as vx
 from vtkmodules.vtkCommonComputationalGeometry import vtkParametricTorus
 from vtkmodules.vtkCommonDataModel import vtkPlane
-from vtkmodules.vtkViewsScivis import vtkScivisView
 
 torus = vx.parametric(
     parametric_function=vtkParametricTorus(ring_radius=2, cross_section_radius=0.6),
@@ -12,7 +11,7 @@ torus = vx.parametric(
 section = torus.cut(cut_function=vtkPlane(origin=(0, 0, 0.15), normal=(0, 0, 1)))
 section.write("torus-section.vtp")
 
-view = vtkScivisView(
+view = vx.view(
     window_title="Torus cross-section", size=(800, 520),
     background=(0.045, 0.09, 0.13), gradient_background=False,
 )

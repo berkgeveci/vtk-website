@@ -3,7 +3,6 @@
 import numpy as np
 from vtkmodules import express as vx
 from vtkmodules.vtkCommonDataModel import vtkImageData
-from vtkmodules.vtkViewsScivis import vtkScivisView
 
 field = vtkImageData(dimensions=(41, 41, 1), origin=(-2, -2, 0), spacing=(0.1, 0.1, 1))
 x, y, z = np.asarray(field.points.data).T
@@ -16,7 +15,7 @@ paths = field.streamlines(
 )
 print(f"{paths.number_of_lines} streamlines")
 
-view = vtkScivisView(
+view = vx.view(
     window_title="Seeded streamlines", size=(800, 520),
     background=(0.045, 0.09, 0.13), gradient_background=False,
 )

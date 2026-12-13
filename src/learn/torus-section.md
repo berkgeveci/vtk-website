@@ -30,4 +30,6 @@ Run `python torus-section-express.py` or `python torus-section.py`. Both show th
 
 In Express, `vx.parametric()` samples the torus, `cut()` computes the intersection immediately, and `section.write()` chooses the XML PolyData writer from the `.vtp` extension. In the pipeline version the writer and the orange representation share the cutter’s output. Changing the plane and rendering or writing again requests the new intersection. Open the saved file in ParaView to inspect the lines on their own.
 
+`vx.view()` creates the scene. Each `view.show()` call adds a representation, so you can lower the torus opacity while keeping the cut lines bright and opaque.
+
 **Try a vertical cut.** Change `normal` to `(1, 0, 0)` and rerun. The plane now passes through the hole along the ring’s axis. Look for one small loop on each side of the hole. [More cutting examples in the User’s Guide](/guide/visualization#cutting)

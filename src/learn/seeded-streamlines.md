@@ -28,7 +28,7 @@ Run `python seeded-streamlines-express.py` or `python seeded-streamlines.py`. Ea
 
 `vtkImageData` supplies the grid positions. The NumPy array has one row per point and three columns for the velocity components. The tracer’s `vectors` role selects that named point field. In Express, `vx.line()` produces the seed points and `field.streamlines(source_data=seeds, ...)` traces the paths immediately. The pipeline version connects the line source to the tracer using `source_connection`. Moving the line’s endpoints makes the next render recalculate the paths and their tubes.
 
-Each streamline runs forward for three units of arc length. The inner seed lies at radius 0.5, where a full circle is about 3.14 units long. The outer seed lies at radius 1.5 and travels through a smaller angle over the same distance. The tube filter gives the output lines thickness for display.
+Each streamline runs forward for three units of arc length. The inner seed lies at radius 0.5, where a full circle is about 3.14 units long. The outer seed lies at radius 1.5 and travels through a smaller angle over the same distance. In the Express scene, `vx.view()` creates the view. One `view.show()` call draws the paths as turquoise tubes and the other marks the original seed points in orange.
 
 **Try tracing backward.** Change `integration_direction` to `"backward"`. The paths should leave the same seeds in the opposite direction. To apply this technique to a measured velocity field, try the [Gulf of Aden surface currents](/showcases/aden).
 
