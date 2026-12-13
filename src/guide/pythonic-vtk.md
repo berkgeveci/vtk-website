@@ -223,3 +223,22 @@ To change the tube’s thickness, assign `tube.radius`. To make the same mesh mo
 | `renderer->GetActiveCamera()->ParallelProjectionOn()` | `view.camera.parallel_projection = True` |
 | `renderer->ResetCamera()` | `view.ResetCamera()` |
 | `renderWindow->Render()` | `view.Render()` |
+
+### Use named colors in a scene and a transfer function
+
+A color name such as `"SteelBlue"` uses the case-insensitive `vtkNamedColors` dictionary. The same name gives the same RGB on a surface, in the view background, on scalar-bar text, and at a transfer-function node. A diverging map can use names for its endpoints and white for zero.
+
+```python
+from vtkmodules.vtkRenderingCore import vtkColorTransferFunction
+
+colors = vtkColorTransferFunction(
+    node_values=[(-1, "SteelBlue"), (0, "White"), (1, "Tomato")],
+    nan_color="SlateGray",
+)
+```
+
+For a measured or custom color, pass a normalized `(r, g, b)` triple or a `vtkColor3d`. You can also pass the `vtkColor3ub` returned by `vtkColorSeries.GetColor(i)` directly. VTK converts its byte channels to the unit range. If you have added a name to your own `vtkNamedColors` instance, pass the result of `catalog.GetColor3d(name)`.
+
+For a lookup table, `nan_color` includes opacity. Assigning `vtkColor4ub(255, 0, 0, 64)` gives missing values a red color at about 25% opacity.
+
+When porting older Python, `"green"` means CSS green (0, 128, 0 in bytes). Use `"lime"` or the original `vtkmodules.util.colors.green` tuple for bright green. [CT tissue lens](/learn/ct-tissue-lens) · [VTK named colors](https://examples.vtk.org/site/ColorNamesSeries/ColorNamePatches/)

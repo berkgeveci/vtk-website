@@ -27,7 +27,7 @@ gray = vtkColorTransferFunction(node_values=[
     (500, (0.18, 0.18, 0.18)),
     (1100, (0.50, 0.50, 0.50)),
     (1500, (0.83, 0.83, 0.83)),
-    (2350, (1, 1, 1)),
+    (2350, "White"),
 ])
 view = vtkScivisView(window_title="CT tissue lens", background=(0.06, 0.10, 0.15),
                      gradient_background=False, orientation_axes_visibility=False)
