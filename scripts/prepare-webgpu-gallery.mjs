@@ -14,15 +14,14 @@ for (const name of ['live', 'renders', 'vendor', 'style.css']) {
   cpSync(join(source, 'docs', name), join(output, name), { recursive: true })
 }
 
-function adaptModule(name, original, replacement) {
-  const path = join(output, 'live', name)
+function adaptModule(name, original, replacement, outputName = name) {
   const code = readFileSync(join(source, 'docs/live', name), 'utf8')
   if (!code.includes(original)) throw new Error(`The upstream gallery module ${name} has changed`)
-  writeFileSync(path, code.replace(original, replacement))
+  writeFileSync(join(output, 'live', outputName), code.replace(original, replacement))
 }
-// Locate the assets from either gallery URL without changing the document
-// base used by section links and the scene picker.
-adaptModule('app.js', "new URL('./', document.baseURI)", "new URL('../', import.meta.url)")
+// The gallery's entry point resolves assets relative to its own module. A
+// separate URL also lets browsers keep their cached original viewer script.
+adaptModule('app.js', "new URL('./', document.baseURI)", "new URL('../', import.meta.url)", 'gallery.js')
 
 // Vite serves .rgbe.gz with Content-Encoding: gzip, so fetch may already
 // have decoded the lighting texture. The viewer still checks its raw size.
@@ -50,8 +49,10 @@ writeFileSync(join(output, 'viewer.html'), gallery)
 
 const galleryDir = join(root, 'src/public/gallery')
 mkdirSync(galleryDir, { recursive: true })
-const galleryPage = gallery.replace(/(href|src|data-preview)="(style\.css|examples\.zip|(?:live|renders)\/[^"]+)"/g,
-  '$1="../webgpu-examples/$2"')
+const galleryPage = gallery
+  .replaceAll('"live/app.js"', '"live/gallery.js"')
+  .replace(/(href|src|data-preview)="(style\.css|examples\.zip|(?:live|renders)\/[^"]+)"/g,
+    '$1="../webgpu-examples/$2"')
 writeFileSync(join(galleryDir, 'webgpu.html'), galleryPage)
 execFileSync('git', ['-C', source, 'archive', '--format=zip', '--prefix=vtk-webgpu-examples/',
   '--output=' + join(output, 'examples.zip'), 'HEAD', 'demos', 'data', 'README.md'])
