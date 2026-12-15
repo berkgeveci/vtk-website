@@ -1,14 +1,14 @@
 """Fit a rigid registration and check it against a held-out landmark."""
 
 import numpy as np
-from vtkmodules.vtkCommonCore import vtkPoints
+from vtkmodules.util.data_model import Points
 from vtkmodules.vtkCommonTransforms import vtkLandmarkTransform
 
 # Each row is the same landmark measured in two coordinate systems.
 source = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], dtype=float)
 target = np.array([[2, 3, 4], [2, 4, 4], [1, 3, 4], [2, 3, 5]], dtype=float)
 registration = vtkLandmarkTransform(
-    source_landmarks=vtkPoints(data=source), target_landmarks=vtkPoints(data=target),
+    source_landmarks=Points(data=source), target_landmarks=Points(data=target),
     mode="rigidbody",
 )
 
