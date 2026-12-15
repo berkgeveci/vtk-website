@@ -96,7 +96,7 @@ const advances = [
         <div>
           <h3>WebGPU rendering</h3>
           <p>VTK’s WebGPU renderer targets modern graphics APIs on desktop and runs in compatible browsers through VTK.wasm.</p>
-          <a class="atlas-text-link" :href="withBase('/gallery/webgpu')">Explore the WebGPU example gallery</a>
+          <a class="atlas-text-link" :href="withBase('/gallery/webgpu.html')">Explore the WebGPU example gallery</a>
         </div>
         <dl class="webgpu-backends" aria-label="Native graphics backends">
           <div v-for="backend in backends" :key="backend.name">

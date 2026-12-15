@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
 import { learnExamples } from './theme/learnExamples'
 import { showcases } from './theme/showcases'
@@ -43,6 +44,12 @@ const projectSidebar = [
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   base: process.env.VTK_SITE_BASE || '/',
+  // Keep the standalone WebGPU document at its searchable VitePress route.
+  transformHtml(_html, _id, { pageData, siteConfig }) {
+    if (pageData.relativePath === 'gallery/webgpu.md') {
+      return readFileSync(siteConfig.srcDir + '/public/gallery/webgpu.html', 'utf8')
+    }
+  },
   title: "VTK",
   description: "The Visualization Toolkit (VTK) is open source software for manipulating and displaying scientific data. It comes with state-of-the-art tools for 3D rendering.",
   themeConfig: {

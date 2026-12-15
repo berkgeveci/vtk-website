@@ -1,0 +1,13 @@
+/* The studio environments can put white reflections behind the desktop labels. */
+@media (min-width: 961px) {
+  .hero[data-view="live"] .shade::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgb(7 9 13 / 76%) min(35vw, 480px), transparent min(56vw, 780px));
+  }
+
+  .hero[data-view="live"] .panel {
+    background: rgb(13 17 25 / 84%);
+  }
+}
