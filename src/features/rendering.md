@@ -12,6 +12,8 @@ import EngineExample from '../.vitepress/theme/EngineExample.vue'
 
 **WebGPU is the centerpiece of rendering in VTK X.** The new renderer uses graphics and compute passes on the GPU to draw scientific surfaces and volumes. On desktop, WebGPU can target **Metal on macOS**, **Vulkan on Linux**, and **Direct3D 12 on Windows** through Dawn. In compatible browsers, VTK.wasm uses the browser’s WebGPU implementation. The same VTK scene concepts apply in both environments. [VTK WebGPU documentation](https://docs.vtk.org/en/latest/modules/vtk-modules/Rendering/WebGPU/README.html) · [Native graphics API defaults](https://docs.vtk.org/en/latest/release_details/9.4/add-graphics-backend-preference-for-webgpu-rendering.html)
 
+[Explore the WebGPU example gallery](/gallery/webgpu) to change materials and lighting in seven live scenes, or compare how several transparency techniques draw the same geometry.
+
 ## See inside an engine casting {#webgpu-transparency}
 
 <div class="news-example">

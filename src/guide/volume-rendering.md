@@ -15,7 +15,7 @@ In VTK, volume rendering techniques have been implemented for both regular recti
 
 There are several different volume rendering techniques available for each supported data type. We will begin this chapter with some simple examples written using several different rendering techniques. Then we will cover the objects/parameters common to all of these techniques. Next, each of the volume rendering techniques will be discussed in more detail, including information on parameters specific to that rendering method. This will be followed by a discussion on achieving interactive rendering rates that is applicable to all volume rendering methods.
 
-VTK’s WebGPU volume renderer samples blocks of volume data on the GPU and can skip regions that the opacity transfer function makes transparent. The transfer functions introduced here also apply to that workflow. [WebGPU volume rendering](/features/rendering) · [Explore a knee scan](/showcases/knee)
+VTK’s WebGPU volume renderer samples blocks of volume data on the GPU and can skip regions that the opacity transfer function makes transparent. The transfer functions introduced here also apply to that workflow. [WebGPU volume rendering](/features/rendering) · [Explore a knee scan](/showcases/knee) · [Compare surface materials on CT data](/gallery/webgpu#pbr-medical)
 
 ## 7.1 Historical Note on Supported Data Types
 

@@ -37,6 +37,8 @@ VTK helps you answer questions about scientific data. Where does water turn back
   </a>
 </div>
 
+Explore the [WebGPU example gallery](/gallery/webgpu) to see how lighting and transparency affect the rendering of the same surface.
+
 ## Explore results and run at scale
 
 ### [Interaction](/features/interaction)

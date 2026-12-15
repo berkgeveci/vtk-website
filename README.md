@@ -17,7 +17,7 @@ This repository powers the public-facing website for VTK, an open-source softwar
 
 1. **Clone the repository:**
     ```sh
-    git clone https://github.com/Kitware/vtk-website.git
+    git clone --recurse-submodules https://github.com/Kitware/vtk-website.git
     cd vtk-website
     ```
 

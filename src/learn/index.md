@@ -35,6 +35,7 @@ For the gallery as written, use the VTK integration build with named `camera.pos
 
 - [Render the knee scan in Jupyter with trame](./jupyter). Rotate the surface in the cell output, then change the isovalue and refresh the same view.
 - [Build a desktop application with C++](/getting-started/cpp) or [display a scene with vtk.js](/getting-started/javascript).
+- [Explore the WebGPU example gallery](/gallery/webgpu) to compare materials, lighting and transparency in the browser.
 - [Explore a scan in the browser](/whats-new/#knee-scan) with VTK.wasm.
 
 ## Read the VTK User’s Guide

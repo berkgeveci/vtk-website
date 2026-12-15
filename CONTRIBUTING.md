@@ -10,9 +10,10 @@ If you do not already have Node.js installed, please download and install it fro
 
 1. Clone the repository:
     ```sh
-    git clone https://github.com/Kitware/vtk-website.git
+    git clone --recurse-submodules https://github.com/Kitware/vtk-website.git
     cd vtk-website
     ```
+   In an existing checkout, run `git submodule update --init` to fetch the WebGPU examples and rendered scenes.
 2. Install dependencies:
     ```sh
     npm install

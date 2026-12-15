@@ -14,7 +14,7 @@ python -m pip install vtk numpy
 
 **Preview wheel pending.** The current weekly builds support only part of the Python API used in the version 10 lessons. Installation instructions will appear here when a public preview wheel supports those examples.
 
-Explore WebGPU rendering and scientific views, or read through the first pipeline to see how VTK turns a knee scan into a surface. [What’s new in VTK X](/whats-new/) · [Write your first pipeline](/learn/first-pipeline)
+Explore WebGPU rendering and scientific views, or read through the first pipeline to see how VTK turns a knee scan into a surface. [What’s new in VTK X](/whats-new/) · [Write your first pipeline](/learn/first-pipeline) · [WebGPU example gallery](/gallery/webgpu)
 
 ## Try VTK in your browser {#browser}
 

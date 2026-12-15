@@ -1,0 +1,4 @@
+[submodule "external/vtk-webgpu-gallery"]
+	path = external/vtk-webgpu-gallery
+	url = https://github.com/sankhesh/vtk-demo-images.git
+	shallow = true

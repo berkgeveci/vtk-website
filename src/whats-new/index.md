@@ -18,6 +18,8 @@ WebGPU rendering is the headline feature of VTK X (version 10). Scientific views
 
 ## WebGPU rendering {#web-rendering}
 
+Explore a flight helmet under studio lighting, look through a scanned engine, or follow blood flow through an aneurysm. The [WebGPU example gallery](/gallery/webgpu) includes seven interactive scenes, full-resolution figures, and the programs that produced them.
+
 **Modern graphics APIs.** VTK’s WebGPU backend can target Metal on macOS, Vulkan on Linux, and Direct3D 12 on Windows through Dawn. That gives VTK access to the graphics APIs supported by today’s GPU drivers and platform tools.
 
 **The same backend on the web.** VTK.wasm can use the browser’s WebGPU implementation. Improvements to VTK’s renderer can carry over from a desktop application to a browser viewer, with feature support depending on the build and device.

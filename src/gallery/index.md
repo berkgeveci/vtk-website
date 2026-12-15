@@ -18,7 +18,7 @@ The examples progress from building lines and surfaces to sampling fields, selec
 
 ## More visualizations
 
-Explore scientific datasets in the [VTK showcases](/showcases/), browse the [VTK Examples catalog](https://examples.vtk.org/) or visit the [ParaView Gallery](https://www.paraview.org/gallery/).
+Browse the [WebGPU example gallery](./webgpu) for interactive scenes and rendering comparisons. Explore scientific datasets in the [VTK showcases](/showcases/), browse the [VTK Examples catalog](https://examples.vtk.org/) or visit the [ParaView Gallery](https://www.paraview.org/gallery/).
 
 If you have a visualization to share, post it on the [VTK Discourse Forum](https://discourse.vtk.org).
 

@@ -1281,7 +1281,7 @@ Rendering the geometry as translucent is a powerful tool for visualization. It a
 
 Rendering translucent geometry is not trivial: the final color of a pixel on the screen is the contribution of all the geometry primitives visible through the pixel. The color of the pixel is the result of blending operations between the colors of all visible primitives. Blending operations themselves are usually order-dependent (i.e., not commutative). Therefore, for a correct rendering, depth sorting is required. However, depth sorting has a computational cost.
 
-The WebGPU renderer in VTK X uses a deep framebuffer for order-independent transparency. It can retain multiple fragments at a pixel, sort them by depth and composite them even where translucent surfaces intersect. Rotate the CT engine casing to examine overlapping walls and passages. [Interactive WebGPU transparency example](/features/rendering)
+The WebGPU renderer in VTK X uses a deep framebuffer for order-independent transparency. It can retain multiple fragments at a pixel, sort them by depth and composite them even where translucent surfaces intersect. Rotate the CT engine casing to examine overlapping walls and passages. [Compare WebGPU transparency examples](/gallery/webgpu#deep-framebuffer)
 
 In an OpenGL application, the order of translucent geometry and the choice of rendering pass affect the result. The following examples show how ordering works and how to enable depth peeling.
 

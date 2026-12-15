@@ -17,6 +17,8 @@
   "author": "Jaswant Panchumarti",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/prepare-webgpu-gallery.mjs",
+    "prebuild": "node scripts/prepare-webgpu-gallery.mjs",
     "dev": "vitepress dev src",
     "build": "vitepress build src",
     "preview": "vitepress preview src"

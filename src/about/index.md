@@ -35,7 +35,7 @@ The Visualization Toolkit began as companion software for a graphics textbook in
 
 **February 23–24, 2027** · Clifton Park, New York and online
 
-Meet developers and users for two days of talks and discussions about VTK X, including WebGPU, Python, and running VTK in the browser.
+Meet developers and users for two days of talks and discussions about VTK X, including WebGPU, Python, and running VTK in the browser. [Explore the WebGPU examples](/gallery/webgpu)
 
 [See event details](/community/events#vtk-project-days)
 

@@ -674,7 +674,7 @@ For many applications, `VtkLocalView` is the right default. Switch to `VtkRemote
 
 ## 3.5 JavaScript and WebAssembly
 
-VTK.wasm runs compiled VTK algorithms in the browser. This example connects a cone source to a WebGPU mapper and actor, draws the result on an HTML canvas, and attaches a trackball interactor. Drag to rotate the cone. <a :href="withBase('/guide/examples/chapter-03/examples/cone.html')" target="_blank" rel="noopener">Open the WebGPU cone</a>
+VTK.wasm runs compiled VTK algorithms in the browser. This example connects a cone source to a WebGPU mapper and actor, draws the result on an HTML canvas, and attaches a trackball interactor. Drag to rotate the cone. <a :href="withBase('/guide/examples/chapter-03/examples/cone.html')" target="_blank" rel="noopener">Open the WebGPU cone</a> · [More interactive WebGPU scenes](/gallery/webgpu#interactive-scenes)
 
 ### Run the example locally
 

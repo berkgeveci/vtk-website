@@ -50,7 +50,7 @@ When implementing a custom adapter, account for both the host's coordinate origi
 
 ## Use a browser canvas
 
-In a browser, the page owns the canvas and JavaScript's event loop. Register the canvas with a VTK.wasm session, connect a hardware window and render window to it, and attach an interactor. WebGPU uses the browser's GPU implementation. When a view is removed from a single-page application, release its session resources and input handlers. [Browser example in Chapter 3](./system-overview#_3-5-javascript-and-webassembly) · [VTK.wasm loading and execution modes](https://kitware.github.io/vtk-wasm/guide/js/loading.html)
+In a browser, the page owns the canvas and JavaScript's event loop. Register the canvas with a VTK.wasm session, connect a hardware window and render window to it, and attach an interactor. WebGPU uses the browser's GPU implementation. When a view is removed from a single-page application, release its session resources and input handlers. [Browser example in Chapter 3](./system-overview#_3-5-javascript-and-webassembly) · [VTK.wasm loading and execution modes](https://kitware.github.io/vtk-wasm/guide/js/loading.html) · [Interactive WebGPU scenes](/gallery/webgpu#interactive-scenes)
 
 <details>
 <summary>Sections in the original print chapter</summary>
