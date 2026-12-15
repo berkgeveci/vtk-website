@@ -10,29 +10,15 @@ Removing one face from a closed triangular shell leaves a hole. You can find its
 
 ## Run it
 
-Both downloads pass triangle rows to `vtkPolyData(polys=...)` and use `camera.pose` to frame the scene. The Express version also uses `vtkmodules.express`. [Tested VTK build](./#pythonic-examples)
+The script passes triangle rows to `vtkPolyData(polys=...)` and uses `camera.pose` to frame the scene. [Tested VTK build](./#pythonic-examples)
 
-Run the script in a VTK Python environment with NumPy and scientific views. It prints the two counts and opens a window where you can rotate the shell. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/boundary-edges-express.py')" download>Download boundary-edges-express.py</a> · <a :href="withBase('/learn/examples/boundary-edges.py')" download>Download boundary-edges.py</a>
+Run the script in a VTK Python environment with NumPy and scientific views. It prints the two counts and opens a window where you can rotate the shell. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/boundary-edges.py')" download>Download boundary-edges.py</a>
 
-::: code-group
-
-```sh [VTK Express]
-python boundary-edges-express.py
-```
-
-```sh [VTK pipeline]
+```sh
 python boundary-edges.py
 ```
 
-:::
-
-::: code-group
-
-<<< @/public/learn/examples/express/boundary-edges-express.py{python} [VTK Express]
-
-<<< @/public/learn/examples/boundary-edges.py{python} [VTK pipeline]
-
-:::
+<<< @/public/learn/examples/boundary-edges.py{python}
 
 ## Read the result
 

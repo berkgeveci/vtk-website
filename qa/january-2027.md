@@ -4,22 +4,20 @@ The download checks ran December 9–13, 2026 on macOS arm64 with CPython 3.13.1
 
 | Build tested | Downloadable scripts passing | Failing |
 | --- | ---: | ---: |
-| Public nightly wheel `9.7.20261206.dev0` | 84 | 66 |
-| Local `pythonic-integration` builds with Boost Graph | 150 | 0 |
+| Public nightly wheel `9.7.20261206.dev0` | 84 | 42 |
+| Local `pythonic-integration` builds with Boost Graph | 126 | 0 |
 
-Each of the 88 Python scripts in the chapter ZIPs matched its source file. The checks cover those scripts, 49 Learn VTK scripts and 13 other website downloads. The original 126 downloads passed on the local build at `2ec0c76087`. The gallery rerun used integration revision [`afb41bbbb2`](https://gitlab.kitware.com/berkgeveci/vtk/-/tree/afb41bbbb2a434b114317deb1e4f91c1a90f1e8c). The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
+Each of the 88 Python scripts in the chapter ZIPs matched its source file. The table covers those scripts, 25 standalone Learn VTK scripts and 13 other website downloads. The Jupyter notebook and its viewer helper are tracked separately below. The original 126 downloads passed on the local build at `2ec0c76087`. The gallery rerun used integration revision [`afb41bbbb2`](https://gitlab.kitware.com/berkgeveci/vtk/-/tree/afb41bbbb2a434b114317deb1e4f91c1a90f1e8c). The [per-example results](python-example-results.csv) record the first observed failure for each script. A later failure may become visible after the first one is fixed.
 
-### VTK Express downloads
+### Learn gallery downloads
 
-All 24 Learn gallery lessons have an Express download alongside the original Python script. On December 13 the pipeline and Express versions each passed all 38 comparisons (24 defaults and 14 alternate settings). Each run checked printed results and applicable numerical or file outputs against the corresponding PyVista script. Graphical lessons also rendered offscreen. The checks include the 384 exported torus segments, the ordered streamline coordinates, the terrain CSV, and row IDs for an empty car selection.
+On December 13 the 24 Pythonic gallery scripts passed all 38 comparisons (24 defaults and 14 alternate settings). Each run checked printed results and applicable numerical or file outputs against the corresponding PyVista script. Graphical lessons also rendered offscreen. The checks include the 384 exported torus segments, the ordered streamline coordinates, the terrain CSV, and row IDs for an empty car selection. All 38 comparisons passed again on December 15. The landmark script also ran directly in a fresh Python process and predicted (0, 4, 7) with zero error.
 
-The 15 lessons that specify a full camera pose now set `position`, `focal_point` and `view_up` by name in a single `camera.pose` assignment or constructor argument. The hill curvature, lake GPS and CT lens lessons define their color stops through `vtkColorTransferFunction(node_values=...)`. In 34 checks made when the named setters were introduced, the native eye position, focal point, view-up, clipping range, view angle, projection and parallel scale matched. For custom maps, all nodes, NaN colors and 17 evenly spaced RGB samples matched. The camera regression also rendered on WebGPU with Dawn.
+The 15 lessons that specify a full camera pose now set `position`, `focal_point` and `view_up` by name in a single `camera.pose` assignment. The hill curvature, lake GPS and CT lens lessons define their color stops through `vtkColorTransferFunction(node_values=...)`. In 34 checks made when the named setters were introduced, the native eye position, focal point, view-up, clipping range, view angle, projection and parallel scale matched. For custom maps, all nodes, NaN colors and 17 evenly spaced RGB samples matched. The camera regression also rendered on WebGPU with Dawn.
 
-The integration build returned the same colors for all 285 catalog names in renderer backgrounds, transfer-function nodes, and RGBA lookup-table entries. Byte alpha 64 read back as 64/255. The CT examples use the name `White` for the high-intensity endpoint.
+The integration build returned the same colors for all 285 catalog names in renderer backgrounds, transfer-function nodes, and RGBA lookup-table entries. Byte alpha 64 read back as 64/255. The CT gallery script uses the name `White` for the high-intensity endpoint.
 
-The spring now uses a fixed camera pose across side counts. The pipeline and standalone Express examples rendered pixel-identical images at 3 and 24 sides. The mesh connectivity, mesh quality, boundary edges and GPS track downloads take their cell connectivity directly from rows of point IDs.
-
-All 24 Express scripts failed at the Express import on the December 6 public wheel. Recheck the downloads against a release-candidate wheel that provides `vtkmodules.express`.
+The spring now uses a fixed camera pose across side counts. The mesh connectivity, mesh quality, boundary edges and GPS track downloads take their cell connectivity directly from rows of point IDs.
 
 ### Open issues in downloadable examples
 
@@ -31,7 +29,6 @@ All 24 Express scripts failed at the Express import on the December 6 public whe
 | Color transfer function rejects `node_values` | 1 | 0 | The hills lesson stops at the constructor. Check the hill’s diverging curvature and sequential elevation maps, including the gray NaN boundary. The GPS track has stops at the start, half the elapsed time and the finish. The CT lens also uses grayscale nodes after its contour step. |
 | Camera accepts `pose` without updating the native camera | 5 | 0 | The Armadillo, horse path, pine root, point load and spring scripts can render from the wrong direction. Read `GetPosition()`, `GetFocalPoint()` and `GetViewUp()` immediately after the assignment, before fitting the scene. |
 | Polygonal mesh rejects rows of point IDs | 4 | 0 | The December 6 wheel stops at `polys` in mesh connectivity, mesh quality and boundary edges, and at `lines` in the GPS track. Check the two region sizes (2 and 1), element ID 108, the three open boundary edges, and a single 760-point polyline. |
-| Missing `vtkmodules.express` | 24 | 0 | Import VTK Express and run the 24 Express downloads with their sample inputs. |
 | Plane widget ignores property assignments | 1 | 0 | The nightly opens the knee example with the native plane at the origin and plane drawing enabled. Check that it starts at the scan center (74.469, 89.2905, 100) with plane drawing disabled and that moving the widget updates the image slice. The same API appears in Chapter 13. [Repeatable widget test](../scripts/check-plane-widget.py) |
 | Public wheel lacks the optional Boost graph wrappers | 3 | 0 | Check whether the January wheel supplies `vtkInfovisBoostGraphAlgorithms`. The [Chapter 8 build instructions](../src/guide/info-vis.md#84-graph-algorithms) give the CMake option for a source build. |
 

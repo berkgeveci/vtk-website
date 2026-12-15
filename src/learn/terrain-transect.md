@@ -10,29 +10,13 @@ A digital elevation model gives you heights on a regular grid. To measure a prof
 
 ## Run it
 
-The Express version requires a VTK build with `vtkmodules.express`.
+Download the script and crater grid to the same directory. Run with VTK and NumPy to write `terrain-transect.csv`. <a :href="withBase('/learn/examples/terrain-transect.py')" download>Download terrain-transect.py</a> · <a :href="withBase('/examples/st-helens-crater.vti')" download>Download st-helens-crater.vti</a>
 
-Download the script and crater grid to the same directory. Run with VTK and NumPy to write `terrain-transect.csv`. <a :href="withBase('/learn/examples/express/terrain-transect-express.py')" download>Download terrain-transect-express.py</a> · <a :href="withBase('/learn/examples/terrain-transect.py')" download>Download terrain-transect.py</a> · <a :href="withBase('/examples/st-helens-crater.vti')" download>Download st-helens-crater.vti</a>
-
-::: code-group
-
-```sh [VTK Express]
-python terrain-transect-express.py
-```
-
-```sh [VTK pipeline]
+```sh
 python terrain-transect.py
 ```
 
-:::
-
-::: code-group
-
-<<< @/public/learn/examples/express/terrain-transect-express.py{python} [VTK Express]
-
-<<< @/public/learn/examples/terrain-transect.py{python} [VTK pipeline]
-
-:::
+<<< @/public/learn/examples/terrain-transect.py{python}
 
 ## Read the result
 

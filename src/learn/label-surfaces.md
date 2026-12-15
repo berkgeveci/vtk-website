@@ -10,21 +10,11 @@ In the knee pipeline, intensity changes continuously through a scan. In a segmen
 
 ## Run it
 
-The Express version requires a VTK build with `vtkmodules.express`.
+The script generates its image with NumPy, prints the x bounds, and opens a scientific view. Use a VTK build that accepts `contour_values` and `input_arrays` on `vtkDiscreteFlyingEdges3D`. For the December 6 wheel, use the filter and camera changes below. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/label-surfaces.py')" download>Download label-surfaces.py</a>
 
-The script generates its image with NumPy, prints the x bounds, and opens a scientific view. Use a VTK build that accepts `contour_values` and `input_arrays` on `vtkDiscreteFlyingEdges3D`. For the December 6 wheel, use the filter and camera changes below. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/label-surfaces-express.py')" download>Download label-surfaces-express.py</a> · <a :href="withBase('/learn/examples/label-surfaces.py')" download>Download label-surfaces.py</a>
-
-::: code-group
-
-```sh [VTK Express]
-python label-surfaces-express.py
-```
-
-```sh [VTK pipeline]
+```sh
 python label-surfaces.py
 ```
-
-:::
 
 <details>
 <summary>Using the December 6, 2026 nightly wheel</summary>
@@ -37,7 +27,7 @@ contour.SetInputArrayToProcess(0, 0, 0, image.FIELD_ASSOCIATION_POINTS, "Label")
 contour.SetValue(0, label)
 ```
 
-In the VTK pipeline download, also replace the `view.camera.pose = ...` line with the three camera properties supported by that wheel.
+Also replace the `view.camera.pose = ...` line with the three camera properties supported by that wheel.
 
 ```python
 view.camera.position = (11, -16, 12)
@@ -47,13 +37,7 @@ view.camera.view_up = (0, 0, 1)
 
 </details>
 
-::: code-group
-
-<<< @/public/learn/examples/express/label-surfaces-express.py{python} [VTK Express]
-
-<<< @/public/learn/examples/label-surfaces.py{python} [VTK pipeline]
-
-:::
+<<< @/public/learn/examples/label-surfaces.py{python}
 
 ## Read the result
 
@@ -71,36 +55,20 @@ The same filter can extract individual organs from a labeled volume. The frog im
 
 ![The frog skeleton frames a red heart and turquoise lungs. A second view enlarges the organs with the skeleton hidden.](/learn/figures/frog-anatomy.webp)
 
-Download the script and extract the ZIP in the same directory. Keep the MetaImage header and its compressed voxel file together. The December 6 nightly wheel lacks the contour properties used here. <a :href="withBase('/learn/examples/express/frog-anatomy-express.py')" download>Download frog-anatomy-express.py</a> · <a :href="withBase('/learn/examples/frog-anatomy.py')" download>Download frog-anatomy.py</a> · <a :href="withBase('/learn/data/frog-tissue.zip')" download>Download frog-tissue.zip (232 KiB)</a>
+Download the script and extract the ZIP in the same directory. Keep the MetaImage header and its compressed voxel file together. The December 6 nightly wheel lacks the contour properties used here. <a :href="withBase('/learn/examples/frog-anatomy.py')" download>Download frog-anatomy.py</a> · <a :href="withBase('/learn/data/frog-tissue.zip')" download>Download frog-tissue.zip (232 KiB)</a>
 
-::: code-group
-
-```sh [VTK Express]
-python -m zipfile -e frog-tissue.zip .
-python frog-anatomy-express.py
-python frog-anatomy-express.py --skeleton-opacity 0
-```
-
-```sh [VTK pipeline]
+```sh
 python -m zipfile -e frog-tissue.zip .
 python frog-anatomy.py
 python frog-anatomy.py --skeleton-opacity 0
 ```
-
-:::
 
 Close the first view before running the second command. The first frames all three tissues. The second hides the skeleton and frames the two visible organs. The heart still has **30,396 triangles** and the lungs **44,932**. Opacity and visibility belong to the representations, so changing either leaves the extracted geometry intact.
 
 <details>
 <summary>Read the frog example</summary>
 
-::: code-group
-
-<<< @/public/learn/examples/express/frog-anatomy-express.py{python} [VTK Express]
-
-<<< @/public/learn/examples/frog-anatomy.py{python} [VTK pipeline]
-
-:::
+<<< @/public/learn/examples/frog-anatomy.py{python}
 
 </details>
 
