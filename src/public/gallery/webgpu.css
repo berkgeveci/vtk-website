@@ -11,3 +11,21 @@
     background: rgb(13 17 25 / 84%);
   }
 }
+
+/* The site header sits above the WebAssembly scene in the parent document. */
+:root {
+  --top: 4px;
+  --accent: #89e5d6;
+  --accent-grad: linear-gradient(90deg, #89e5d6, #a6e6f0);
+}
+.eyebrow { color: var(--accent); }
+.hero { min-height: 0; }
+input[type="range"]::-webkit-slider-runnable-track {
+  background-image: var(--accent-grad), linear-gradient(rgb(255 255 255 / 12%), rgb(255 255 255 / 12%));
+  background-size: var(--fill) 100%, 100%;
+}
+@media (max-width: 960px) {
+  .hero { padding-top: 0; }
+  .stage-shell { height: clamp(340px, 80vw, 540px); }
+  .split-tag { top: 64px; }
+}

@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
 import { learnExamples } from './theme/learnExamples'
 import { showcases } from './theme/showcases'
@@ -44,12 +43,6 @@ const projectSidebar = [
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   base: process.env.VTK_SITE_BASE || '/',
-  // Keep the standalone WebGPU document at its searchable VitePress route.
-  transformHtml(_html, _id, { pageData, siteConfig }) {
-    if (pageData.relativePath === 'gallery/webgpu.md') {
-      return readFileSync(siteConfig.srcDir + '/public/gallery/webgpu.html', 'utf8')
-    }
-  },
   title: "VTK",
   description: "The Visualization Toolkit (VTK) is open source software for manipulating and displaying scientific data. It comes with state-of-the-art tools for 3D rendering.",
   themeConfig: {
@@ -59,14 +52,15 @@ export default defineConfig({
     nav: [
       {
         text: 'Explore',
-        activeMatch: '^/(showcases|features|whats-new)(/|$)',
+        activeMatch: '^/((showcases|features|whats-new)(/|$)|gallery/webgpu$)',
         items: [
           { text: 'Showcases', link: '/showcases/' },
           { text: 'Capabilities', link: '/features/' },
+          { text: 'WebGPU gallery', link: '/gallery/webgpu' },
           { text: 'What’s new', link: '/whats-new/' }
         ]
       },
-      { text: 'Learn', link: '/learn/', activeMatch: '^/(learn|getting-started|gallery)(/|$)' },
+      { text: 'Learn', link: '/learn/', activeMatch: '^/(learn|getting-started|gallery(?!/webgpu$))(/|$)' },
       { text: 'User’s Guide', link: '/guide/', activeMatch: '^/guide(/|$)' },
       { text: 'API Reference', link: '/docs/api', activeMatch: '^/docs/api(?:\\.html)?/?$' },
       { text: 'Project', link: '/about/', activeMatch: '^/(about|community|ecosystem)(/|$)' },

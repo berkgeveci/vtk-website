@@ -3,4 +3,4 @@ src/.vitepress/cache
 node_modules
 .DS_Store
 src/public/webgpu-examples/
-src/public/gallery/webgpu.html
+src/gallery/_webgpu-figures.inc
