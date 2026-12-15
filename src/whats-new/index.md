@@ -145,6 +145,8 @@ VTK.wasm reads the scan once in the browser, then updates the clipping plane and
 
 Tack runs mesh operations such as slicing, sampling, contouring, and gradient calculations on CPUs and supported GPUs. Its filters can sit inside a VTK pipeline, so VTK can read the solver files, Tack can process the fields, and VTK can render or write the result. Compatible stages can share array buffers.
 
+The [Tack dataset gallery](/gallery/tack) shows how those filters work with curved elements, polyhedral cells, adaptive grids and point clouds.
+
 <div class="news-example">
 <div>
 

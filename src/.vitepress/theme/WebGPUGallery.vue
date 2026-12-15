@@ -1,14 +1,10 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
+import GalleryLightbox from './GalleryLightbox.vue'
 
 const frame = ref(null)
 const stageUrl = ref('')
-const article = ref(null)
-const dialog = ref(null)
-const selected = ref(null)
-let figures = []
-let current = 0
 let sizing
 
 function sceneHash() {
@@ -41,37 +37,17 @@ function measureStage() {
   sizing.observe(hero)
 }
 
-function selectFigure(index) {
-  current = (index + figures.length) % figures.length
-  const figure = figures[current]
-  const link = figure.querySelector('a')
-  const image = link.querySelector('img')
-  selected.value = {
-    full: link.href,
-    preview: link.dataset.preview || link.href,
-    alt: image.alt,
-    title: figure.querySelector('strong').textContent
-  }
-}
-
 function handleArticleLink(event) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   // Clicking a permalink for the current scene still needs to return to the viewer.
   const sceneLink = event.target.closest('a[href^="#live/"]')
   if (sceneLink && sceneLink.hash === sceneHash()) {
     frame.value?.scrollIntoView({ block: 'start' })
-    return
   }
-  const link = event.target.closest('.gallery figure > a')
-  if (!link) return
-  event.preventDefault()
-  selectFigure(figures.indexOf(link.parentElement))
-  dialog.value.showModal()
 }
 
 onMounted(() => {
   stageUrl.value = withBase('/webgpu-examples/stage.html') + sceneHash()
-  figures = Array.from(article.value.querySelectorAll('.gallery figure'))
   window.addEventListener('hashchange', followSceneLink)
 })
 onBeforeUnmount(() => {
@@ -103,20 +79,11 @@ onBeforeUnmount(() => {
         <noscript>Enable JavaScript to interact with the scenes, or <a href="#gallery">browse the rendered examples</a>.</noscript>
       </div>
     </section>
-    <article ref="article" class="atlas-wrap gallery-article vp-doc" @click="handleArticleLink">
-      <slot />
-    </article>
-    <dialog ref="dialog" class="figure-lightbox" aria-label="Image viewer"
-      @click.self="dialog.close()" @keydown.left.prevent="selectFigure(current - 1)" @keydown.right.prevent="selectFigure(current + 1)">
-      <button class="close-lightbox" aria-label="Close image viewer" autofocus @click="dialog.close()">×</button>
-      <figure v-if="selected">
-        <img :src="selected.preview" :alt="selected.alt">
-        <figcaption><strong>{{ selected.title }}</strong> {{ selected.alt }}
-          <a :href="selected.full">Full-resolution PNG</a></figcaption>
-      </figure>
-      <button class="previous" aria-label="Previous image" @click="selectFigure(current - 1)">‹</button>
-      <button class="next" aria-label="Next image" @click="selectFigure(current + 1)">›</button>
-    </dialog>
+    <GalleryLightbox full-label="Full-resolution PNG">
+      <article class="atlas-wrap gallery-article vp-doc" @click="handleArticleLink">
+        <slot />
+      </article>
+    </GalleryLightbox>
   </main>
 </template>
 
@@ -130,7 +97,7 @@ onBeforeUnmount(() => {
 .gallery-path :deep(.header-anchor) { display: none; }
 .gallery-bar a { color: var(--vp-c-brand-1); font-size: .88rem; font-weight: 550; }
 .gallery-bar nav { gap: 1rem; flex-wrap: wrap; }
-.gallery-bar a:hover, .figure-lightbox a:hover { text-decoration: underline; }
+.gallery-bar a:hover { text-decoration: underline; }
 #live { background: var(--atlas-ink); color: white; }
 iframe, #live { scroll-margin-top: calc(var(--vp-layout-top-height) + var(--vp-nav-height)); }
 iframe { display: block; width: 100%; border: 0; height: max(580px, calc(100svh - var(--vp-layout-top-height) - var(--vp-nav-height) - 44px)); }
@@ -148,21 +115,10 @@ iframe { display: block; width: 100%; border: 0; height: max(580px, calc(100svh 
 .gallery-article :deep(details) { color: var(--vp-c-text-2); font-size: .9rem; overflow-wrap: anywhere; }
 .gallery-article :deep(summary) { cursor: pointer; color: var(--vp-c-brand-1); font-weight: 600; }
 .gallery-article :deep(dt) { font-weight: 600; margin-top: 8px; }
-.figure-lightbox { position: fixed; inset: 0; width: min(100vw, 1500px); max-width: 100%; max-height: 100dvh; margin: auto; padding: 48px 64px; border: 0; border-radius: 8px; background: var(--atlas-ink); color: white; text-align: center; }
-.figure-lightbox::backdrop { background: rgb(4 12 18 / 90%); }
-.figure-lightbox img { margin: auto; max-height: calc(100dvh - 200px); object-fit: contain; }
-.figure-lightbox figcaption { padding-top: 12px; line-height: 1.45; }
-.figure-lightbox a { display: block; color: var(--atlas-mint); }
-.figure-lightbox button { position: absolute; width: 40px; height: 40px; color: white; font-size: 28px; }
-.close-lightbox { top: 4px; right: 8px; }
-.previous, .next { top: calc(50% - 20px); }
-.previous { left: 8px; } .next { right: 8px; }
 @media (max-width: 960px) {
   iframe { height: var(--mobile-stage-height, 950px); }
 }
 @media (max-width: 600px) {
   .gallery-bar-inner { gap: 3px; flex-direction: column; align-items: flex-start; }
-  .figure-lightbox { padding: 48px 12px 56px; }
-  .previous, .next { top: auto; bottom: 4px; }
 }
 </style>

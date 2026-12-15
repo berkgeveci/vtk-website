@@ -52,15 +52,16 @@ export default defineConfig({
     nav: [
       {
         text: 'Explore',
-        activeMatch: '^/((showcases|features|whats-new)(/|$)|gallery/webgpu$)',
+        activeMatch: '^/((showcases|features|whats-new)(/|$)|gallery/(webgpu|tack)$)',
         items: [
           { text: 'Showcases', link: '/showcases/' },
           { text: 'Capabilities', link: '/features/' },
           { text: 'WebGPU gallery', link: '/gallery/webgpu' },
+          { text: 'Tack dataset gallery', link: '/gallery/tack' },
           { text: 'What’s new', link: '/whats-new/' }
         ]
       },
-      { text: 'Learn', link: '/learn/', activeMatch: '^/(learn|getting-started|gallery(?!/webgpu$))(/|$)' },
+      { text: 'Learn', link: '/learn/', activeMatch: '^/((learn|getting-started)(/|$)|gallery/?$)' },
       { text: 'User’s Guide', link: '/guide/', activeMatch: '^/guide(/|$)' },
       { text: 'API Reference', link: '/docs/api', activeMatch: '^/docs/api(?:\\.html)?/?$' },
       { text: 'Project', link: '/about/', activeMatch: '^/(about|community|ecosystem)(/|$)' },
@@ -93,6 +94,7 @@ export default defineConfig({
           items: [
             { text: 'Overview', link: '/features/' },
             { text: 'Data Model', link: '/features/data-model' },
+            { text: 'Tack dataset gallery', link: '/gallery/tack' },
             { text: 'I/O', link: '/features/io' },
             { text: 'Filters', link: '/features/filters' },
             { text: 'Rendering', link: '/features/rendering' },

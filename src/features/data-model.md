@@ -8,6 +8,8 @@ import { withBase } from 'vitepress'
 
 ## Data types
 
+See how cell connectivity, geometry and field interpolation affect a visualization in the [Tack dataset gallery](/gallery/tack).
+
 ### Images and structured grids
 
 Structured grids arrange points in rows, columns, and, in 3D, layers. VTK can infer the connectivity from those indices. What changes across the three types is how VTK gets the point positions.
