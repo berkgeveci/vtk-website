@@ -1,0 +1,28 @@
+"""Give a helical centerline a polygonal cross-section."""
+
+import argparse
+
+import numpy as np
+from vtkmodules import express as vx
+from vtkmodules.util.data_model import Points
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--sides", type=int, choices=range(3, 25), metavar="3..24", default=3)
+args = parser.parse_args()
+
+angle = np.linspace(0, 5 * np.pi, 121)
+xyz = np.column_stack((1.3 * np.cos(angle), 1.3 * np.sin(angle), angle / 5))
+centerline = vx.line(points=Points(data=xyz), resolution=1)
+surface = centerline.tube(
+    radius=0.22, number_of_sides=args.sides, capping=True, sides_share_vertices=False,
+).triangle()
+print(f"{len(xyz)} centerline points · {args.sides} sides · {surface.number_of_polys:,} triangles")
+
+vx.show(
+    surface, color=(0.27, 0.84, 0.78), window_title="A tube around a spring",
+    size=(800, 620), background=(0.06, 0.10, 0.15), gradient_background=False,
+    orientation_axes_visibility=False,
+    camera=dict(pose=dict(
+        position=(-4.5, -9, 5.4), focal_point=(0, 0, np.pi / 2), view_up=(0, 0, 1),
+    )),
+)

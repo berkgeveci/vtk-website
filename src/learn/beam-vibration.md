@@ -13,14 +13,31 @@ The same beam can bend sideways or twist about its length. Its mesh stores a dis
 
 ## Run it in Python
 
-Save the script and mesh together. Close the first view before running the second command. The XML file contains the geometry and all five displacement fields from the [original beam mesh](https://gitlab.kitware.com/vtk/vtk-examples/-/blob/0d392f8f7ae714190bba2b787b1a63319892695e/src/Testing/Data/plate.vtk). [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/beam-vibration.py')" download>Download beam-vibration.py</a> · <a :href="withBase('/learn/data/beam-modes.vtp')" download>Download beam-modes.vtp (29 KiB)</a>
+The Express version requires a VTK build with `vtkmodules.express`.
 
-```sh
+Save the script and mesh together. Close the first view before running the second command. The XML file contains the geometry and all five displacement fields from the [original beam mesh](https://gitlab.kitware.com/vtk/vtk-examples/-/blob/0d392f8f7ae714190bba2b787b1a63319892695e/src/Testing/Data/plate.vtk). [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/beam-vibration-express.py')" download>Download beam-vibration-express.py</a> · <a :href="withBase('/learn/examples/beam-vibration.py')" download>Download beam-vibration.py</a> · <a :href="withBase('/learn/data/beam-modes.vtp')" download>Download beam-modes.vtp (29 KiB)</a>
+
+::: code-group
+
+```sh [VTK Express]
+python beam-vibration-express.py
+python beam-vibration-express.py --mode mode3 --scale 1.5
+```
+
+```sh [VTK pipeline]
 python beam-vibration.py
 python beam-vibration.py --mode mode3 --scale 1.5
 ```
 
-<<< @/public/learn/examples/beam-vibration.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/beam-vibration-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/beam-vibration.py{python} [VTK pipeline]
+
+:::
 
 ## Read the free end
 

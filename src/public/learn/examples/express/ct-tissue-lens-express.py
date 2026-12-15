@@ -1,0 +1,38 @@
+"""Cut a spherical opening in a head CT and sample the scan on its wall."""
+
+import argparse
+import numpy as np
+from vtkmodules import express as vx
+from vtkmodules.vtkCommonDataModel import vtkSphere
+from vtkmodules.vtkRenderingCore import vtkColorTransferFunction
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--position", type=int, choices=range(101), metavar="0..100", default=0)
+args = parser.parse_args()
+
+scan = vx.read("head-ct.vti")
+center = np.array([-73, 52, -15]) + args.position / 100 * np.array([-32, 0, -33])
+radius = 50
+surface = scan.flying_edges(contour_values=[500])
+outside, _ = surface.clip_poly_data(clip_function=vtkSphere(center=center, radius=radius))
+shell = vx.sphere(center=center, radius=radius, theta_resolution=101, phi_resolution=201)
+sampled = shell.probe(source_data=scan)
+lens, _ = sampled.clip_poly_data(value=500)
+print(f"{outside.number_of_polys:,} exterior triangles · {lens.number_of_polys:,} lens triangles")
+
+gray = vtkColorTransferFunction(node_values=[
+    (500, (0.18, 0.18, 0.18)),
+    (1100, (0.50, 0.50, 0.50)),
+    (1500, (0.83, 0.83, 0.83)),
+    (2350, "White"),
+])
+view = vx.view(
+    window_title="CT tissue lens", background=(0.06, 0.10, 0.15),
+    gradient_background=False, orientation_axes_visibility=False,
+    camera=dict(pose=dict(position=(155, -400, 145), focal_point=scan.center, view_up=(0, 0, 1))),
+)
+view.scalar_bars.auto_visibility = False
+view.show(outside, color=(0.86, 0.74, 0.62))
+view.show(lens, color_array_name="MetaImage", color_map=gray, lighting=False)
+view.ResetCamera()
+view.Start()

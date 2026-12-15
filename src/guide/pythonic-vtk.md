@@ -254,7 +254,7 @@ camera.pose = dict(position=(4, 3, 2), focal_point=(0, 0, 0), view_up=(0, 0, 1))
 apply(camera, {"pose": saved})
 ```
 
-A full `state(camera)` snapshot records the three component properties individually. The spring example sets `view.camera.pose` to keep the same framing as the tube geometry changes. [Frame a spring in a scientific view](/learn/spring-tube)
+A full `state(camera)` snapshot records the three component properties individually. To set a pose when opening an Express view, pass `camera=dict(pose=...)` to `vx.show()`. [Frame a spring with VTK Express](/learn/spring-tube)
 
 ### Use named colors in a scene and a transfer function
 

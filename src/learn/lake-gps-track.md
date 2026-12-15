@@ -10,15 +10,29 @@ A GPS log records a sequence of places and times. To draw the route around Lake 
 
 ## Run it
 
-Use a VTK build that accepts rows of point IDs in `vtkPolyData(lines=...)`. [Tested VTK build](./#pythonic-examples)
+Both downloads use a VTK build that accepts rows of point IDs in `vtkPolyData(lines=...)`. The Express version also uses `vtkmodules.express`. [Tested VTK build](./#pythonic-examples)
 
-Download the script and CSV to the same directory. Keep the original filename `LakeGininderra.csv` so the script can find it. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/lake-gps-track.py')" download>Download lake-gps-track.py</a> · [Download LakeGininderra.csv (143 KiB)](https://gitlab.kitware.com/vtk/vtk-examples/-/raw/0d392f8f7ae714190bba2b787b1a63319892695e/src/Testing/Data/LakeGininderra.csv?inline=false)
+Download the script and CSV to the same directory. Keep the original filename `LakeGininderra.csv` so the script can find it. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/lake-gps-track-express.py')" download>Download lake-gps-track-express.py</a> · <a :href="withBase('/learn/examples/lake-gps-track.py')" download>Download lake-gps-track.py</a> · [Download LakeGininderra.csv (143 KiB)](https://gitlab.kitware.com/vtk/vtk-examples/-/raw/0d392f8f7ae714190bba2b787b1a63319892695e/src/Testing/Data/LakeGininderra.csv?inline=false)
 
-```sh
+::: code-group
+
+```sh [VTK Express]
+python lake-gps-track-express.py
+```
+
+```sh [VTK pipeline]
 python lake-gps-track.py
 ```
 
-<<< @/public/learn/examples/lake-gps-track.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/lake-gps-track-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/lake-gps-track.py{python} [VTK pipeline]
+
+:::
 
 ## Read the track
 

@@ -10,20 +10,26 @@ A plane passing through a ring can intersect both its inner and outer walls. Thi
 
 ## Run it
 
-The script generates its own geometry. Run it from a directory where you can write `torus-section.vtp`.
+Both scripts generate their own geometry. Run either one from a directory where you can write `torus-section.vtp`. The Express version requires a VTK build that includes `vtkmodules.express`.
 
-<a :href="withBase('/learn/examples/torus-section.py')" download>Download torus-section.py</a>
+<a :href="withBase('/learn/examples/express/torus-section-express.py')" download>Download torus-section-express.py</a> · <a :href="withBase('/learn/examples/torus-section.py')" download>Download torus-section.py</a>
 
-<<< @/public/learn/examples/torus-section.py{python}
+::: code-group
 
-Run `python torus-section.py` to display the translucent torus and save its intersection curves.
+<<< @/public/learn/examples/express/torus-section-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/torus-section.py{python} [VTK pipeline]
+
+:::
+
+Run `python torus-section-express.py` or `python torus-section.py`. Both show the translucent surface and write the same intersection curves.
 
 ## Read the result
 
 `vtkPlane` describes the cutting surface by its origin and normal. `vtkCutter` intersects it with each triangle. At `z = 0.15` the two visible rings consist of 384 line segments, all lying in that plane.
 
-The XML PolyData writer and the orange line representation share the cutter’s output. Changing the plane and rendering or writing again requests the new intersection. Open the saved file in ParaView to inspect the lines on their own.
+In Express, `vx.parametric()` samples the torus, `cut()` computes the intersection immediately, and `section.write()` chooses the XML PolyData writer from the `.vtp` extension. In the pipeline version the writer and the orange representation share the cutter’s output. Changing the plane and rendering or writing again requests the new intersection. Open the saved file in ParaView to inspect the lines on their own.
 
-Each `view.show()` call adds a representation to the same `vtkScivisView`. Lowering the torus opacity leaves the cut lines bright and opaque.
+`vx.view()` creates the scene. Each `view.show()` call adds a representation, so you can lower the torus opacity while keeping the cut lines bright and opaque.
 
 **Try a vertical cut.** Change `normal` to `(1, 0, 0)` and rerun. The plane now passes through the hole along the ring’s axis. Look for one small loop on each side of the hole. [More cutting examples in the User’s Guide](/guide/visualization#cutting)

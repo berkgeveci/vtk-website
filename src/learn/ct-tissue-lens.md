@@ -13,14 +13,31 @@ A cutaway needs two surfaces. The tan exterior shows where the scan crosses inte
 
 ## Run it in Python
 
-Save the script and data in the same directory. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/ct-tissue-lens.py')" download>Download ct-tissue-lens.py</a> · <a :href="withBase('/learn/data/head-ct.vti')" download>Download head-ct.vti (6.3 MiB)</a>
+The Express version requires a VTK build with `vtkmodules.express`.
 
-```sh
+Save the script and data in the same directory. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/ct-tissue-lens-express.py')" download>Download ct-tissue-lens-express.py</a> · <a :href="withBase('/learn/examples/ct-tissue-lens.py')" download>Download ct-tissue-lens.py</a> · <a :href="withBase('/learn/data/head-ct.vti')" download>Download head-ct.vti (6.3 MiB)</a>
+
+::: code-group
+
+```sh [VTK Express]
+python ct-tissue-lens-express.py
+python ct-tissue-lens-express.py --position 100
+```
+
+```sh [VTK pipeline]
 python ct-tissue-lens.py
 python ct-tissue-lens.py --position 100
 ```
 
-<<< @/public/learn/examples/ct-tissue-lens.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/ct-tissue-lens-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/ct-tissue-lens.py{python} [VTK pipeline]
+
+:::
 
 ## Why clip twice?
 

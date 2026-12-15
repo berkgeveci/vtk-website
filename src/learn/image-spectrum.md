@@ -13,14 +13,31 @@ Add a vertical stripe every 16 pixels to a 1,024-pixel-wide photograph. That giv
 
 ## Run it in Python
 
-Save the script and data in the same directory. Install Matplotlib with `python -m pip install matplotlib`. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/image-spectrum.py')" download>Download image-spectrum.py</a> · <a :href="withBase('/learn/data/masonry.png')" download>Download masonry.png (174 KiB)</a>
+The Express version requires a VTK build with `vtkmodules.express`.
 
-```sh
+Save the script and data in the same directory. Install Matplotlib with `python -m pip install matplotlib`. [Python setup](/getting-started/python#installation) · <a :href="withBase('/learn/examples/express/image-spectrum-express.py')" download>Download image-spectrum-express.py</a> · <a :href="withBase('/learn/examples/image-spectrum.py')" download>Download image-spectrum.py</a> · <a :href="withBase('/learn/data/masonry.png')" download>Download masonry.png (174 KiB)</a>
+
+::: code-group
+
+```sh [VTK Express]
+python image-spectrum-express.py
+python image-spectrum-express.py --period 8 --notch 128
+```
+
+```sh [VTK pipeline]
 python image-spectrum.py
 python image-spectrum.py --period 8 --notch 128
 ```
 
-<<< @/public/learn/examples/image-spectrum.py{python}
+:::
+
+::: code-group
+
+<<< @/public/learn/examples/express/image-spectrum-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/image-spectrum.py{python} [VTK pipeline]
+
+:::
 
 ## Why a pair?
 

@@ -10,19 +10,25 @@ In a steadily rotating field, the velocity at `(x, y, 0)` is `(-y, x, 0)`. The v
 
 ## Run it
 
-The script generates the velocity field with NumPy. Use a VTK build that accepts `input_arrays` on `vtkStreamTracer`.
+Both scripts build the field with NumPy and require a VTK build that accepts `input_arrays` on `vtkStreamTracer`. The Express version also requires `vtkmodules.express`.
 
-<a :href="withBase('/learn/examples/seeded-streamlines.py')" download>Download seeded-streamlines.py</a>
+<a :href="withBase('/learn/examples/express/seeded-streamlines-express.py')" download>Download seeded-streamlines-express.py</a> · <a :href="withBase('/learn/examples/seeded-streamlines.py')" download>Download seeded-streamlines.py</a>
 
-<<< @/public/learn/examples/seeded-streamlines.py{python}
+::: code-group
 
-Run `python seeded-streamlines.py`. It prints `3 streamlines` and opens the view.
+<<< @/public/learn/examples/express/seeded-streamlines-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/seeded-streamlines.py{python} [VTK pipeline]
+
+:::
+
+Run `python seeded-streamlines-express.py` or `python seeded-streamlines.py`. Each prints `3 streamlines` and opens the view.
 
 ## Read the result
 
-`vtkImageData` supplies the grid positions. The NumPy array has one row per point and three columns for the velocity components. The tracer’s `vectors` role selects that named point field. The line source supplies the seeds through the tracer’s `source_connection` property. Moving the line’s endpoints makes the next render recalculate the paths and their tubes.
+`vtkImageData` supplies the grid positions. The NumPy array has one row per point and three columns for the velocity components. The tracer’s `vectors` role selects that named point field. In Express, `vx.line()` produces the seed points and `field.streamlines(source_data=seeds, ...)` traces the paths immediately. The pipeline version connects the line source to the tracer using `source_connection`. Moving the line’s endpoints makes the next render recalculate the paths and their tubes.
 
-Each streamline runs forward for three units of arc length. The inner seed lies at radius 0.5, where a full circle is about 3.14 units long. The outer seed lies at radius 1.5 and travels through a smaller angle over the same distance. The two `view.show()` calls draw the paths as turquoise tubes and mark the original seed points in orange.
+Each streamline runs forward for three units of arc length. The inner seed lies at radius 0.5, where a full circle is about 3.14 units long. The outer seed lies at radius 1.5 and travels through a smaller angle over the same distance. In the Express scene, `vx.view()` creates the view. One `view.show()` call draws the paths as turquoise tubes and the other marks the original seed points in orange.
 
 **Try tracing backward.** Change `integration_direction` to `"backward"`. The paths should leave the same seeds in the opposite direction. To apply this technique to a measured velocity field, try the [Gulf of Aden surface currents](/showcases/aden).
 
@@ -32,20 +38,36 @@ What part of a room does air from a window reach? The kitchen simulation has a d
 
 ![Streamlines from a low seed line stay in the lower half of the kitchen. Some paths from the raised line curve toward the ceiling.](/learn/figures/kitchen-airflow.webp)
 
-Save the script and extract the grid beside it. Use a VTK build with the stream tracer’s named `vectors` role. The December 6, 2026 nightly wheel lacks that constructor property. <a :href="withBase('/learn/examples/kitchen-airflow.py')" download>Download kitchen-airflow.py</a> · <a :href="withBase('/learn/data/kitchen.zip')" download>Download kitchen.zip (763 KiB)</a>
+Save the script and extract the grid beside it. Use a VTK build with the stream tracer’s named `vectors` role. The December 6, 2026 nightly wheel lacks that constructor property. <a :href="withBase('/learn/examples/express/kitchen-airflow-express.py')" download>Download kitchen-airflow-express.py</a> · <a :href="withBase('/learn/examples/kitchen-airflow.py')" download>Download kitchen-airflow.py</a> · <a :href="withBase('/learn/data/kitchen.zip')" download>Download kitchen.zip (763 KiB)</a>
 
-```sh
+::: code-group
+
+```sh [VTK Express]
+python -m zipfile -e kitchen.zip .
+python kitchen-airflow-express.py
+python kitchen-airflow-express.py --height 1.6
+```
+
+```sh [VTK pipeline]
 python -m zipfile -e kitchen.zip .
 python kitchen-airflow.py
 python kitchen-airflow.py --height 1.6
 ```
+
+:::
 
 Close the first window before opening the second. The red line places 20 seeds. With the line at *z* = 0.71, the highest point on any of the 20 streamlines is **1.21**. Raising the seeds to *z* = 1.60 still produces 20 lines, but now some reach **2.49**, near the ceiling. The highest point tells you something the line count alone misses.
 
 <details>
 <summary>Read the kitchen example</summary>
 
-<<< @/public/learn/examples/kitchen-airflow.py{python}
+::: code-group
+
+<<< @/public/learn/examples/express/kitchen-airflow-express.py{python} [VTK Express]
+
+<<< @/public/learn/examples/kitchen-airflow.py{python} [VTK pipeline]
+
+:::
 
 </details>
 
