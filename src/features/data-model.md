@@ -8,7 +8,7 @@ import { withBase } from 'vitepress'
 
 ## Data types
 
-See how cell connectivity, geometry and field interpolation affect a visualization in the [Tack dataset gallery](/gallery/tack).
+See polyhedral meshes, AMR hierarchies and octrees from real simulations in the [Tack dataset gallery](/gallery/tack).
 
 ### Images and structured grids
 

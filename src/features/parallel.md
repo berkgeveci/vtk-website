@@ -55,7 +55,7 @@ export VTK_SMP_MAX_THREADS=2
 
 Tack is a Python framework for parallel computing and scientific visualization. Its filters run where the dataset lives. Supported devices include multicore CPUs, NVIDIA GPUs with CUDA, Apple GPUs with Metal, AMD GPUs with HIP, and Intel GPUs with Level Zero. You can keep a mesh on one device across several Tack filters and bring the result back to VTK for output. [Tack’s filter guide](https://kitware.github.io/tack/latest/visualization/)
 
-The [Tack dataset gallery](/gallery/tack#meshes) shows how an image splits into pieces with ghost cells and how filters operate on other mesh types.
+The [Tack dataset gallery](/gallery/tack#paths) traces streamlines across the six MPI pieces of an OpenFOAM run and runs Tack's filters on AMR hierarchies, octrees and polyhedral meshes from real simulations.
 
 ### Extract the same knee surface
 
