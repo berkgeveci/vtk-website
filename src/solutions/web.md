@@ -17,6 +17,8 @@ A Python framework for building interactive web applications with VTK. Trame run
 ### WebAssembly (WASM)
 VTK can be compiled to WebAssembly, bringing the full C++ VTK library to the browser with near-native performance.
 
+The live scenes in the [WebGPU gallery](/gallery/webgpu) run on VTK.wasm and render with the browser’s WebGPU implementation.
+
 ## Choosing an Approach
 
 | Approach | Best For |

@@ -49,6 +49,8 @@ VTK’s new `ViewsScivis` module brings the rendering objects for a scientific s
 
 In C++, connect a `vtkSurfaceRepresentation` to a filter’s output port and add it to a `vtkScivisView`. In Python, `shell = view.show(isosurface, color="ivory")` does both and returns the representation. Changing `shell.opacity` affects how the surface is drawn. Changing the contour value on the filter changes the mesh itself.
 
+The [views gallery](/gallery/views) shows views on real data: a CT volume with organ surfaces, one color map shared across a turbine, grid axes, screen selection and overlapping volumes.
+
 <div class="news-example">
 <div>
 
@@ -123,6 +125,8 @@ python blunt-fin-flow.py blunt-fin-section.npz
 ## VTK in the browser {#webassembly}
 
 VTK.wasm compiles VTK’s C++ readers, filters, and renderers for the browser. You can run a visualization entirely on the client or send a scene from an application server and let the browser draw it. VTK.wasm offers WebGL and WebGPU rendering paths, with support depending on the build and browser.
+
+The seven live scenes in the [WebGPU gallery](/gallery/webgpu) run this way: VTK.wasm draws them with the browser’s WebGPU implementation.
 
 <div class="news-example">
 <div>

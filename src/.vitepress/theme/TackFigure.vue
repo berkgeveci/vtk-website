@@ -8,14 +8,16 @@ defineProps({
   title: String,
   alt: String,
   script: String,
-  featured: Boolean
+  featured: Boolean,
+  // The folder under /gallery/ that holds the image.
+  folder: { type: String, default: 'tack' }
 })
 </script>
 
 <template>
   <figure class="tack-figure">
-    <a :href="withBase('/gallery/tack/' + image)" :aria-label="'Enlarge ' + title">
-      <img :src="withBase('/gallery/tack/' + image)" :alt="alt"
+    <a :href="withBase(`/gallery/${folder}/` + image)" :aria-label="'Enlarge ' + title">
+      <img :src="withBase(`/gallery/${folder}/` + image)" :alt="alt"
         :loading="featured ? 'eager' : 'lazy'" :fetchpriority="featured ? 'high' : 'auto'" decoding="async">
     </a>
     <figcaption>
@@ -23,6 +25,10 @@ defineProps({
       <slot />
       <a :href="script.startsWith('/') ? withBase(script) : source + script"
         :download="script.startsWith('/') ? '' : undefined" :aria-label="'Python example for ' + title">Python example</a>
+      <details v-if="$slots.code" class="tack-code">
+        <summary>Show the code</summary>
+        <div class="vp-doc"><slot name="code" /></div>
+      </details>
     </figcaption>
   </figure>
 </template>

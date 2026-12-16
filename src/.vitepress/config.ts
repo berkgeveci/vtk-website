@@ -52,13 +52,20 @@ export default defineConfig({
     nav: [
       {
         text: 'Explore',
-        activeMatch: '^/((showcases|features|whats-new)(/|$)|gallery/(webgpu|tack)$)',
+        activeMatch: '^/((showcases|features|whats-new)(/|$)|gallery/(webgpu|tack|views)$)',
         items: [
           { text: 'Showcases', link: '/showcases/' },
           { text: 'Capabilities', link: '/features/' },
-          { text: 'WebGPU gallery', link: '/gallery/webgpu' },
-          { text: 'Tack dataset gallery', link: '/gallery/tack' },
-          { text: 'What’s new', link: '/whats-new/' }
+          { text: 'What’s new', link: '/whats-new/' },
+          {
+            text: 'Galleries',
+            items: [
+              { text: 'WebGPU gallery', link: '/gallery/webgpu' },
+              { text: 'Views gallery', link: '/gallery/views' },
+              { text: 'Pythonic VTK example gallery', link: '/gallery/' },
+              { text: 'Tack dataset gallery', link: '/gallery/tack' }
+            ]
+          }
         ]
       },
       { text: 'Learn', link: '/learn/', activeMatch: '^/((learn|getting-started)(/|$)|gallery/?$)' },
@@ -99,6 +106,7 @@ export default defineConfig({
             { text: 'Filters', link: '/features/filters' },
             { text: 'Rendering', link: '/features/rendering' },
             { text: 'WebGPU example gallery', link: '/gallery/webgpu' },
+            { text: 'Views gallery', link: '/gallery/views' },
             { text: 'Interaction', link: '/features/interaction' },
             { text: 'Charts', link: '/features/charts' },
             { text: 'Parallel Processing', link: '/features/parallel' }

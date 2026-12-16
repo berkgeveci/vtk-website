@@ -57,3 +57,19 @@
   .tack-hero .tack-figure img { height: 245px; }
   .tack-jumps p { display: block; line-height: 1.9; }
 }
+/* Collapsible code under a figure (the views gallery). */
+.tack-code { margin-top: .7rem; }
+.tack-code summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+.tack-hero .tack-code summary { color: var(--atlas-mint); }
+.tack-code .vp-doc { margin-top: .5rem; }
+.tack-code .vp-doc p { margin: .4rem 0 .6rem; }
+.tack-code .vp-doc div[class*="language-"] { margin: .5rem 0; max-width: none; }
+.tack-code .vp-doc div[class*="language-"] code { font-size: .78rem; }
+.tack-grid.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 650px) { .tack-grid.two-up { grid-template-columns: 1fr; } }
