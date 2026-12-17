@@ -12,19 +12,29 @@ import KneeExample from '../.vitepress/theme/KneeExample.vue'
 
 # What’s new in VTK X {#what-s-new-in-vtk}
 
-WebGPU rendering is the headline feature of VTK X (version 10). Scientific views and representations simplify scene setup in C++ and Python. The Python API connects filters with `>>`, VTK.wasm runs compiled pipelines in the browser, and Tack processes meshes on the GPU.
+VTK X (version 10) changes how VTK draws, how you build a scene, and how VTK feels from Python.
+
+- A new **WebGPU renderer** runs on Metal, Vulkan and Direct3D 12, and the same renderer runs in the browser.
+- **Scientific views** replace the page of renderer, mapper and actor setup that every VTK program used to start with.
+- The **Python API** covers every VTK class, works on NumPy arrays in place, and writes pipelines in the order they run.
+- **VTK.wasm** runs VTK’s C++ pipelines in a browser tab.
+- **Tack** runs slicing, contouring and gradients on the GPU inside a VTK pipeline, up to hundreds of times faster than VTK on the CPU.
 
 [WebGPU](#web-rendering) · [Views and representations](#views-and-representations) · [Pythonic VTK](#pythonic-vtk) · [WebAssembly](#webassembly) · [Tack](#gpu-computing)
 
 ## WebGPU rendering {#web-rendering}
 
+OpenGL drew VTK’s pictures for decades, but the platforms have moved on: Apple deprecated OpenGL in 2018, and new GPU features now arrive first in Metal, Vulkan and Direct3D 12. WebGPU is one modern API over all three, and browsers ship the same API. VTK X adds a renderer built on it, so one rendering backend serves both desktop applications and web pages, and drawing and GPU compute share the same buffers.
+
 Explore a flight helmet under studio lighting, look through a scanned engine, or follow blood flow through an aneurysm. The [WebGPU example gallery](/gallery/webgpu) includes seven interactive scenes, full-resolution figures, and the programs that produced them.
 
-**Modern graphics APIs.** VTK’s WebGPU backend can target Metal on macOS, Vulkan on Linux, and Direct3D 12 on Windows through Dawn. That gives VTK access to the graphics APIs supported by today’s GPU drivers and platform tools.
+**Native on every desktop.** Through Dawn, VTK’s WebGPU backend targets Metal on macOS, Vulkan on Linux and Direct3D 12 on Windows, the APIs that today’s GPU drivers and tools are built around.
 
-**The same backend on the web.** VTK.wasm can use the browser’s WebGPU implementation. Improvements to VTK’s renderer can carry over from a desktop application to a browser viewer, with feature support depending on the build and device.
+**The same renderer on the web.** VTK.wasm can draw with the browser’s WebGPU, so an improvement to VTK’s renderer reaches browser viewers as well as desktop applications. Feature support depends on the build and device.
 
-**A new rendering implementation.** VTK’s WebGPU renderer organizes work into explicit graphics and compute passes that share GPU buffers and textures. VTK uses that design to test visibility on the GPU, composite translucent surfaces in depth order, and ray-cast structured volumes.
+**Built around compute.** The renderer organizes each frame into graphics and compute passes that share GPU buffers and textures. VTK uses that to test visibility on the GPU, composite translucent surfaces in depth order, and ray-cast structured volumes.
+
+**Ready for scientific scenes.** Surfaces, volumes, color maps, scalar bars and text overlays all draw on WebGPU through the new scientific views. The [views gallery](/gallery/views) was rendered with it.
 
 <div class="news-example">
 <div>
@@ -45,11 +55,13 @@ In the engine benchmark on an Apple M4 Pro, the WebGPU deep framebuffer took **4
 
 ## Views and representations {#views-and-representations}
 
-VTK’s new `ViewsScivis` module brings the rendering objects for a scientific scene together. A **surface representation** connects a pipeline to a mapper, an actor and its material properties. A **view** supplies the renderer, camera, lighting, window and interaction. Add a second representation and both objects rotate together, while each keeps its own appearance.
+Every VTK program that draws something starts by building the same scaffolding: a renderer, a render window, an interactor, lights, and a mapper and an actor for each dataset. The new `ViewsScivis` module is that scaffolding, already built.
 
-In C++, connect a `vtkSurfaceRepresentation` to a filter’s output port and add it to a `vtkScivisView`. In Python, `shell = view.show(isosurface, color="ivory")` does both and returns the representation. Changing `shell.opacity` affects how the surface is drawn. Changing the contour value on the filter changes the mesh itself.
+In Python, `shell = view.show(isosurface, color="ivory")` turns a pipeline into a **representation**, adds it to the view and returns it. The representation’s own API is small, but its properties reach the actor, mapper and geometry filter behind it. Setting `shell.opacity` changes how the surface is drawn, while changing the contour value on the filter changes the mesh itself. A misspelled keyword raises an error instead of being silently ignored.
 
-The [views gallery](/gallery/views) shows views on real data: a CT volume with organ surfaces, one color map shared across a turbine, grid axes, screen selection and overlapping volumes.
+The **view** owns what its representations share: the camera and its standard directions, the lights, one color map and one scalar bar per array, selection on screen, screenshots and glTF export. The same classes work in C++: connect a `vtkSurfaceRepresentation` to a filter’s output port and add it to a `vtkScivisView`.
+
+Views add no new kind of picture. They make what VTK already draws much quicker to reach. The [views gallery](/gallery/views) shows them on real data, with the view code under each figure: a CT volume with organ surfaces, one color map shared across a turbine, grid axes, screen selection and overlapping volumes.
 
 <div class="news-example">
 <div>
@@ -77,15 +89,16 @@ volume = view.show(field, "volume", scalar_opacity_unit_distance=1.5)
 
 ## Pythonic VTK {#pythonic-vtk}
 
-VTK’s Python API lets you use NumPy alongside the toolkit’s mesh types and visualization algorithms. The examples here use the VTK 10 Python API.
+Python is where most people meet VTK now, in scripts, notebooks and AI workflows, and VTK X’s Python API is built for them. It is generated from VTK’s own headers, so it covers every class and means exactly what the C++ API means. Decades of documentation, examples and forum answers still apply, and a class added to VTK next month gets its properties and keyword arguments the day it compiles. NumPy works inside VTK, not next to it.
 
 - **Write a pipeline in the order it runs.** Configure a reader with `file_name=`, connect it to a filter with `reader >> filter`, and call the pipeline to get its result. You can also apply a single filter directly to a dataset.
 - **Work with named fields in NumPy.** Read velocity through `mesh.point_data["U"]`, calculate speed with `np.linalg.norm`, and assign the result back as a field. Compatible arrays can share memory with NumPy, which matters when the field has millions of values.
 - **Build meshes from arrays.** Pass the coordinate array as `points=` and give `vtkCellArray` the offsets and connectivity. The resulting VTK mesh can go straight into a filter or renderer.
 - **Choose a field by its role.** Give a contour filter `input_arrays={"scalars": "Streamwise velocity"}` and a stream tracer `input_arrays={"vectors": "Velocity"}`. Both can work on the same mesh.
-- **Display a pipeline.** Add an algorithm to a scientific view with `view.show(algorithm, color_array_name="Vorticity")`. The returned representation controls how the field is drawn.
+- **Get errors that say what to type.** Settings take the names VTK uses in C++, as in `vtkGlyph3D(scale_mode="ScaleByVector")`, and a wrong value lists the valid ones.
 - **Calculate with the mesh geometry.** `functions.gradient(mesh.point_data["pressure"])` uses the mesh’s geometry and connectivity to compute spatial gradients, including on unstructured grids.
 - **Work across partitions.** A named field on a partitioned dataset can span multiple pieces. A reduction such as `parts.point_data["speed"].mean()` works across those pieces while the dataset keeps its partitions.
+- **Hand data to the rest of the Python world.** Turn a dataset into a pandas or xarray object and back, and share arrays with PyTorch and other libraries through DLPack.
 
 [Pythonic VTK in the User’s Guide](/guide/pythonic-vtk) · [Inspect and restore Python properties](/guide/system-overview#python) · [Math on meshes](https://www.kitware.com/math-on-meshes/)
 
@@ -124,7 +137,7 @@ python blunt-fin-flow.py blunt-fin-section.npz
 
 ## VTK in the browser {#webassembly}
 
-VTK.wasm compiles VTK’s C++ readers, filters, and renderers for the browser. You can run a visualization entirely on the client or send a scene from an application server and let the browser draw it. VTK.wasm offers WebGL and WebGPU rendering paths, with support depending on the build and browser.
+Putting a VTK visualization on the web used to mean porting it to JavaScript or streaming images from a server. VTK.wasm compiles VTK’s C++ readers, filters and renderers to WebAssembly, so the code that runs on the desktop runs in a browser tab. Run a visualization entirely on the client, or let an application server send the scene and have the browser draw it. VTK.wasm draws with WebGL or WebGPU, depending on the build and browser.
 
 The seven live scenes in the [WebGPU gallery](/gallery/webgpu) run this way: VTK.wasm draws them with the browser’s WebGPU implementation.
 
@@ -147,7 +160,9 @@ VTK.wasm reads the scan once in the browser, then updates the clipping plane and
 
 ## GPU computing with Tack {#gpu-computing}
 
-Tack runs mesh operations such as slicing, sampling, contouring, and gradient calculations on CPUs and supported GPUs. Its filters can sit inside a VTK pipeline, so VTK can read the solver files, Tack can process the fields, and VTK can render or write the result. Compatible stages can share array buffers.
+Simulations increasingly run on GPUs, and their meshes keep growing. Tack, Kitware’s new Python-first GPU compute framework, brings mesh processing to the same hardware. Slicing, sampling, contouring, thresholding and gradients run from the same Python code on CPUs and on CUDA, HIP, Level Zero and Metal devices.
+
+Tack’s filters sit inside a VTK pipeline: VTK reads the solver files, Tack processes the fields, and VTK renders or writes the result. Compatible stages share array buffers instead of copying them. Install it with `pip install tack-dataset`.
 
 The [Tack dataset gallery](/gallery/tack) shows those filters on real simulations: polyhedral OpenFOAM meshes, AMR hierarchies, octrees, MPI pieces and tracked particles.
 
@@ -155,6 +170,8 @@ The [Tack dataset gallery](/gallery/tack) shows those filters on real simulation
 <div>
 
 ### Filter performance {#tack-performance}
+
+On one GPU, Tack computes point gradients on a 20-million-cell mesh **181 times faster** than VTK does on 28 CPU threads.
 
 Tack’s benchmark uses an unstructured mesh of **20 million hexahedra**. VTK and Tack use 28 CPU threads on an AMD EPYC 7453. The CUDA runs use an NVIDIA RTX 6000 Ada.
 
@@ -199,6 +216,6 @@ Try the CPU run or select CUDA on a supported setup. The interop guide explains 
 
 ## Release details
 
-For version-specific changes and requirements, see the release notes. To see another VTK X feature in action, compare how symmetric log scaling shows positive and negative values that span several orders of magnitude.
+The release notes list every change and requirement in VTK X. One more feature to try: symmetric log color scaling shows values that cross zero and span several orders of magnitude on a single color bar.
 
 [Read the VTK release notes](https://docs.vtk.org/en/latest/release_details/index.html) · [See the symmetric log color-scaling example](https://www.kitware.com/coming-soon-in-vtk-10-symlog-color-scaling/)
