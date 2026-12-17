@@ -22,6 +22,8 @@ The same workflow can produce arrays of velocity components or pressure and expo
 
 Probe the flow 2 mm above the plate. The script saves velocity, speed, the Boolean validity mask, and the grid origin and spacing in `fin-model-inputs.npz`. Load it with `numpy.load` and use `speed[valid]` to select samples inside the fluid. The two spatial array axes are ordered `(y, x)`.
 
+Unlike the other showcases, this script also runs on the stable VTK 9.7 release.
+
 <a :href="withBase('/examples/mesh-to-model.py')" download>Download the Python script</a> · <a :href="withBase('/examples/blunt-fin-near-wall.vtu')" download>Download the near-wall mesh (.vtu)</a>
 
 ```bash

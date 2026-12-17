@@ -18,7 +18,7 @@ This rendering uses the Visible Woman knee volume. A transfer function assigns c
 
 ## Render the scan in Python
 
-The script shows the original scan as a volume representation. Its transfer functions set the color and opacity at each intensity. The view positions the camera and saves the GPU ray-cast image to `knee-volume.png`. Run it on a machine with OpenGL rendering support.
+The script shows the original scan as a volume representation. Its transfer functions set the color and opacity at each intensity. The view positions the camera and saves the GPU ray-cast image to `knee-volume.png`. Run it on a machine that can render with OpenGL or WebGPU.
 
 <a :href="withBase('/examples/knee-volume.py')" download>Download the Python script</a> · [Download the knee volume (.slc)](https://raw.githubusercontent.com/pyvista/data/master/Data/vw_knee.slc)
 
