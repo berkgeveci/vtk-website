@@ -4,7 +4,7 @@ Display a sphere with visible mesh edges to reveal the facets that make up its s
 
 ## Installation
 
-In a virtual environment, include VTK’s development wheels when installing the package. During development of version 10, wheels built from `master` may still report a dated 9.x version.
+This page uses VTK X. Until it is released, install the preview, VTK’s weekly wheels, in a virtual environment. The stable 9.7 release on PyPI doesn’t have the scientific views used below.
 
 ```bash
 python -m pip install --upgrade --pre --no-cache-dir --extra-index-url https://wheels.vtk.org vtk
@@ -17,7 +17,7 @@ python -c "from importlib.metadata import version; print(version('vtk'))"
 python -c "from vtkmodules.vtkViewsScivis import vtkScivisView"
 ```
 
-The development version contains `.dev` in its number. Depending on your platform and Python version, pip may select an older wheel or a stable release. If the import fails, you can run the example from a development build with Python wrapping and `ViewsScivis` enabled. [Official wheel instructions](https://docs.vtk.org/en/latest/advanced/available_python_wheels.html) · [Build VTK from source](../guide/installation#_2-3-building-from-source)
+The preview’s version contains `.dev` in its number. Depending on your platform and Python version, pip may select an older wheel or a stable release. If the import fails, you can run the example from a development build with Python wrapping and `ViewsScivis` enabled. [Official wheel instructions](https://docs.vtk.org/en/latest/advanced/available_python_wheels.html) · [Build VTK from source](../guide/installation#_2-3-building-from-source)
 
 ## Your First Visualization
 
