@@ -17,7 +17,7 @@ const capabilities = [
   },
   {
     title: 'Rendering',
-    text: 'Render surfaces and volumes in 3D, from interactive exploration to publication figures.',
+    text: 'Render surfaces and volumes with OpenGL or the new WebGPU renderer, from interactive exploration to publication figures.',
     image: 'rendering.webp',
     alt: 'A shaded volume rendering reveals structure inside a scan.',
     link: '/features/rendering.html'
@@ -43,10 +43,10 @@ const backends = [
   { name: 'Direct3D 12', platform: 'Windows' }
 ]
 const advances = [
-  { title: 'Views and representations', text: 'Show surfaces and volumes in one scene, with a shared camera and independent appearance settings.', link: 'views-and-representations' },
-  { title: 'A more natural Python API', text: 'Build meshes from NumPy, work with named fields, and connect filters with a single operator.', link: 'pythonic-vtk' },
-  { title: 'VTK in the browser', text: 'Run compiled VTK pipelines in the browser with WebAssembly.', link: 'webassembly' },
-  { title: 'GPU computing with Tack', text: 'Follow work on moving scientific data processing onto the GPU.', link: 'gpu-computing' }
+  { title: 'Views and representations', text: 'Skip the renderer, mapper and actor setup: view.show() puts your data in a ready-made scene with shared color maps and scalar bars.', link: 'views-and-representations' },
+  { title: 'A Python API for every class', text: 'Generated from VTK’s headers for every class, with arrays that work with NumPy and pipelines written in the order they run.', link: 'pythonic-vtk' },
+  { title: 'VTK in the browser', text: 'Run VTK’s C++ readers, filters and renderers in a browser tab with WebAssembly, without porting them.', link: 'webassembly' },
+  { title: 'GPU computing with Tack', text: 'Slice, contour and compute gradients on the GPU inside a VTK pipeline, up to hundreds of times faster than VTK on the CPU.', link: 'gpu-computing' }
 ]
 </script>
 
@@ -95,7 +95,7 @@ const advances = [
       <div class="webgpu-feature">
         <div>
           <h3>WebGPU rendering</h3>
-          <p>VTK’s WebGPU renderer targets modern graphics APIs on desktop and runs in compatible browsers through VTK.wasm.</p>
+          <p>One renderer for the desktop and the web. VTK’s WebGPU backend draws with the graphics API each platform invests in, and VTK.wasm runs the same renderer in compatible browsers.</p>
           <a class="atlas-text-link" :href="withBase('/gallery/webgpu.html')">Explore the WebGPU example gallery</a>
         </div>
         <dl class="webgpu-backends" aria-label="Native graphics backends">

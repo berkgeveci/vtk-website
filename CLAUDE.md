@@ -23,7 +23,6 @@ No linting or testing tools are configured.
   - **`src/index.md`** — Home page using VitePress `home` layout with hero and features
   - **`src/about/`** — About VTK (overview, history, license, citing, logo, contributors)
   - **`src/features/`** — Feature pages (data model, filters, rendering, interaction, charts, parallel, I/O)
-  - **`src/solutions/`** — Domain solutions (medical, engineering, geospatial, scientific, web)
   - **`src/ecosystem/`** — Ecosystem projects (ParaView, Trame, PyVista, vtk.js, 3D Slicer)
   - **`src/getting-started/`** — Getting started guides (Python, C++, JavaScript, frameworks)
   - **`src/guide/`** — User's Guide chapters (12 chapters covering VTK fundamentals to advanced topics)

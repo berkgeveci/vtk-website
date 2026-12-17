@@ -15,6 +15,7 @@ Central hub for VTK documentation resources.
 - [**VTK Textbook**](/docs/textbook) — The Visualization Toolkit textbook
 - [**Examples**](https://examples.vtk.org) — Searchable collection of VTK examples
 - [**Getting Started**](/getting-started/) — Quick start guides by language
+- **Galleries** of pictures made from real data, each with the program that drew it: [Pythonic examples](/gallery/) · [WebGPU](/gallery/webgpu) · [views](/gallery/views) · [Tack](/gallery/tack)
 
 ## External Resources
 

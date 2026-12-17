@@ -1,10 +1,10 @@
 # Building VTK from Source
 
-Instructions for compiling VTK from source with CMake.
+Build VTK yourself to turn on what the Python wheels leave out, such as the WebGPU renderer or MPI with your cluster’s own library, or to build only the modules your application needs.
 
 ## Prerequisites
 
-- **CMake** 3.12 or later
+- **CMake** 3.13 or later
 - **C++ compiler** with C++17 support (GCC 8+, Clang 7+, MSVC 2019+)
 - **Git** for cloning the repository
 - **OpenGL** development libraries
@@ -28,6 +28,7 @@ cmake --build . -j$(nproc)
 | `VTK_USE_MPI` | OFF | Enable MPI parallel support |
 | `VTK_MODULE_ENABLE_*` | DEFAULT | Enable/disable specific modules |
 | `VTK_ENABLE_OSPRAY` | OFF | Intel OSPRay ray tracing |
+| `VTK_ENABLE_WEBGPU` | OFF | WebGPU rendering backend ([details](https://docs.vtk.org/en/latest/modules/vtk-modules/Rendering/WebGPU/README.html)) |
 
 ## Platform Notes
 
@@ -43,10 +44,6 @@ cmake --build . -j$(nproc)
 - Visual Studio 2019+ with C++ workload
 - Ninja generator recommended for faster builds
 
-## Topics Covered
+## More build topics
 
-- Detailed CMake configuration options
-- Module selection and dependency management
-- Building with optional features (MPI, OSPRay, Qt)
-- Installing VTK system-wide
-- Troubleshooting build issues
+The [build instructions](https://docs.vtk.org/en/latest/build_instructions/index.html) cover every CMake setting, module selection, optional features such as MPI, OSPRay and Qt, installation, and troubleshooting.

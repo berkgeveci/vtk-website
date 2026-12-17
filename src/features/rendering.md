@@ -10,7 +10,7 @@ import EngineExample from '../.vitepress/theme/EngineExample.vue'
 
 # Rendering
 
-**WebGPU is the centerpiece of rendering in VTK X.** The new renderer uses graphics and compute passes on the GPU to draw scientific surfaces and volumes. On desktop, WebGPU can target **Metal on macOS**, **Vulkan on Linux**, and **Direct3D 12 on Windows** through Dawn. In compatible browsers, VTK.wasm uses the browser’s WebGPU implementation. The same VTK scene concepts apply in both environments. [VTK WebGPU documentation](https://docs.vtk.org/en/latest/modules/vtk-modules/Rendering/WebGPU/README.html) · [Native graphics API defaults](https://docs.vtk.org/en/latest/release_details/9.4/add-graphics-backend-preference-for-webgpu-rendering.html)
+**WebGPU is the centerpiece of rendering in VTK X.** OpenGL drew VTK’s pictures for decades, but the platforms have moved on: Apple deprecated it in 2018, and new GPU features arrive first in Metal, Vulkan and Direct3D 12. WebGPU is one modern API over all three, and browsers ship it too. The new renderer uses graphics and compute passes on the GPU to draw scientific surfaces and volumes. On desktop, WebGPU can target **Metal on macOS**, **Vulkan on Linux**, and **Direct3D 12 on Windows** through Dawn. In compatible browsers, VTK.wasm uses the browser’s WebGPU implementation. The same VTK scene concepts apply in both environments. [VTK WebGPU documentation](https://docs.vtk.org/en/latest/modules/vtk-modules/Rendering/WebGPU/README.html) · [Native graphics API defaults](https://docs.vtk.org/en/latest/release_details/9.4/add-graphics-backend-preference-for-webgpu-rendering.html)
 
 [Explore the WebGPU example gallery](/gallery/webgpu) to change materials and lighting in seven live scenes, or compare how several transparency techniques draw the same geometry. The [views gallery](/gallery/views) shows scientific views drawing real data with WebGPU.
 
@@ -56,7 +56,7 @@ Ray casting samples a 3D grid along each viewing ray. Transfer functions turn th
 
 ## Use WebGPU in an application
 
-Dawn provides a desktop WebGPU runtime for VTK. Nightly Python wheels with Dawn are rolling out. To try one, install a nightly for your platform and check that it can open a WebGPU device. [Nightly wheels and device check](https://docs.vtk.org/en/latest/advanced/available_python_wheels.html#webgpu-in-nightly-wheels)
+VTK loads a WebGPU implementation, such as Dawn or wgpu-native, when it starts rendering, so the same VTK build can run against either. If none is found, the application can fall back to OpenGL. The Python wheels don’t include WebGPU yet; for now, build VTK from source with WebGPU enabled. [Python wheels](https://docs.vtk.org/en/latest/advanced/available_python_wheels.html)
 
 For a C++ application, build VTK with `VTK_ENABLE_WEBGPU=ON` and link with `VTK::RenderingWebGPU`. If you link both renderers, select WebGPU before creating the scene. [WebGPU build and backend selection](https://docs.vtk.org/en/latest/modules/vtk-modules/Rendering/WebGPU/README.html) · [VTK build settings](https://docs.vtk.org/en/latest/build_instructions/build_settings.html)
 

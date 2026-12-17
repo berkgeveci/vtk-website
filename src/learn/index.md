@@ -44,7 +44,7 @@ The book covers the data model, filters and rendering in depth. [Complete User�
 
 ## Find a working example
 
-For a complete application of a technique, explore the engineering, imaging and geospatial showcases. For more examples indexed by class or language, use the community catalog. [Domain showcases](/showcases/) · [VTK Examples catalog](https://examples.vtk.org/site/)
+For a complete application of a technique, explore the engineering, imaging and geospatial showcases, or open the view code under each figure of the views gallery. For more examples indexed by class or language, use the community catalog. [Domain showcases](/showcases/) · [Views gallery](/gallery/views) · [VTK Examples catalog](https://examples.vtk.org/site/)
 
 ## Go deeper
 

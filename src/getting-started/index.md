@@ -1,12 +1,12 @@
 # Getting Started
 
-Choose your preferred language or framework to start using VTK.
+VTK’s C++ classes are wrapped for Python and other languages, so what you learn in one carries over to the others. Choose the language you already work in, or a framework that builds on VTK.
 
 ## By Language
 
-- [**Python**](/getting-started/python) — The fastest way to get started. Install with pip and start visualizing in minutes.
+- [**Python**](/getting-started/python) — The fastest way to get started. Install with pip and start visualizing in minutes. The Python API covers every VTK class, and NumPy functions work on VTK’s arrays directly.
 - [**C++**](/getting-started/cpp) — Native performance with CMake-based builds.
-- [**JavaScript**](/getting-started/javascript) — Visualization in the browser with vtk.js or WebAssembly.
+- [**JavaScript**](/getting-started/javascript) — Visualization in the browser with vtk.js, or with VTK’s own C++ code compiled to WebAssembly.
 
 ## By Framework
 

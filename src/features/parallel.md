@@ -11,7 +11,7 @@ import PartitionExample from '../.vitepress/theme/PartitionExample.vue'
 
 # Parallel processing
 
-VTK can use CPU threads to process one dataset in shared memory. With MPI, each process can hold a different piece of a dataset that spans machines. Tack adds a way to run filters such as contours, gradients, and sampling on a CPU or GPU. A simulation can combine all three approaches by assigning a mesh partition to each MPI rank and processing it on the cores or GPU available to that rank.
+Simulations and scanners produce data faster than one core can process it, and often more than one machine can hold. VTK can use CPU threads to process one dataset in shared memory. With MPI, each process can hold a different piece of a dataset that spans machines. Tack adds a way to run filters such as contours, gradients, and sampling on a CPU or GPU. A simulation can combine all three approaches by assigning a mesh partition to each MPI rank and processing it on the cores or GPU available to that rank.
 
 ## Divide a knee scan among MPI ranks {#key-capabilities}
 
@@ -63,7 +63,7 @@ VTK reads the scan and converts its integer intensities to floating point. The s
 
 <<< @/public/examples/tack-knee.py#pipeline{python}
 
-Install `tack-core` with the extra for your device and the matching `tack-vis` release using Tack’s installation guide. Run the script with `--device cpu`, or use `metal` on Apple silicon or `cuda` on a supported NVIDIA system. The output opens in ParaView. [Tack installation and device requirements](https://kitware.github.io/tack/latest/install/) · [VTK interoperability](https://kitware.github.io/tack/latest/visualization/vtk/)
+Install `tack-dataset`, and `tack-core` with the extra for your device, using Tack’s installation guide. Run the script with `--device cpu`, or use `metal` on Apple silicon or `cuda` on a supported NVIDIA system. The output opens in ParaView. [Tack installation and device requirements](https://kitware.github.io/tack/latest/install/) · [VTK interoperability](https://kitware.github.io/tack/latest/visualization/vtk/)
 
 <a :href="withBase('/examples/tack-knee.py')" download>Download the Tack script</a> · <a :href="withBase('/whats-new/knee-scan.vti')" download>Download the knee scan (.vti)</a>
 

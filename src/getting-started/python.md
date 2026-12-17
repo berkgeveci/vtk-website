@@ -1,6 +1,6 @@
 # Getting Started with Python
 
-Display a sphere with visible mesh edges to reveal the facets that make up its surface.
+Display a sphere with visible mesh edges to reveal the facets that make up its surface. A scientific view builds the renderer, window, interactor and lights for you, so the program fits in a handful of lines.
 
 ## Installation
 
@@ -37,5 +37,6 @@ Drag to rotate the sphere. Try setting `sphere.theta_resolution = 12` before sta
 
 - [Write your first pipeline](/learn/first-pipeline) to turn a knee scan into a triangle mesh, then [try the Pythonic examples](/learn/#pythonic-examples).
 - Port an existing script or C++ example with the [Pythonic VTK migration guide](/guide/pythonic-vtk).
+- Browse the [Pythonic example gallery](/gallery/) and the [views gallery](/gallery/views) for real data and the code that drew it.
 - Explore [PyVista](/ecosystem/pyvista) for higher-level mesh analysis and plotting.
 - Try [Trame](/ecosystem/trame) for building web applications

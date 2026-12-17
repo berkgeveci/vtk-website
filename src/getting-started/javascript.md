@@ -1,6 +1,6 @@
 # Getting Started with JavaScript
 
-Bring VTK visualization to the web browser.
+Bring VTK visualization to the web browser. There are two ways in: vtk.js, a JavaScript implementation of VTK, and VTK.wasm, which compiles VTK’s own C++ code to WebAssembly.
 
 ## vtk.js
 
@@ -38,10 +38,13 @@ fullScreenRenderer.getRenderWindow().render();
 
 ## WebAssembly (WASM)
 
-VTK can also be compiled to WebAssembly for near-native performance in the browser. This approach provides access to the full C++ VTK API.
+VTK.wasm runs VTK’s C++ readers, filters and renderers in the browser, so a pipeline doesn’t have to be rewritten in JavaScript to reach the web. Load it from the `@kitware/vtk-wasm` package, then either render entirely in the browser with a standalone session, or let a server such as a trame application send the scene and have the browser draw it with a remote session. It draws with WebGL by default, or with WebGPU in browsers that support it.
+
+The live scenes in the [WebGPU gallery](/gallery/webgpu) run this way. [Load VTK.wasm](https://kitware.github.io/vtk-wasm/guide/js/loading.html) · [VTK.wasm documentation](https://kitware.github.io/vtk-wasm/)
 
 ## Next Steps
 
 - [vtk.js documentation](https://kitware.github.io/vtk-js/)
 - [vtk.js examples](https://kitware.github.io/vtk-js/examples/)
+- [VTK.wasm guide](https://kitware.github.io/vtk-wasm/guide/js/loading.html)
 - [Trame](/ecosystem/trame) for Python-based web applications

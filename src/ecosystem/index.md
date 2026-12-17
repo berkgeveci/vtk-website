@@ -77,7 +77,7 @@ Follow VTK from a simulation mesh to a medical image, a laser scan, or an ocean 
 
 <div class="ecosystem-directory">
 
-- [**Tack**](/whats-new/#gpu-computing) brings CPU and GPU mesh processing into a VTK pipeline.
+- [**Tack**](/whats-new/#gpu-computing) brings CPU and GPU mesh processing into a VTK pipeline, from the same Python code on CUDA, HIP, Level Zero and Metal devices. [See it on real simulations](/gallery/tack).
 - [**Viskores**](https://docs.vtk.org/en/latest/release_details/9.5/transition-from-vtkm-to-viskores.html) provides data-parallel algorithms used by VTK’s accelerator filters.
 
 </div>
@@ -86,7 +86,7 @@ Follow VTK from a simulation mesh to a medical image, a laser scan, or an ocean 
 
 <div class="ecosystem-directory">
 
-- [**VTK.wasm**](https://kitware.github.io/vtk-wasm/) runs compiled VTK C++ in the browser. [Try the interactive knee viewer](/whats-new/#knee-scan).
+- [**VTK.wasm**](https://kitware.github.io/vtk-wasm/) runs compiled VTK C++ in the browser, drawing with WebGL or WebGPU. [Try the interactive knee viewer](/whats-new/#knee-scan) or the [live WebGPU scenes](/gallery/webgpu).
 - [**vtk.js**](/ecosystem/vtk-js) is a JavaScript visualization library with browser-native rendering, interaction, and volume views.
 - [**trame**](/ecosystem/trame) connects Python applications to a browser interface with support for local and remote rendering.
 

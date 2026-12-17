@@ -33,11 +33,11 @@ VTK helps you answer questions about scientific data. Where does water turn back
   <a :href="withBase('/features/rendering.html')">
     <img :src="withBase('/capabilities/rendering.webp')" width="840" height="480" alt="A shaded volume rendering reveals the interior structure of a scan." loading="lazy">
     <strong>Rendering</strong>
-    <span>Show surfaces with lighting and transparency, or use color and opacity to reveal detail inside a volume. VTK supports both OpenGL and WebGPU rendering.</span>
+    <span>Show surfaces with lighting and transparency, or use color and opacity to reveal detail inside a volume. VTK X adds a WebGPU renderer, for the desktop and the browser, alongside OpenGL.</span>
   </a>
 </div>
 
-Explore the [WebGPU example gallery](/gallery/webgpu) to see how lighting and transparency affect the rendering of the same surface.
+See these capabilities on real data in the galleries. The [WebGPU gallery](/gallery/webgpu) changes lighting and transparency on the same surface, the [views gallery](/gallery/views) shows scientific views with the code that drew them, the [Tack gallery](/gallery/tack) runs GPU filters on simulation meshes, and the [Pythonic example gallery](/gallery/) opens the Python lesson behind each picture.
 
 ## Explore results and run at scale
 

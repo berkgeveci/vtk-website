@@ -12,12 +12,14 @@ The C++ API is the primary interface to VTK. Auto-generated documentation is ava
 
 ## Python API
 
-VTK Python wrappings mirror the C++ API closely:
+VTK’s Python API is generated from the C++ headers, so it covers every class and means what the C++ API means. The C++ reference applies to Python too.
 
-- All VTK classes are accessible from Python
-- Automatic type conversion for common types
-- NumPy integration for data arrays
+- Every `SetX()`/`GetX()` pair is also a snake_case property and a constructor keyword: `vtkSphereSource(theta_resolution=32)`
+- Settings with named values take those names as strings, and a wrong value lists the valid ones
+- VTK arrays work with NumPy, and datasets expose their fields by name
 - Python-specific utilities in `vtkmodules.util`
+
+[Pythonic VTK in the User’s Guide](/guide/pythonic-vtk)
 
 ## CMake API
 

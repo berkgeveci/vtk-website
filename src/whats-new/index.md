@@ -16,7 +16,7 @@ VTK X (version 10) changes how VTK draws, how you build a scene, and how VTK fee
 
 - A new **WebGPU renderer** runs on Metal, Vulkan and Direct3D 12, and the same renderer runs in the browser.
 - **Scientific views** replace the page of renderer, mapper and actor setup that every VTK program used to start with.
-- The **Python API** covers every VTK class, works on NumPy arrays in place, and writes pipelines in the order they run.
+- The **Python API** covers every VTK class, gives VTK arrays NumPy’s operators and functions, and writes pipelines in the order they run.
 - **VTK.wasm** runs VTK’s C++ pipelines in a browser tab.
 - **Tack** runs slicing, contouring and gradients on the GPU inside a VTK pipeline, up to hundreds of times faster than VTK on the CPU.
 
@@ -89,7 +89,7 @@ volume = view.show(field, "volume", scalar_opacity_unit_distance=1.5)
 
 ## Pythonic VTK {#pythonic-vtk}
 
-Python is where most people meet VTK now, in scripts, notebooks and AI workflows, and VTK X’s Python API is built for them. It is generated from VTK’s own headers, so it covers every class and means exactly what the C++ API means. Decades of documentation, examples and forum answers still apply, and a class added to VTK next month gets its properties and keyword arguments the day it compiles. NumPy works inside VTK, not next to it.
+Python is where most people meet VTK now, in scripts, notebooks and AI workflows, and VTK X’s Python API is built for them. It is generated from VTK’s own headers, so it covers every class and means exactly what the C++ API means. Decades of documentation, examples and forum answers still apply, and a class added to VTK next month gets its properties and keyword arguments the day it compiles. VTK’s arrays aren’t NumPy arrays, but they implement NumPy’s protocols: operators and NumPy functions work on them directly, whatever their memory layout, and each array knows which mesh it belongs to.
 
 - **Write a pipeline in the order it runs.** Configure a reader with `file_name=`, connect it to a filter with `reader >> filter`, and call the pipeline to get its result. You can also apply a single filter directly to a dataset.
 - **Work with named fields in NumPy.** Read velocity through `mesh.point_data["U"]`, calculate speed with `np.linalg.norm`, and assign the result back as a field. Compatible arrays can share memory with NumPy, which matters when the field has millions of values.

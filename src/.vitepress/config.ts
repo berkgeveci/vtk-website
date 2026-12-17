@@ -113,19 +113,6 @@ export default defineConfig({
           ]
         }
       ],
-      '/solutions/': [
-        {
-          text: 'Solutions',
-          items: [
-            { text: 'Overview', link: '/solutions/' },
-            { text: 'Medical Imaging', link: '/solutions/medical' },
-            { text: 'Engineering', link: '/solutions/engineering' },
-            { text: 'Geospatial', link: '/solutions/geospatial' },
-            { text: 'Scientific', link: '/solutions/scientific' },
-            { text: 'Web Visualization', link: '/solutions/web' }
-          ]
-        }
-      ],
       '/ecosystem/': projectSidebar,
       '/getting-started/': [
         {

@@ -1,6 +1,6 @@
 # Getting Started with C++
 
-Display a sphere with visible mesh edges using a scientific view and a surface representation.
+Display a sphere with visible mesh edges using a scientific view and a surface representation. The view supplies the renderer, window, interactor and lights, so your program only says what to show and how.
 
 ## Prerequisites
 
@@ -66,4 +66,5 @@ cmake --build .
 
 - See [Building from Source](/docs/building) for compiling VTK itself
 - Browse [C++ examples](https://examples.vtk.org) for more code
+- See what views do on real data in the [views gallery](/gallery/views)
 - Read the [User's Guide](/guide/) for in-depth tutorials
