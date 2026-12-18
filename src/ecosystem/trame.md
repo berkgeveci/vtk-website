@@ -4,6 +4,8 @@
 
 [trame documentation](https://trame.readthedocs.io/) · [trame on GitHub](https://github.com/Kitware/trame) · [Examples](https://github.com/Kitware/trame/tree/master/examples)
 
+Explore airflow and medical imaging applications in the [VTK and trame gallery](/gallery/trame).
+
 ## How it works
 
 The VTK pipeline runs in the Python process. trame keeps the application’s state in Python and synchronizes it with the browser: move a slider and the Python variable changes; change the variable and the page updates. The view can show the scene in two ways:

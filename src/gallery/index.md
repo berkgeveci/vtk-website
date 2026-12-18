@@ -18,7 +18,7 @@ Each figure here answers a question with a short Python pipeline, written with V
 
 ## More visualizations
 
-Browse the [WebGPU example gallery](./webgpu) for interactive scenes and rendering comparisons. The [views gallery](./views) shows the view code behind figures of real data, from a whole-body CT to a turbine stage. The [Tack dataset gallery](./tack) shows how mesh topology and fields shape an analysis. Explore scientific datasets in the [VTK showcases](/showcases/), browse the [VTK Examples catalog](https://examples.vtk.org/) or visit the [ParaView Gallery](https://www.paraview.org/gallery/).
+Browse the [WebGPU example gallery](./webgpu) for interactive scenes and rendering comparisons. The [views gallery](./views) shows the view code behind figures of real data, from a whole-body CT to a turbine stage. The [Tack dataset gallery](./tack) shows how mesh topology and fields shape an analysis. The [VTK and trame gallery](./trame) shows how browser controls drive VTK pipelines. Explore scientific datasets in the [VTK showcases](/showcases/), browse the [VTK Examples catalog](https://examples.vtk.org/) or visit the [ParaView Gallery](https://www.paraview.org/gallery/).
 
 If you have a visualization to share, post it on the [VTK Discourse Forum](https://discourse.vtk.org).
 

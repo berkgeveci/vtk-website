@@ -52,7 +52,7 @@ export default defineConfig({
     nav: [
       {
         text: 'Explore',
-        activeMatch: '^/((showcases|features|whats-new)(/|$)|gallery/(webgpu|tack|views)$)',
+        activeMatch: '^/((showcases|features|whats-new)(/|$)|gallery/(webgpu|tack|views|trame)$)',
         items: [
           { text: 'Showcases', link: '/showcases/' },
           { text: 'Capabilities', link: '/features/' },
@@ -61,6 +61,7 @@ export default defineConfig({
             text: 'Galleries',
             items: [
               { text: 'WebGPU gallery', link: '/gallery/webgpu' },
+              { text: 'VTK and trame gallery', link: '/gallery/trame' },
               { text: 'Views gallery', link: '/gallery/views' },
               { text: 'Pythonic VTK example gallery', link: '/gallery/' },
               { text: 'Tack dataset gallery', link: '/gallery/tack' }

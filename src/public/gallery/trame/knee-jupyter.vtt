@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.200
+Read the scan and extract the surface at intensity 77.5.
+
+00:00:07.200 --> 00:00:14.200
+Show the ivory surface and blue scan outline in one scientific view.
+
+00:00:14.200 --> 00:00:18.000
+Run Viewer(view) to open the interactive output in the notebook.
+
+00:00:18.000 --> 00:00:23.900
+Drag inside the view to rotate the knee.
+
+00:00:23.900 --> 00:00:28.000
+Raise the isovalue to 100 and render the same view again.
+
+00:00:28.000 --> 00:00:31.000
+Gaps open in the surface. The mesh now has 134,243 triangles.
