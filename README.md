@@ -33,6 +33,10 @@ Contributions are welcome! Please see the [CONTRIBUTING.md](CONTRIBUTING.md) fil
 
 The January 2027 publication tracker records which Python examples work with the public nightly wheels and the local development build. [Python compatibility tracker](qa/january-2027.md)
 
+## VTK and trame gallery
+
+The site build uses Python 3 to bundle the five [trame exhibits](examples/trame/README.md), their data and the turbine notebook. Recordings play on a static deployment. To add live launch buttons, set `VITE_TRAME_EXHIBIT_URLS` at build time to a JSON object mapping exhibit keys (`turbine`, `vessel`, `pulses`, `ct`, `shading`) to their running trame URLs.
+
 ## License
 
 This repository is licensed under the [Apache-2.0 License](LICENSE).

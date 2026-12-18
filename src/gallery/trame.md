@@ -5,11 +5,20 @@ description: Move streamline seeds in a wind tunnel, inspect medical image slice
 
 <script setup>
 import { withBase } from 'vitepress'
+import TrameExhibits from '../.vitepress/theme/TrameExhibits.vue'
 </script>
 
 # VTK and trame gallery
 
 A trame application connects browser controls to a VTK pipeline in Python. In these examples, the control might be a line you drag through a flow field, a slice you scroll through a scan, or a switch that moves rendering between the browser and the server.
+
+## Explore five VTK pipelines
+
+Watch each pipeline in action or download its Python example and data. To run an individual example, extract its ZIP and run `uv run app.py` in the extracted folder. Each uses trame 4 and a VTK preview build.
+
+<TrameExhibits />
+
+<a :href="withBase('/gallery/trame/exhibits.zip')" download>Download all five exhibits, datasets and the turbine notebook (ZIP)</a>
 
 ## Trace the airflow around a motorcycle
 

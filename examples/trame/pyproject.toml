@@ -1,0 +1,16 @@
+[project]
+name = "vtk-trame-gallery"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "vtk>=9.7.20261213.dev0", "trame>=4,<5", "trame-rca", "trame-plotly",
+  "plotly>=6", "pillow", "numpy",
+]
+
+[[tool.uv.index]]
+name = "vtk-preview"
+url = "https://wheels.vtk.org"
+explicit = true
+
+[tool.uv.sources]
+vtk = { index = "vtk-preview" }

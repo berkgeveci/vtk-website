@@ -61,10 +61,10 @@ export default defineConfig({
             text: 'Galleries',
             items: [
               { text: 'WebGPU gallery', link: '/gallery/webgpu' },
-              { text: 'VTK and trame gallery', link: '/gallery/trame' },
               { text: 'Views gallery', link: '/gallery/views' },
               { text: 'Pythonic VTK example gallery', link: '/gallery/' },
-              { text: 'Tack dataset gallery', link: '/gallery/tack' }
+              { text: 'Tack dataset gallery', link: '/gallery/tack' },
+              { text: 'VTK and trame gallery', link: '/gallery/trame' }
             ]
           }
         ]

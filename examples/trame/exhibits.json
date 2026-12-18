@@ -1,0 +1,7 @@
+{
+  "turbine": {"module": "turbine", "class": "Turbine", "files": ["data/blade.vtp", "blade-selection.ipynb"]},
+  "vessel": {"module": "anatomy", "class": "Vessel", "files": ["data/vessel.vtp"]},
+  "pulses": {"module": "flow", "class": "Flow", "files": []},
+  "ct": {"module": "anatomy", "class": "CT", "files": ["data/head-ct.vti"]},
+  "shading": {"module": "shading", "class": "Shading", "files": ["data/cow.g"]}
+}
