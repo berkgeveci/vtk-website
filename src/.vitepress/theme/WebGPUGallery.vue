@@ -79,7 +79,7 @@ onBeforeUnmount(() => {
         <noscript>Enable JavaScript to interact with the scenes, or <a href="#gallery">browse the rendered examples</a>.</noscript>
       </div>
     </section>
-    <GalleryLightbox full-label="Full-resolution PNG">
+    <GalleryLightbox full-label="Full-resolution image">
       <article class="atlas-wrap gallery-article vp-doc" @click="handleArticleLink">
         <slot />
       </article>
@@ -105,9 +105,11 @@ iframe { display: block; width: 100%; border: 0; height: max(580px, calc(100svh 
 .gallery-article :deep(h2:first-child) { margin-top: 0; border: 0; }
 .gallery-article :deep(p), .gallery-article :deep(details) { max-width: 78ch; }
 .gallery-article :deep(.gallery) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 24px; margin-block: 26px; }
+.gallery-article :deep(.gallery.volumes) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 .gallery-article :deep(figure) { min-width: 0; margin: 0; }
 .gallery-article :deep(figure > a) { display: block; border-radius: 6px; overflow: hidden; background: var(--atlas-ink); }
 .gallery-article :deep(figure img) { display: block; width: 100%; aspect-ratio: 1.8; object-fit: contain; }
+.gallery-article :deep(.volumes img) { aspect-ratio: 4 / 3; }
 .gallery-article :deep(figcaption) { color: var(--vp-c-text-2); font-size: .9rem; line-height: 1.5; padding-block: 9px; }
 .gallery-article :deep(figcaption strong) { color: var(--vp-c-text-1); }
 .gallery-article :deep(.size) { display: block; font-size: .8rem; margin-top: 3px; }

@@ -26,7 +26,7 @@ VTK X (version 10) changes how VTK draws, how you build a scene, and how VTK fee
 
 OpenGL drew VTK’s pictures for decades, but the platforms have moved on: Apple deprecated OpenGL in 2018, and new GPU features now arrive first in Metal, Vulkan and Direct3D 12. WebGPU is one modern API over all three, and browsers ship the same API. VTK X adds a renderer built on it, so one rendering backend serves both desktop applications and web pages, and drawing and GPU compute share the same buffers.
 
-Explore a flight helmet under studio lighting, look through a scanned engine, or follow blood flow through an aneurysm. The [WebGPU example gallery](/gallery/webgpu) includes seven interactive scenes, full-resolution figures, and the programs that produced them.
+Explore a flight helmet under studio lighting, look through a scanned engine, or follow blood flow through an aneurysm. The [WebGPU example gallery](/gallery/webgpu) has eleven interactive scenes, four of them volumes, with full-resolution figures and the programs that produced them.
 
 **Native on every desktop.** Through Dawn, VTK’s WebGPU backend targets Metal on macOS, Vulkan on Linux and Direct3D 12 on Windows, the APIs that today’s GPU drivers and tools are built around.
 
@@ -139,7 +139,7 @@ python blunt-fin-flow.py blunt-fin-section.npz
 
 Putting a VTK visualization on the web used to mean porting it to JavaScript or streaming images from a server. VTK.wasm compiles VTK’s C++ readers, filters and renderers to WebAssembly, so the code that runs on the desktop runs in a browser tab. Run a visualization entirely on the client, or let an application server send the scene and have the browser draw it. VTK.wasm draws with WebGL or WebGPU, depending on the build and browser.
 
-The seven live scenes in the [WebGPU gallery](/gallery/webgpu) run this way: VTK.wasm draws them with the browser’s WebGPU implementation.
+The live scenes in the [WebGPU gallery](/gallery/webgpu) run this way: VTK.wasm draws them with the browser’s WebGPU implementation.
 
 <div class="news-example">
 <div>
