@@ -235,7 +235,7 @@ VTK is organized into modules that can be individually enabled or disabled:
 
 **Rendering and display:**
 
-To build the WebGPU renderer, configure VTK with `-DVTK_ENABLE_WEBGPU=ON` and link the application with `VTK::RenderingWebGPU`. If both rendering backends are linked and initialized, set `VTK_FACTORY_PREFER="RenderingBackend=WebGPU"` before launching the application to select WebGPU. The OpenGL options below control window-system integration for OpenGL builds. [WebGPU rendering in VTK](/features/rendering) · [WebGPU example programs](/gallery/webgpu#run-the-examples-locally)
+The VTK X preview wheels already include the WebGPU renderer. To build it yourself, configure VTK with `-DVTK_ENABLE_WEBGPU=ON` and link the application with `VTK::RenderingWebGPU`. If both rendering backends are linked and initialized, set `VTK_FACTORY_PREFER="RenderingBackend=WebGPU"` before launching the application to select WebGPU. The OpenGL options below control window-system integration for OpenGL builds. [WebGPU rendering in VTK](/features/rendering) · [WebGPU example programs](/gallery/webgpu#run-the-examples-locally)
 
 - `VTK_USE_X` (default ON on Linux) -- Use X11 for render windows. Set to OFF for headless builds or to use Wayland instead.
 - `VTK_OPENGL_HAS_EGL` (default ON on Linux, OFF elsewhere) -- Build with EGL support for GPU-accelerated off-screen rendering. Required for headless rendering on NVIDIA GPUs.

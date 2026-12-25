@@ -8,7 +8,7 @@ Everything on this site is written for VTK X. Until it is released, install the 
 python -m pip install --upgrade --pre --no-cache-dir --extra-index-url https://wheels.vtk.org vtk numpy
 ```
 
-The preview’s version number contains `.dev`. Depending on your platform and Python version, pip may pick a stable release instead, so [check the installed version](/getting-started/python#installation). The wheels don’t include WebGPU rendering yet; to try it, [build VTK from source](https://docs.vtk.org/en/latest/build_instructions/index.html) with WebGPU enabled.
+The preview’s version number contains `.dev`. Depending on your platform and Python version, pip may pick a stable release instead, so [check the installed version](/getting-started/python#installation). The wheels include the WebGPU renderer, but OpenGL is still the default. [Turn on WebGPU in Python](/features/rendering#webgpu-in-python)
 
 Explore WebGPU rendering and scientific views, or read through the first pipeline to see how VTK turns a knee scan into a surface. [What’s new in VTK X](/whats-new/) · [Write your first pipeline](/learn/first-pipeline) · [WebGPU example gallery](/gallery/webgpu)
 

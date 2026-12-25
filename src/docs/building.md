@@ -1,6 +1,6 @@
 # Building VTK from Source
 
-Build VTK yourself to turn on what the Python wheels leave out, such as the WebGPU renderer or MPI with your cluster’s own library, or to build only the modules your application needs.
+Build VTK yourself to use it from C++, to turn on what the Python wheels leave out, such as MPI with your cluster’s own library, or to build only the modules your application needs.
 
 ## Prerequisites
 

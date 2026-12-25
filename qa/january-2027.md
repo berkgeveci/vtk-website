@@ -79,7 +79,9 @@ The December 6 registry contained the following files. Only the Apple Silicon in
 
 December 6 had no CPython 3.10 wheel. The registry still listed November 29 wheels for 3.10. Check the resolved version before attributing an example failure to the current nightly.
 
-**WebGPU wheel rollout, December 10.** The public macOS arm64 wheel `9.7.20261206.dev0` tested with CPython 3.13 omitted `vtkmodules.vtkRenderingWebGPU` and the Dawn shared library. Recheck a newer wheel by initializing `vtkWebGPUConfiguration` and rendering a frame using the WebGPU backend. [Nightly wheel device check](https://docs.vtk.org/en/latest/advanced/available_python_wheels.html#webgpu-in-nightly-wheels)
+**WebGPU wheel rollout, December 10.** The public macOS arm64 wheel `9.7.20261206.dev0` tested with CPython 3.13 omitted `vtkmodules.vtkRenderingWebGPU` and the Dawn shared library. Recheck a newer wheel by initializing `vtkWebGPUConfiguration` and rendering a frame using the WebGPU backend. [Wheel instructions](https://docs.vtk.org/en/latest/advanced/available_python_wheels.html)
+
+**Rechecked December 24.** The five `9.7.20261220.dev0` wheels for `cp311-abi3` contain `vtkRenderingWebGPU`, `vtkRenderingVolumeWebGPU` and `vtkRenderingImageWebGPU`, and they install Dawn through `vtkdawn-binaries`. On macOS arm64 with CPython 3.13, all three WebGPU examples on the [Rendering page](../src/features/rendering.md) drew with `vtkWebGPURenderWindow`. OpenGL is the default until a script or `VTK_FACTORY_PREFER` asks for WebGPU. Still to check: rendering on macOS x86_64, Linux and Windows, and the default renderer in the release wheel.
 
 ### Retesting a release candidate
 
