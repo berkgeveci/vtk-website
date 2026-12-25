@@ -106,6 +106,7 @@ export default defineConfig({
             { text: 'I/O', link: '/features/io' },
             { text: 'Filters', link: '/features/filters' },
             { text: 'Rendering', link: '/features/rendering' },
+            { text: 'Custom Shaders', link: '/features/slang' },
             { text: 'WebGPU example gallery', link: '/gallery/webgpu' },
             { text: 'Views gallery', link: '/gallery/views' },
             { text: 'Interaction', link: '/features/interaction' },
