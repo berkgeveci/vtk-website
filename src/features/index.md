@@ -43,7 +43,7 @@ See these capabilities on real data in the galleries. The [WebGPU gallery](/gall
 
 ### [Custom shaders](/features/slang)
 
-When VTK’s options don’t draw the picture you need, write that step as a short shader. Draw contour lines on terrain that stay sharp at any zoom, or carve a sphere out of a volume to see inside it. [Carve into a knee scan](/features/slang#cutaway)
+When VTK’s options don’t draw the picture you need, write that step as a short shader. Draw contour lines on terrain that stay sharp at any zoom, or carve a sphere out of a volume to see inside it. [Carve into a plasma simulation](/features/slang#cutaway)
 
 ### [Interaction](/features/interaction)
 

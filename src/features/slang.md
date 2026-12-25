@@ -51,21 +51,21 @@ Set `hooks.interval` again and render to change the spacing. VTK updates the val
 python slang-contour-lines.py st-helens-crater.vti --interval 100
 ```
 
-## Carve a sphere out of a scan {#cutaway}
+## Carve a sphere out of a volume {#cutaway}
 
 <div class="news-example">
 <div>
 
-Clipping planes can open a volume with flat cuts. To look into this knee without losing the leg around it, the shader leaves out every sample inside a sphere. The cut shows the spongy texture inside the bone.
+This is a simulation of magnetic reconnection, in which a sheet of electric current breaks up into twisted tubes called flux ropes. A clipping plane would cut away everything on one side of it. To look into one rope and keep the rest of the scene, the shader leaves out every sample inside a sphere. The cut shows the layers wound around the rope’s core.
 
-`IVolumeShaderHooks` does for volumes what `IShaderHooks` does for surfaces. Here `clip()` decides which samples to keep, and `color()` tints the first millimeter behind the cut.
+`IVolumeShaderHooks` does for volumes what `IShaderHooks` does for surfaces. Here `clip()` decides which samples to keep, and `color()` adds a pale tint just behind the cut, so its edge stands out.
 
 </div>
 <div>
 
-![A volume rendering of a leg. A round cutaway at the knee exposes the bone and the tissue around it.](/capabilities/slang-volume-cutaway.webp)
+![A volume rendering of three long blue tubes joined by a rippled sheet. A round cutaway in the far tube, outlined in white, exposes gold layers around a dark blue core.](/capabilities/slang-volume-cutaway.webp)
 
-*The Visible Woman knee scan with a sphere of radius 55 mm removed.*
+*A sphere with a radius of 100 grid cells, removed from a 512³ simulation drawn at a third of its resolution. Colors follow the logarithm of the data values. Data: Bill Daughton (LANL) and Berk Geveci (Kitware), from Open SciVis Datasets. [Guo et al., 2014](https://doi.org/10.1103/PhysRevLett.113.155005).*
 
 </div>
 </div>
@@ -74,10 +74,12 @@ Clipping planes can open a volume with flat cuts. To look into this knee without
 
 <<< @/public/examples/slang-volume-cutaway.py#volume{python}
 
-<a :href="withBase('/examples/slang-volume-cutaway.py')" download>Download the Python script</a> · <a :href="withBase('/whats-new/knee-scan.vti')" download>Download the knee scan (.vti)</a>
+<a :href="withBase('/examples/slang-volume-cutaway.py')" download>Download the Python script</a>
+
+The script needs NumPy, and it downloads the volume (2.9 MB) the first time it runs.
 
 ```bash
-python slang-volume-cutaway.py knee-scan.vti --radius 40
+python slang-volume-cutaway.py --radius 80
 ```
 
 ## Choose a method to override {#hooks}
