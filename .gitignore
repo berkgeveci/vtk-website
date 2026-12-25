@@ -4,6 +4,7 @@ node_modules
 .DS_Store
 src/public/webgpu-examples/
 src/gallery/_webgpu-figures.inc
+src/gallery/_webgpu-volumes.inc
 
 src/public/gallery/trame/*.zip
 examples/trame/__pycache__/
