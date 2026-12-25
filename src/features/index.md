@@ -41,6 +41,10 @@ See these capabilities on real data in the galleries. The [WebGPU gallery](/gall
 
 ## Explore results and run at scale
 
+### [Custom shaders](/features/slang)
+
+When VTK’s options don’t draw the picture you need, write that step as a short shader. Draw contour lines on terrain that stay sharp at any zoom, or carve a sphere out of a volume to see inside it. [Carve into a plasma simulation](/features/slang#cutaway)
+
 ### [Interaction](/features/interaction)
 
 Drag a clipping plane through a volume, pick a mesh cell to inspect it, or select a region for analysis. In the knee scan explorer, moving the slice changes both the grayscale image and the cut through the 3D volume. [Try the knee scan explorer](/whats-new/#knee-scan)
