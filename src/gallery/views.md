@@ -107,11 +107,12 @@ Each `view.show(..., "volume")` makes its own `vtkVolume` and `vtkVolumeProperty
 
 ## Reproduce the figures {#examples}
 
-Each caption links to the Python script that made its figure. The scripts use the VTK 10 Python API and need a VTK build with WebGPU. On a desktop, WebGPU runs through Dawn. [Use WebGPU in an application](/features/rendering#use-webgpu-in-an-application)
+Each caption links to the Python script that made its figure. The scripts use the VTK 10 Python API and run with the [preview wheels](/download/#python). Those wheels draw with OpenGL unless you ask for WebGPU, so set `VTK_FACTORY_PREFER` first to match the figures. [Use WebGPU in Python](/features/rendering#webgpu-in-python)
 
 <div class="vp-doc">
 
 ```sh
+export VTK_FACTORY_PREFER="RenderingBackend=WebGPU"
 python views-whole-body-ct.py s1380_resampled.vtm
 python views-turbine.py flow.vtm
 python views-firetec-axes.py mountain_headcurve80.output.30000.vts
