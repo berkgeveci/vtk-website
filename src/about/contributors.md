@@ -6,6 +6,8 @@ description: Meet the people behind VTK’s imaging, rendering, parallel algorit
 
 Will Schroeder, Ken Martin, and Bill Lorensen wrote VTK at GE Research so readers of their visualization textbook could run the algorithms for themselves. Some of those readers went on to write filters, teach courses, and build applications that gave the toolkit new problems to solve. GE Medical Systems contributed to the early software, and Kitware has helped develop and maintain it since the company’s founding in 1998. [History of VTK](/about/history) · [Project origins](https://docs.vtk.org/en/latest/about.html#history)
 
+Each year, the [VTK Hall of Fame](/about/hall-of-fame) honors individuals for what they brought to the toolkit.
+
 ## Imaging and scientific Python
 
 Lisa Avila and Rick Avila brought volume rendering to the textbook, showing readers how to assign color and opacity to values throughout a scan. Charles Law helped establish VTK’s imaging pipeline. At MIT and Brigham and Women’s Hospital, David Gering and the early 3D Slicer team put VTK to work in image-guided surgery, bringing image slices and 3D models into the same coordinate system. [The imaging pipeline’s origins](https://www.kitware.com/happy-birthday-vtk-30-years-of-innovation/) · [The Slicer team’s account](https://pmc.ncbi.nlm.nih.gov/articles/PMC3466397/)
