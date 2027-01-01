@@ -9,6 +9,7 @@ const projectSidebar = [
       { text: 'Project overview', link: '/about/' },
       { text: 'History', link: '/about/history' },
       { text: 'Contributors', link: '/about/contributors' },
+      { text: 'Hall of Fame', link: '/about/hall-of-fame' },
       { text: 'License', link: '/about/license' },
       { text: 'Citing VTK', link: '/about/citing' },
       { text: 'Logo downloads', link: '/about/logo' }
